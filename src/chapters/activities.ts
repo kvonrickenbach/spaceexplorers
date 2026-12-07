@@ -143,21 +143,27 @@ export class ZoomActivity {
 /* Moon — Crater Makers                                                */
 /* ------------------------------------------------------------------ */
 
-export type RockSize = 1 | 2 | 3;
+export type RockSize = 1 | 2 | 3 | 4 | 5;
+export const ROCK_SIZES: RockSize[] = [1, 2, 3, 4, 5];
+export const ROCK_NAMES: Record<RockSize, string> = { 1: 'Tiny', 2: 'Small', 3: 'Medium', 4: 'Big', 5: 'Giant' };
 
-/** Crater radius as a fraction of the Moon's radius (≈1 : 2 : 3.5). */
-export const CRATER_R: Record<RockSize, number> = { 1: 0.065, 2: 0.13, 3: 0.225 };
-/** Ready-rock diameter as a fraction of the viewport short edge (visual bible: 5 / 8 / 12 %). */
-export const ROCK_D: Record<RockSize, number> = { 1: 0.058, 2: 0.088, 3: 0.125 };
+/** Crater radius as a fraction of the Moon's radius (tiny → giant ≈ 1 : 5). */
+export const CRATER_R: Record<RockSize, number> = { 1: 0.05, 2: 0.085, 3: 0.13, 4: 0.18, 5: 0.25 };
+/** Ready-rock diameter as a fraction of the viewport short edge. */
+export const ROCK_D: Record<RockSize, number> = { 1: 0.045, 2: 0.062, 3: 0.085, 4: 0.108, 5: 0.135 };
+/** Launch / impact sound shaping per size (bigger = lower and louder). */
+export const ROCK_RATE: Record<RockSize, number> = { 1: 1.3, 2: 1.15, 3: 1, 4: 0.88, 5: 0.75 };
+export const ROCK_GAIN: Record<RockSize, number> = { 1: 0.6, 2: 0.72, 3: 0.85, 4: 0.93, 5: 1 };
 
 export const FLIGHT_MS = 800;
 export const READY_MS = 1500;
 
 /**
  * Deterministic impact sites in Moon-disk units (radius = 1, +y down).
- * The first three never overlap even if all three throws are LARGE.
+ * The first three never overlap even if all three throws are GIANT; the rest are
+ * spread out by farthest-point sampling so ~24 throws land in fresh places.
  */
-export const IMPACT_SITES: { x: number; y: number }[] = [
+const FIXED_SITES: { x: number; y: number }[] = [
   { x: -0.28, y: 0.02 },
   { x: 0.3, y: -0.3 },
   { x: 0.16, y: 0.4 },
@@ -167,6 +173,29 @@ export const IMPACT_SITES: { x: number; y: number }[] = [
   { x: -0.5, y: 0.46 },
   { x: 0.02, y: -0.1 },
 ];
+
+function spreadSites(fixed: { x: number; y: number }[], total: number) {
+  const out = fixed.slice();
+  const rnd = mulberry32(4242);
+  while (out.length < total) {
+    let best = { x: 0, y: 0 };
+    let bestD = -1;
+    for (let i = 0; i < 160; i++) {
+      const a = rnd() * Math.PI * 2;
+      const r = Math.sqrt(rnd()) * 0.72;
+      const c = { x: Math.cos(a) * r, y: Math.sin(a) * r };
+      const d = Math.min(...out.map((o) => Math.hypot(o.x - c.x, o.y - c.y)));
+      if (d > bestD) {
+        bestD = d;
+        best = c;
+      }
+    }
+    out.push(best);
+  }
+  return out;
+}
+
+export const IMPACT_SITES = spreadSites(FIXED_SITES, 24);
 
 export interface Crater {
   x: number;
@@ -188,7 +217,7 @@ export interface Throw {
 }
 
 export class MoonActivity {
-  selected: RockSize = 2;
+  selected: RockSize = 3;
   selectedAt = -1e9;
   craters: Crater[] = [];
   throwing: Throw | null = null;
@@ -205,7 +234,7 @@ export class MoonActivity {
     this.cancel();
     this.craters = [];
     this.impactCount = 0;
-    this.selected = 2;
+    this.selected = 3;
     this.selectedAt = -1e9;
     this.readyAt = this.clock.now;
   }
@@ -228,7 +257,7 @@ export class MoonActivity {
   nextSite(n: number) {
     const base = IMPACT_SITES[n % IMPACT_SITES.length];
     if (n < IMPACT_SITES.length) return base;
-    // After 8 impacts reuse the sequence with small deterministic offsets (overlap allowed).
+    // After 24 impacts reuse the sequence with small deterministic offsets (overlap allowed).
     const rnd = mulberry32(1000 + n);
     return { x: base.x + (rnd() - 0.5) * 0.18, y: base.y + (rnd() - 0.5) * 0.18 };
   }
@@ -246,7 +275,7 @@ export class MoonActivity {
     };
     this.throwing = th;
     this.launches++;
-    audio.play('rock-launch', { rate: th.size === 1 ? 1.15 : th.size === 3 ? 0.85 : 1 });
+    audio.play('rock-launch', { rate: ROCK_RATE[th.size] });
     this.clock.after(FLIGHT_MS, () => {
       if (this.throwing !== th) return;
       th.impacted = true;
@@ -259,7 +288,7 @@ export class MoonActivity {
         born: this.clock.now,
       });
       this.impactCount++;
-      audio.play('moon-impact', { gain: th.size === 1 ? 0.7 : th.size === 3 ? 1 : 0.85, rate: th.size === 3 ? 0.85 : th.size === 1 ? 1.2 : 1 });
+      audio.play('moon-impact', { gain: ROCK_GAIN[th.size], rate: ROCK_RATE[th.size] });
     });
     this.clock.after(READY_MS, () => {
       if (this.throwing !== th) return;

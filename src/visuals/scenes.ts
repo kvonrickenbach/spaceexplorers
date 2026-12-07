@@ -7,6 +7,7 @@ import {
   TELESCOPE_TARGET,
   ZOOM_MS,
   type RockSize,
+  ROCK_SIZES,
 } from '../chapters/activities';
 import {
   PAL,
@@ -52,13 +53,13 @@ export function moonLayout(w: number, h: number) {
   const R = S * (aspect < 1.5 ? 0.31 : 0.33);
   const ready = { x: w * (aspect < 1.5 ? 0.21 : 0.23), y: h * 0.42 };
   const selY = h * 0.84;
-  const slot = S * 0.115;
-  const selX0 = Math.max(w * 0.075, S * 0.09) + slot * 0.5;
-  const selector = ([1, 2, 3] as RockSize[]).map((size, i) => ({
+  const slot = S * (aspect < 1.5 ? 0.088 : 0.098);
+  const selX0 = Math.max(w * 0.06, S * 0.08) + slot * 0.5;
+  const selector = ROCK_SIZES.map((size, i) => ({
     size,
-    x: selX0 + i * slot * 1.12,
+    x: selX0 + i * slot * 1.08,
     y: selY,
-    d: S * ({ 1: 0.042, 2: 0.062, 3: 0.088 } as const)[size],
+    d: slot * ({ 1: 0.3, 2: 0.4, 3: 0.52, 4: 0.64, 5: 0.78 } as const)[size],
     ring: slot * 0.5,
   }));
   return { cx, cy, R, ready, selector, S };
@@ -289,7 +290,7 @@ function drawMoonScene(v: View) {
   if (last && !still) {
     const e = now - last.born;
     if (e >= 0 && e < 220) {
-      const amp = (last.size === 3 ? 0.0035 : last.size === 2 ? 0.0016 : 0) * S * (1 - e / 220);
+      const amp = ({ 1: 0, 2: 0, 3: 0.0016, 4: 0.0028, 5: 0.0045 } as const)[last.size] * S * (1 - e / 220);
       sx = Math.sin(e * 0.09) * amp;
       sy = Math.cos(e * 0.11) * amp;
     }
@@ -385,7 +386,7 @@ function drawMoonScene(v: View) {
     drawRock(ctx, rx, ry, d * Math.max(0.05, pop), 300 + m.selected, -0.15);
   }
 
-  // Size selector (lower left): three rocks, amber ring on the selected one.
+  // Size selector (lower left): five rocks, amber ring on the selected one.
   for (const s of L.selector) {
     const sel = s.size === m.selected;
     if (sel) {
@@ -403,6 +404,15 @@ function drawMoonScene(v: View) {
   }
 
   title(v, 'THE MOON', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
+
+  // Crater counter (top right) so the class can count along; pops on each new crater.
+  const n = m.craters.length;
+  if (n > 0) {
+    const pop = still ? 1 : 1 + 0.35 * Math.max(0, 1 - (now - m.craters[n - 1].born) / 380);
+    const cxr = w - Math.max(w * 0.06, S * 0.08);
+    title(v, String(n), cxr, h * 0.11, 'right', 1.25 * pop);
+    smallLabel(v, n === 1 ? 'crater' : 'craters', cxr, h * 0.2, 'right');
+  }
 }
 
 /* ------------------------------------------------------------------ */

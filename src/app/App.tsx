@@ -7,6 +7,7 @@ import { PhotoViewer } from '../visuals/PhotoViewer';
 import { Stage } from '../visuals/Stage';
 import { BEATS, CHAPTER_LABEL, CHAPTER_ORDER } from './beats';
 import { controller as c } from './controller';
+import { ROCK_NAMES, ROCK_SIZES } from '../chapters/activities';
 import { CueSheet } from './CueSheet';
 import { installKeyboard } from './keyboard';
 import type { ChapterId } from '../content/content';
@@ -161,9 +162,9 @@ function PresenterChrome() {
       </button>
       <button onClick={act(() => c.next())} title="Next (Right)">Next ▶</button>
       {c.beat.scene === 'moon' &&
-        ([1, 2, 3] as const).map((n) => (
+        ROCK_SIZES.map((n) => (
           <button key={n} className={c.moon.selected === n ? 'on' : ''} onClick={act(() => c.select(n))}>
-            {n === 1 ? 'Small' : n === 2 ? 'Medium' : 'Large'}
+            {ROCK_NAMES[n]}
           </button>
         ))}
       <button onClick={act(() => c.reset())} title="Reset (R)">↺ Reset</button>

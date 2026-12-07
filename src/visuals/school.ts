@@ -2,8 +2,11 @@ import { mulberry32 } from './rng';
 
 /**
  * Illustrated school + rocket for the opening and the finale.
- * The school is a friendly GENERIC building (no real photo of the MKA building was
- * supplied) — swap the shapes here if a reference photo arrives.
+ * The school is a simplified drawing of the Montclair Kimberley Academy primary
+ * building, from the presenter's reference photos: low pavilion with a grey
+ * panelled upper storey, brick + glass ground floor under a flat canopy on thin
+ * dark posts, the name above the canopy, a two-storey brick wing to the right,
+ * coloured bollards along the kerb and big trees behind.
  */
 
 const K_BLUE = '#4F86C6';
@@ -24,8 +27,10 @@ export function schoolLayout(w: number, h: number): SchoolLayout {
   const S = Math.min(w, h);
   const aspect = w / h;
   const groundY = h * 0.8;
-  const schoolW = Math.min(w * (aspect < 1.5 ? 0.56 : 0.48), S * 0.95);
-  const schoolX = w * (aspect < 1.5 ? 0.34 : 0.33);
+  const left = w * 0.045;
+  const right = w * (aspect < 1.5 ? 0.66 : 0.635);
+  const schoolW = right - left;
+  const schoolX = (left + right) / 2;
   const padX = w * (aspect < 1.5 ? 0.8 : 0.76);
   const rocketH = S * 0.42;
   return { groundY, schoolX, schoolW, padX, rocketH, rocketRestY: groundY - S * 0.035 - rocketH * 0.5 };
@@ -52,28 +57,6 @@ export function duskSky(ctx: CanvasRenderingContext2D, w: number, h: number, alp
   ctx.restore();
 }
 
-function tree(ctx: CanvasRenderingContext2D, x: number, groundY: number, s: number, seed: number) {
-  const rnd = mulberry32(seed);
-  ctx.fillStyle = '#4A3A34';
-  ctx.fillRect(x - s * 0.07, groundY - s * 0.55, s * 0.14, s * 0.56);
-  const blobs: [number, number, number][] = [
-    [0, -0.95, 0.42],
-    [-0.28, -0.7, 0.32],
-    [0.3, -0.72, 0.33],
-    [0.05, -0.62, 0.34],
-  ];
-  for (const [bx, by, br] of blobs) {
-    ctx.fillStyle = rnd() > 0.5 ? '#4E7A63' : '#5A8A6E';
-    ctx.beginPath();
-    ctx.arc(x + bx * s, groundY + by * s, br * s, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillStyle = 'rgba(244,232,208,0.12)';
-  ctx.beginPath();
-  ctx.arc(x - s * 0.12, groundY - s * 1.05, s * 0.2, 0, Math.PI * 2);
-  ctx.fill();
-}
-
 /** Ground, school, trees and launch pad. `dy` shifts the whole world (lift-off pan). */
 export function drawSchoolWorld(ctx: CanvasRenderingContext2D, w: number, h: number, dy: number, night: boolean) {
   const L = schoolLayout(w, h);
@@ -96,109 +79,7 @@ export function drawSchoolWorld(ctx: CanvasRenderingContext2D, w: number, h: num
   ctx.closePath();
   ctx.fill();
 
-  // School building.
-  const bw = L.schoolW;
-  const bx = L.schoolX - bw / 2;
-  const bh = S * 0.24;
-  const by = gy - bh;
-  const brick = night ? '#A86A58' : '#C47E63';
-  const trim = '#F1E4CC';
-  ctx.fillStyle = 'rgba(10,14,28,0.35)';
-  ctx.fillRect(bx + S * 0.012, by + S * 0.012, bw, bh);
-  ctx.fillStyle = brick;
-  ctx.fillRect(bx, by, bw, bh);
-  // subtle brick courses
-  ctx.strokeStyle = 'rgba(80,40,30,0.18)';
-  ctx.lineWidth = 1;
-  for (let y = by + S * 0.018; y < gy; y += S * 0.018) {
-    ctx.beginPath();
-    ctx.moveTo(bx, y);
-    ctx.lineTo(bx + bw, y);
-    ctx.stroke();
-  }
-  // flat roof with parapet
-  ctx.fillStyle = '#3B4660';
-  ctx.fillRect(bx - S * 0.01, by - S * 0.022, bw + S * 0.02, S * 0.026);
-  // central entrance block with a gable
-  const ew = bw * 0.24;
-  const ex = L.schoolX - ew / 2;
-  const eh = bh * 1.18;
-  const ey = gy - eh;
-  ctx.fillStyle = night ? '#B37462' : '#CF8A6D';
-  ctx.fillRect(ex, ey, ew, eh);
-  ctx.fillStyle = trim;
-  ctx.beginPath();
-  ctx.moveTo(ex - S * 0.014, ey);
-  ctx.lineTo(L.schoolX, ey - ew * 0.38);
-  ctx.lineTo(ex + ew + S * 0.014, ey);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#3B4660';
-  ctx.beginPath();
-  ctx.moveTo(ex + S * 0.006, ey - S * 0.004);
-  ctx.lineTo(L.schoolX, ey - ew * 0.3);
-  ctx.lineTo(ex + ew - S * 0.006, ey - S * 0.004);
-  ctx.closePath();
-  ctx.fill();
-  // round window in the gable area
-  ctx.fillStyle = night ? '#F6CF84' : '#F3C77A';
-  ctx.beginPath();
-  ctx.arc(L.schoolX, ey + eh * 0.2, ew * 0.13, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = trim;
-  ctx.lineWidth = Math.max(2, S * 0.005);
-  ctx.stroke();
-  // double door
-  const dw = ew * 0.46;
-  const dh = bh * 0.42;
-  ctx.fillStyle = trim;
-  ctx.fillRect(L.schoolX - dw / 2 - S * 0.006, gy - dh - S * 0.006, dw + S * 0.012, dh + S * 0.006);
-  ctx.fillStyle = K_BLUE_DARK;
-  ctx.fillRect(L.schoolX - dw / 2, gy - dh, dw, dh);
-  ctx.strokeStyle = trim;
-  ctx.beginPath();
-  ctx.moveTo(L.schoolX, gy - dh);
-  ctx.lineTo(L.schoolX, gy);
-  ctx.stroke();
-  // windows, warm and lit
-  const lit = night ? '#F6CF84' : '#F3C77A';
-  const cols = 3;
-  const rows = 2;
-  for (const side of [-1, 1]) {
-    const x0 = side < 0 ? bx + bw * 0.05 : ex + ew + bw * 0.04;
-    const span = (bw - ew) / 2 - bw * 0.09;
-    const ww = (span / cols) * 0.62;
-    const wh = bh * 0.26;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const wx = x0 + (span / cols) * c + (span / cols - ww) / 2;
-        const wy = by + bh * 0.14 + r * bh * 0.42;
-        ctx.fillStyle = 'rgba(243,199,122,0.18)';
-        ctx.fillRect(wx - S * 0.008, wy - S * 0.008, ww + S * 0.016, wh + S * 0.016);
-        ctx.fillStyle = lit;
-        ctx.fillRect(wx, wy, ww, wh);
-        ctx.strokeStyle = trim;
-        ctx.lineWidth = Math.max(2, S * 0.004);
-        ctx.strokeRect(wx, wy, ww, wh);
-        ctx.beginPath();
-        ctx.moveTo(wx + ww / 2, wy);
-        ctx.lineTo(wx + ww / 2, wy + wh);
-        ctx.stroke();
-      }
-    }
-  }
-  // path to the door
-  ctx.fillStyle = 'rgba(241,228,204,0.35)';
-  ctx.beginPath();
-  ctx.moveTo(L.schoolX - dw * 0.45, gy);
-  ctx.lineTo(L.schoolX + dw * 0.45, gy);
-  ctx.lineTo(L.schoolX + dw * 1.3, h * 1.2);
-  ctx.lineTo(L.schoolX - dw * 1.3, h * 1.2);
-  ctx.closePath();
-  ctx.fill();
-
-  tree(ctx, bx - S * 0.07, gy + S * 0.01, S * 0.16, 3);
-  tree(ctx, bx + bw + S * 0.06, gy + S * 0.005, S * 0.13, 7);
+  drawMKA(ctx, L, S, night);
 
   // Launch pad with a small gantry.
   const pw = L.rocketH * 0.62;
@@ -334,6 +215,190 @@ export function drawPuffs(ctx: CanvasRenderingContext2D, x: number, y: number, S
     ctx.fillStyle = `rgba(236,228,214,${0.55 * (1 - q)})`;
     ctx.beginPath();
     ctx.arc(x + dx, y + dyp, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function brickFill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, S: number, night: boolean) {
+  ctx.fillStyle = night ? '#7E4A40' : '#9A5646';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = night ? 'rgba(30,14,12,0.22)' : 'rgba(50,20,15,0.2)';
+  ctx.lineWidth = 1;
+  for (let yy = y + S * 0.012; yy < y + h; yy += S * 0.012) {
+    ctx.beginPath();
+    ctx.moveTo(x, yy);
+    ctx.lineTo(x + w, yy);
+    ctx.stroke();
+  }
+}
+
+function litWindow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, S: number, night: boolean, frame = '#22262E') {
+  ctx.fillStyle = frame;
+  ctx.fillRect(x - S * 0.004, y - S * 0.004, w + S * 0.008, h + S * 0.008);
+  const g = ctx.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, night ? '#F6CF84' : '#F0C27A');
+  g.addColorStop(1, night ? '#E9B76B' : '#D9A766');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+}
+
+function bigTree(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, seed: number, night: boolean) {
+  const rnd = mulberry32(seed);
+  for (let i = 0; i < 7; i++) {
+    const bx = x + (rnd() - 0.5) * s * 1.3;
+    const by = y - rnd() * s * 0.55;
+    const r = s * (0.28 + rnd() * 0.22);
+    ctx.fillStyle = night ? (rnd() > 0.5 ? '#2C4A3F' : '#335446') : rnd() > 0.5 ? '#3F6A52' : '#4A775C';
+    ctx.beginPath();
+    ctx.arc(bx, by, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** The MKA primary building (see file header). */
+function drawMKA(ctx: CanvasRenderingContext2D, L: SchoolLayout, S: number, night: boolean) {
+  const gy = L.groundY;
+  const left = L.schoolX - L.schoolW / 2;
+  const T = L.schoolW;
+  const mainW = T * 0.7;
+  const lowH = S * 0.115; // brick + glass ground floor
+  const upH = S * 0.115; // panelled upper storey
+  const mainTop = gy - lowH - upH;
+  const wingX = left + mainW - T * 0.03;
+  const wingW = left + T - wingX;
+  const wingH = S * 0.205;
+
+  // Big trees behind the building.
+  bigTree(ctx, left + T * 0.12, mainTop + S * 0.01, S * 0.16, 11, night);
+  bigTree(ctx, left + mainW * 0.95, mainTop + S * 0.02, S * 0.12, 12, night);
+  bigTree(ctx, left + T * 0.98, gy - wingH + S * 0.01, S * 0.12, 13, night);
+
+  // Two-storey brick wing (right, set back).
+  brickFill(ctx, wingX, gy - wingH, wingW, wingH, S, night);
+  ctx.fillStyle = '#3A3F4A';
+  ctx.fillRect(wingX - S * 0.004, gy - wingH - S * 0.008, wingW + S * 0.008, S * 0.01);
+  const cols = 3;
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cw = (wingW - T * 0.04) / cols;
+      const ww = cw * 0.5;
+      const wx = wingX + T * 0.04 + c * cw + (cw - ww) / 2;
+      const wy = gy - wingH + wingH * (0.16 + r * 0.46);
+      litWindow(ctx, wx, wy, ww, wingH * 0.22, S, night);
+    }
+  }
+
+  // Main pavilion — ground floor brick with a long glass front.
+  ctx.fillStyle = 'rgba(10,14,28,0.3)';
+  ctx.fillRect(left + S * 0.01, mainTop + S * 0.01, mainW, lowH + upH);
+  brickFill(ctx, left, gy - lowH, mainW, lowH, S, night);
+  const gx0 = left + mainW * 0.2;
+  const gx1 = left + mainW * 0.93;
+  const gTop = gy - lowH * 0.78;
+  litWindow(ctx, gx0, gTop, gx1 - gx0, lowH * 0.78, S, night, '#2A2F38');
+  ctx.strokeStyle = '#2A2F38';
+  ctx.lineWidth = Math.max(2, S * 0.004);
+  for (let x = gx0; x < gx1; x += S * 0.045) {
+    ctx.beginPath();
+    ctx.moveTo(x, gTop);
+    ctx.lineTo(x, gy);
+    ctx.stroke();
+  }
+
+  // Upper storey: grey-taupe panels with fine horizontal ribs and a louvred end.
+  const panel = night ? '#7D7B72' : '#A8A596';
+  ctx.fillStyle = panel;
+  ctx.fillRect(left, mainTop, mainW, upH);
+  ctx.strokeStyle = night ? 'rgba(20,20,20,0.18)' : 'rgba(40,40,30,0.16)';
+  ctx.lineWidth = 1;
+  for (let y = mainTop + S * 0.006; y < mainTop + upH; y += S * 0.006) {
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(left + mainW, y);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = night ? 'rgba(20,20,20,0.35)' : 'rgba(40,40,30,0.3)';
+  ctx.lineWidth = Math.max(1, S * 0.002);
+  for (let x = left + mainW * 0.11; x < left + mainW; x += S * 0.034) {
+    ctx.beginPath();
+    ctx.moveTo(x, mainTop);
+    ctx.lineTo(x, mainTop + upH);
+    ctx.stroke();
+  }
+  // louvred left end
+  ctx.fillStyle = night ? '#6A6961' : '#8F8C80';
+  ctx.fillRect(left, mainTop + upH * 0.12, mainW * 0.1, upH * 0.88);
+  ctx.strokeStyle = 'rgba(30,30,30,0.35)';
+  for (let y = mainTop + upH * 0.16; y < mainTop + upH; y += S * 0.009) {
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(left + mainW * 0.1, y);
+    ctx.stroke();
+  }
+  // dark upper windows
+  ctx.fillStyle = night ? '#1E2430' : '#2B3240';
+  ctx.fillRect(left + mainW * 0.24, mainTop + upH * 0.14, mainW * 0.2, upH * 0.42);
+  ctx.fillRect(left + mainW * 0.55, mainTop + upH * 0.14, mainW * 0.2, upH * 0.42);
+  ctx.fillStyle = 'rgba(205,233,242,0.12)';
+  ctx.fillRect(left + mainW * 0.24, mainTop + upH * 0.14, mainW * 0.2, upH * 0.12);
+  ctx.fillRect(left + mainW * 0.55, mainTop + upH * 0.14, mainW * 0.2, upH * 0.12);
+  // roof edge
+  ctx.fillStyle = '#3A3F4A';
+  ctx.fillRect(left - S * 0.003, mainTop - S * 0.006, mainW + S * 0.006, S * 0.008);
+
+  // Flat canopy on thin dark posts.
+  const cy = gy - lowH;
+  const cx0 = left - S * 0.015;
+  const cx1 = left + mainW * 0.97;
+  ctx.fillStyle = '#2A2F38';
+  ctx.fillRect(cx0, cy - S * 0.004, cx1 - cx0, S * 0.012);
+  ctx.fillStyle = night ? 'rgba(246,207,132,0.18)' : 'rgba(240,194,122,0.14)';
+  ctx.fillRect(cx0, cy + S * 0.008, cx1 - cx0, S * 0.012);
+  ctx.fillStyle = '#2A2F38';
+  const postW = Math.max(2, S * 0.006);
+  for (let i = 0; i <= 7; i++) {
+    const px = cx0 + S * 0.02 + ((cx1 - cx0 - S * 0.04) * i) / 7;
+    ctx.fillRect(px - postW / 2, cy, postW, lowH + S * 0.012);
+  }
+
+  // Name above the canopy, in silver letters.
+  const text = 'MONTCLAIR KIMBERLEY ACADEMY';
+  const maxW = mainW * 0.8;
+  let fs = S * 0.028;
+  ctx.font = `600 ${fs}px Nunito, system-ui, sans-serif`;
+  const tw = ctx.measureText(text).width;
+  if (tw > maxW) {
+    fs *= maxW / tw;
+    ctx.font = `600 ${fs}px Nunito, system-ui, sans-serif`;
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(20,20,26,0.45)';
+  ctx.fillText(text, left + mainW * 0.55 + 1.5, cy - S * 0.012 + 1.5);
+  ctx.fillStyle = '#F1F1EE';
+  ctx.fillText(text, left + mainW * 0.55, cy - S * 0.012);
+
+  // Kerb, drive and the coloured bollards.
+  ctx.fillStyle = night ? 'rgba(120,126,136,0.55)' : 'rgba(150,156,164,0.6)';
+  ctx.fillRect(left - S * 0.02, gy, T + S * 0.03, S * 0.012);
+  const bollards = ['#2E8B57', '#D9443B', '#E9C23B', '#2F6FB8'];
+  const bh = S * 0.04;
+  const bwid = S * 0.012;
+  bollards.forEach((col, i) => {
+    const x = left + mainW * (0.36 + i * 0.13);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.roundRect(x - bwid / 2, gy + S * 0.012 - bh, bwid, bh, [bwid / 2, bwid / 2, 1, 1]);
+    ctx.fill();
+  });
+  // Shrubs along the front.
+  const rnd = mulberry32(21);
+  for (let i = 0; i < 9; i++) {
+    const x = left + (mainW * 0.32 * i) / 8 - S * 0.02;
+    const r = S * (0.022 + rnd() * 0.015);
+    ctx.fillStyle = night ? '#2F5242' : rnd() > 0.5 ? '#4E7A57' : '#5B8A60';
+    ctx.beginPath();
+    ctx.arc(x, gy + S * 0.005 - r * 0.6, r, 0, Math.PI * 2);
     ctx.fill();
   }
 }

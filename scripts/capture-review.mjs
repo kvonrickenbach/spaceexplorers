@@ -46,17 +46,24 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('06-moon-small-impact.png');
   await wait(p, 900);
   await shot('07-moon-small-crater.png');
-  await p.keyboard.press('3');
+  await p.keyboard.press('5');
   await wait(p, 500);
-  await shot('08-moon-ready-large.png');
+  await shot('08-moon-ready-giant.png');
   await p.keyboard.press('Space');
   await wait(p, 900);
-  await shot('09-moon-large-impact.png');
+  await shot('09-moon-giant-impact.png');
   await wait(p, 1200);
-  await shot('10-moon-small-vs-large.png');
+  await shot('10-moon-tiny-vs-giant.png');
+  for (const k of ['2', '4', '3', '1', '5', '2', '4', '3', '1', '2']) {
+    await p.keyboard.press(k);
+    await p.keyboard.press('Space');
+    await wait(p, 1600);
+  }
+  await wait(p, 500);
+  await shot('11-moon-twelve-craters.png');
   await p.keyboard.press('p');
   await wait(p, 1000);
-  await shot('11-moon-photo-placeholder.png');
+  await shot('12-moon-photo-placeholder.png');
   await ctx.close();
 }
 
@@ -74,14 +81,17 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 1500);
   await p.keyboard.press('Space');
   await wait(p, 2200);
-  await p.keyboard.press('3');
+  await p.keyboard.press('5');
   await wait(p, 1500);
   await p.keyboard.press('Space');
   await wait(p, 2200);
-  await p.keyboard.press('2');
-  await wait(p, 1200);
-  await p.keyboard.press('Space');
-  await wait(p, 2400);
+  for (const k of ['3', '2', '4']) {
+    await p.keyboard.press(k);
+    await wait(p, 900);
+    await p.keyboard.press('Space');
+    await wait(p, 1900);
+  }
+  await wait(p, 600);
   await p.keyboard.press('p');
   await wait(p, 2500);
   await ctx.close();

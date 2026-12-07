@@ -1,6 +1,6 @@
 # Presenter guide — draft for the Moon vertical slice
 
-Matches build 0.3.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
+Matches build 0.4.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
 ## Before the children arrive
@@ -26,7 +26,7 @@ Matches build 0.3.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 | Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays. Next rock ready at 1.5 s. |
 | 3 | “What if we try a really BIG rock?” | Big rock waits; first crater stays. |
 | Space | “This one’s heavy! Three, two, one, THROW!” | Big crater next to the small one. |
-| 1/2/3 + Space | Optional: “One more?” | Space always throws here; it never leaves the Moon. |
+| 1–5 + Space | “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” then “Let’s count the craters!” | Stretch as long as you like: Space always throws here and never leaves the Moon. Counter top-right. R clears the Moon for another round. |
 | P or → | “Let’s find real craters! A big one? A little one?” | Full Moon photo. P again returns to the craters. |
 | Space | “Next stop: an icy space rock. Ready to fly?” | Travel. |
 

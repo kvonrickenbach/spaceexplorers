@@ -91,8 +91,8 @@ export const BEATS: Beat[] = [
     title: 'The Moon',
     primaryLabel: 'THROW the selected rock (repeats; never advances)',
     notes: {
-      say: '“Those circles are holes called craters. Let’s try a tiny space rock.” (1) — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “What if we try a really BIG rock?” (3) — “Three, two, one, THROW!” (Space)',
-      key: '1 / 2 / 3 choose size · Space on THROW · P or Right = real photo',
+      say: '“Those circles are holes called craters. Let’s try a tiny space rock.” (1) — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “What about a GIANT rock?” (5) — “Three, two, one, THROW!” (Space) — then turns: “Who wants to pick the next rock?” (1–5, Space) and count the craters together (counter top-right).',
+      key: '1–5 choose rock (tiny → giant) · Space on THROW · P or Right = real photo',
       response: 'Rock flies ~0.8 s, dusty thump, crater stays. Next rock is ready ~1.5 s after the press.',
     },
   },

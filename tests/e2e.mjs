@@ -210,10 +210,10 @@ try {
     record('B02', 'Selected rock waits indefinitely; launch starts on keydown; crater on contact', onMoon && idle.moon.launches === 0 && idle.moon.selected === 1 && lat.throwing && mid.moon.craters.length === 0 && hit.moon.craters.length === 1, `30 s idle → launches=${idle.moon.launches}; keydown→state ${lat.ms.toFixed(2)} ms, next frame ≤${fr.toFixed(0)} ms (headless); no crater at 400 ms, crater at ~950 ms`);
 
     await wait(page, 700);
-    await key(page, '3');
+    await key(page, '5');
     await key(page, 'Space');
     await wait(page, 1700);
-    await key(page, '2');
+    await key(page, '3');
     await key(page, 'Space');
     await wait(page, 1700);
     s = await st(page);
@@ -223,7 +223,7 @@ try {
     const c = s.moon.craters;
     const noOverlap = c.length === 3 && sep(c[0], c[1]) > (c[0].r + c[1].r) * 1.1 && sep(c[0], c[2]) > (c[0].r + c[2].r) * 1.1 && sep(c[1], c[2]) > (c[1].r + c[2].r) * 1.1;
     await page.screenshot({ path: join(OUT, 'b03-three-craters-1080p.png') });
-    record('B03', 'Three distinct persistent craters (1, 3, 2)', sizes === '1,3,2' && radii[1] / radii[0] > 3 && noOverlap, `sizes=${sizes}; radii (moon-radius units)=${radii.join(', ')}; large/small=${(radii[1] / radii[0]).toFixed(2)}×; first three sites non-overlapping=${noOverlap}. Projected legibility = human check (B08).`);
+    record('B03', 'Three distinct persistent craters (tiny 1, giant 5, medium 3)', sizes === '1,5,3' && radii[1] / radii[0] > 4 && noOverlap, `sizes=${sizes}; radii (moon-radius units)=${radii.join(', ')}; giant/tiny=${(radii[1] / radii[0]).toFixed(2)}×; first three sites non-overlapping=${noOverlap}. Projected legibility = human check (B08).`);
 
     // B04: rapid keys during throw, R during throw, P during throw
     const l0 = s.moon.launches;
@@ -319,6 +319,28 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- B03b five sizes + long play ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toMoon(page);
+    await wait(page, 600);
+    for (let i = 0; i < 24; i++) {
+      await key(page, String((i % 5) + 1));
+      await key(page, 'Space');
+      await wait(page, 1560);
+    }
+    const s = await st(page);
+    const c = s.moon.craters;
+    const r5 = [1, 2, 3, 4, 5].map((n) => c.find((x) => x.size === n)?.r ?? 0);
+    const increasing = r5.every((r, i) => i === 0 || r > r5[i - 1]);
+    let minSep = 9;
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) minSep = Math.min(minSep, Math.hypot(c[i].x - c[j].x, c[i].y - c[j].y));
+    await page.screenshot({ path: join(OUT, 'b03b-24-craters-720p.png') });
+    record('B03b', 'Five rock sizes (keys 1–5); 24 throws in a row land in 24 different places', c.length === 24 && increasing && minSep > 0.1 && s.beat === 'M01', `craters=${c.length}; radii tiny→giant=${r5.join(', ')} (increasing=${increasing}); closest pair of crater centres=${minSep.toFixed(2)} moon radii; still on ${s.beat}`);
+    await ctx.close();
+  }
+
   /* ---------------- A04 resolutions ---------------- */
   {
     const sizes = [
@@ -332,7 +354,7 @@ try {
       const { ctx, page } = await newPage({ width: w, height: h });
       await start(page);
       await toMoon(page);
-      await key(page, '3');
+      await key(page, '5');
       await wait(page, 600);
       await page.screenshot({ path: join(OUT, `a04-moon-ready-${w}x${h}.png`) });
       // geometry check: moon + selector inside a 5 % safe inset

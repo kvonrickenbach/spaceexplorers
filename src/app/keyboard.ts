@@ -64,7 +64,9 @@ export function installKeyboard() {
       case '1':
       case '2':
       case '3':
-        c.select(Number(k) as 1 | 2 | 3);
+      case '4':
+      case '5':
+        c.select(Number(k) as 1 | 2 | 3 | 4 | 5);
         break;
       case 'r':
         c.reset();

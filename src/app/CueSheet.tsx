@@ -19,11 +19,13 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
   {
     heading: '5–10 min · Crater Makers',
     rows: [
-      ['1', '“Let’s try a tiny space rock.” Small rock appears and waits.'],
+      ['1', '“Let’s try a tiny space rock.” Tiny rock appears and waits.'],
       ['SPACE', '“Pick up your pretend rock. Three, two, one, THROW!” Press on THROW. Gentle seated throw.'],
-      ['3', '“What if we try a really BIG rock?” Big rock appears; first crater stays.'],
-      ['SPACE', '“This one’s heavy! Three, two, one, THROW!” Compare the craters.'],
-      ['1/2/3 + SPACE', 'Optional: “One more?” Space always throws here — it never leaves the Moon.'],
+      ['5', '“What about a GIANT rock?” Giant rock appears; first crater stays.'],
+      ['SPACE', '“This one’s heavy! Three, two, one, THROW!” Compare: tiny crater, giant crater.'],
+      ['1–5 + SPACE', 'Turns (stretch as long as you like): “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” Press their number, everyone throws.'],
+      ['—', '“How many craters now? Let’s count!” (counter top-right). “Can we fill the whole Moon?” Space never leaves the Moon.'],
+      ['R', 'Optional: “Let’s give the Moon a fresh face” — clears craters for another round.'],
       ['P or →', '“Let’s find real craters! A big one? A little one?” Real Moon photo.'],
       ['SPACE', '“Next stop: an icy space rock. Ready to fly?” Travel.'],
     ],
