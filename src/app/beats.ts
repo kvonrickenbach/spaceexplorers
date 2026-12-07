@@ -361,7 +361,7 @@ export const BEATS: Beat[] = [
     title: 'Space Camera',
     primaryLabel: 'Point the camera (tap the sky or Space), then add pictures',
     notes: {
-      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — let’s count to 30!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
+      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — that’s as long as singing “Twinkle, Twinkle, Little Star”!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
       key: 'Tap a dark spot (or Space) · Space ×2 more · R = start again',
       response: 'Frame flies from the tapped spot to the middle with the real single picture; the middle step is labelled an illustration; the finished photo last, credited “Photo by our presenter”. A pile of picture cards grows on the left.',
     },

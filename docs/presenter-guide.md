@@ -187,7 +187,7 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 |---|---|---|
 | — | “Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” | A dark starry sky; a dashed square pulses at the default spot. |
 | Tap / click (or Space) | A child taps a dark spot (or you press Space for the default spot). | A frame flies from that spot to the middle. |
-| — | “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds. Let’s count to 30!” (count together, as far as the room’s patience lasts) | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left, with “ONE picture takes about 30 seconds. Let’s count to 30!” under it. |
+| — | “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — as long as singing “Twinkle, Twinkle, Little Star”!” (optional: sing it together) | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left, with “ONE picture takes about 30 seconds: as long as singing “Twinkle, Twinkle, Little Star”!” under it. |
 | Space | “Let’s add more and more pictures…” | The picture gets clearer; the pile of cards grows. Labelled “Many pictures together — illustration”. |
 | Space | “ALL the pictures together — WOW! The Orion Nebula! All those pictures took 8 to 10 hours. That’s as long as you sleep at night!” | Your finished photo. “Photo by our presenter”. Under the pile: “ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!” |
 | Space | “My real camera takes lots of long pictures, then I put them together and bring out the colours.” | Finished photo, held. |

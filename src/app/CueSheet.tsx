@@ -77,7 +77,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     heading: 'Space Camera · why the telescope moves, find what’s hiding',
     rows: [
       ['— · SPACE ×3', '“How did I take these pictures? With a TELESCOPE! But the Earth is spinning” — like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
-      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 seconds: “count to 30!”) · more pictures (illustration) · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
+      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 seconds: as long as singing “Twinkle, Twinkle”) · more pictures (illustration) · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
       ['SPACE ×2', '“I take lots of long pictures and bring out the colours.” · “Let’s fly back home to school.”'],
     ],
   },

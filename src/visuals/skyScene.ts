@@ -187,7 +187,7 @@ export function drawSkyGame(v: View) {
   const timeP = st === 1 ? smooth(0.6, 1, p) : fresh ? smooth(0.3, 0.9, p) : 1;
   const timeText =
     st === 1
-      ? 'ONE picture takes about 30 seconds. Let’s count to 30!'
+      ? 'ONE picture takes about 30 seconds: as long as singing “Twinkle, Twinkle, Little Star”!'
       : st === 2
         ? 'Picture after picture after picture…'
         : 'ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!';
