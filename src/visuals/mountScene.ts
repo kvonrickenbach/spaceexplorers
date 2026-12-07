@@ -261,11 +261,13 @@ export function drawMount(v: View) {
     // headings and labels
     if (st === 0) {
       const sinceEnter = clamp((now - v.c.beatEnteredAt) / 800);
-      stepHeading(v, 'The Earth is spinning!', h * 0.1, sinceEnter);
+      const butP = clamp((now - v.c.beatEnteredAt - 1600) / 800);
+      stepHeading(v, 'How did I take my pictures? With a TELESCOPE!', h * 0.08, sinceEnter, 0.72);
+      stepHeading(v, 'But… the Earth is SPINNING!', h * 0.18, butP);
       tag(v, 'Like a merry-go-round, so the stars slowly slide across the sky. (Sped up — really it takes all night!)', w * 0.7, h * 0.66, {
         side: 'center',
         maxW: w * 0.44,
-        p: smooth(0.15, 1, sinceEnter),
+        p: butP,
       });
     } else if (st === 1) {
       stepHeading(v, 'No motor…', h * 0.1, p);

@@ -117,11 +117,11 @@ export const BEATS: Beat[] = [
     scene: 'moon',
     music: true,
     title: 'The Moon',
-    primaryLabel: 'THROW the selected rock (repeats; never advances)',
+    primaryLabel: 'THROW the selected rock — mission: one crater of every size (then Space moves on)',
     notes: {
-      say: '“Those holes are called craters. Space rocks made them! Let’s try a tiny space rock.” (1) — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “What about a GIANT rock?” (5) — “Three, two, one, THROW!” (Space) — then turns: “Who wants to pick the next rock?” (1–5, Space) and count the craters together (counter top-right).',
-      key: '1–5 choose rock (tiny → giant) · Space on THROW · P or Right = real photo',
-      response: 'Rock flies ~0.8 s, dusty thump, crater stays. Next rock is ready ~1.5 s after the press.',
+      say: '“Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “Who wants to pick the next rock?” (1–5, then Space) — after the fifth size: “MISSION COMPLETE! Which crater is the biggest? Bigger rock, BIGGER crater!”',
+      key: '1–5 choose rock (tiny → giant) · Space on THROW · after the mission Space = real photo (1–5 first for a bonus throw) · R = restart the mission',
+      response: 'Rock flies ~0.8 s, dusty thump, crater stays and the rock gets a green tick (“N of 5 sizes”). ~1.5 s later the next missing size is ready. Fifth size: chime, “MISSION COMPLETE!” and “Bigger rock → BIGGER crater!”.',
     },
   },
   {
@@ -198,7 +198,7 @@ export const BEATS: Beat[] = [
     music: false,
     primaryLabel: 'Round and round → how long is one trip',
     notes: {
-      say: '“Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.” (Space) “Watch it go… slow and frozen far away… then ZOOM, close to the Sun, it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!” (Space) “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a great-grandparent! And the comet in my photo, Comet ZTF, takes about 50,000 years!” (Space)',
+      say: '“Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.” (Space) “Watch it go… slow and frozen far away… then ZOOM, close to the Sun, it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!” (Space) “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a grandparent! And the comet in my photo, Comet ZTF, takes about 50,000 years!” (Space)',
       key: 'Space ×2 · Space = tail game · R = start again',
       response: 'Dashed oval loop with the Sun near one end and Earth on a small circle. The comet goes round, slow far out and fast near the Sun, tails growing near the Sun and always pointing away. Last: three trip lengths.',
     },
@@ -291,11 +291,11 @@ export const BEATS: Beat[] = [
     music: true,
     travelIn: true,
     title: 'More Stars!',
-    primaryLabel: 'MORE stars ×3 → zoom out → STIR ×3 into a spiral (7 steps), then the Andromeda photo',
+    primaryLabel: 'MORE stars ×3 → zoom out → STIR ×3 into a spiral → ARMS (ribbon toy) → where our Sun lives (9 steps), then the town picture',
     notes: {
-      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — “Look, a big round cloud of stars. Gravity pulls them together and makes them spin. Everybody stir with your hands — round and round! STIR!” (Space) — “STIR FASTER!” (Space) — “STIR EVEN FASTER!” (Space) — “We made a spiral galaxy!” Then Space for the real one.',
-      key: 'Space ×7 for the activity · Space = Andromeda photo · R = back to one star',
-      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a round cloud of stars. Each stir (~1.9 s): gold swirl arrows (faster each time) and “STIR!” → “STIR FASTER!” → “STIR EVEN FASTER!”, the cloud turns and the spiral arms wind in a bit more; after the third, “A GALAXY!”. Counts are pretend, not real populations.',
+      say: '“Here is ONE star. Our Sun is a star! Want more? Everybody shout: MORE STARS!” (Space) “Louder!” (Space) “Even LOUDER!” (Space) “Whoa — too many to count! Let’s fly way, way back…” (Space) “A giant cloud of stars, all jumbled up. Let’s stir it — make circles with your finger! STIR!” (Space) “STIR FASTER!” (Space) “STIR EVEN FASTER!” (Space) “A GALAXY! A giant family of stars, all spinning together.” (Space) “Galaxies have ARMS that spin around — like a ribbon toy! Still, the ribbons flop down; spin it and they swirl out behind. Where does our Sun live? Point!” (Space) “This is like OUR galaxy, the Milky Way. Our Sun lives HERE — out in an arm, not in the middle!” Then Space for the town picture.',
+      key: 'Space ×9 for the activity · Space = our-town picture · R = back to one star',
+      response: 'Big gold heading on every step: ONE star → 10 → 100 → 1,000 (counts up) → “Whoa! A giant cloud of stars!” → STIR!/STIR FASTER!/STIR EVEN FASTER! (~1.9 s each, swirl arrows) → “A GALAXY!” → “Galaxies have ARMS that spin around!” (ARM labels + ribbon-toy card) → “Our galaxy: the MILKY WAY!” (ring on our Sun). A chip at the bottom says what to shout or do. Counts and the Sun spot are pretend, not real.',
     },
   },
   {
@@ -348,7 +348,7 @@ export const BEATS: Beat[] = [
     title: 'Space Camera',
     primaryLabel: 'Next: no motor → motor ON → why a long picture',
     notes: {
-      say: '“Did you know the Earth is spinning? Like a merry-go-round! So the stars slowly slide across the sky — this is super sped up, really it takes all night.” (Space) “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” (Space) “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” (Space) “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.”',
+      say: '“How did I take all these pictures? With a TELESCOPE! But… the Earth is spinning! Like a merry-go-round! So the stars slowly slide across the sky — this is super sped up, really it takes all night.” (Space) “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” (Space) “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” (Space) “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.”',
       key: 'Space ×3 · R = start again',
       response: 'Sky turns about a point above the screen. No motor: target leaves the dashed circle, camera picture shows streaks. Motor ON: telescope follows, gear spins, picture shows sharp dots. Last: drops of light fill the camera bucket; the eye cup keeps starting over.',
     },
@@ -361,7 +361,7 @@ export const BEATS: Beat[] = [
     title: 'Space Camera',
     primaryLabel: 'Point the camera (tap the sky or Space), then add pictures',
     notes: {
-      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
+      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — let’s count to 30!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
       key: 'Tap a dark spot (or Space) · Space ×2 more · R = start again',
       response: 'Frame flies from the tapped spot to the middle with the real single picture; the middle step is labelled an illustration; the finished photo last, credited “Photo by our presenter”. A pile of picture cards grows on the left.',
     },
@@ -387,9 +387,9 @@ export const BEATS: Beat[] = [
     travelIn: true,
     primaryLabel: 'Fuel the rocket (5 places) → countdown 5…1 → blast off and land at school, then the photo collage',
     notes: {
-      say: '“Time to fly home! Our rocket needs power — from everything we saw! Moon power: STOMP like rocks landing!” (Space) “Sun power: rub your hands, warm!” (Space) “Comet power: WHOOSH!” (Space) “Space cloud power: twinkle your fingers like new stars!” (Space) “Galaxy power: SPIN around!” (Space) “Full power! Count with me: five (Space), four (Space), three (Space), two (Space), one (Space)…” (Space) “BLAST OFF!” — watch the rocket land — “Welcome home, Space Explorers!” Then Space for all our pictures.',
+      say: '“Time to fly home! Our rocket needs power — from everything we saw! Moon power: STOMP your feet like rocks landing!” (Space) “Sun power: rub your hands, warm!” (Space) “Comet power: WHOOSH!” (Space) “Space cloud power: twinkle your fingers like new stars!” (Space) “Galaxy power: STIR your hands round and round!” (Space) “Full power! Count with me: five (Space), four (Space), three (Space), two (Space), one (Space)…” (Space) “BLAST OFF!” — watch the rocket land — “Welcome home, Space Explorers!” Then Space for all our pictures.',
       key: 'Space ×5 fuel · Space ×5 countdown · Space = blast off and landing (8 s) · Space = photo collage · R = start the power-up again',
-      response: 'Space: the rocket idles beside five fuel cells (Moon, Sun, Comet, Space Cloud, Galaxy). Each press fills the next cell, lights its picture and pops its action word (STOMP! RUB HANDS! WHOOSH! TWINKLE! SPIN!). Then big countdown numbers 5–1 while the rocket rumbles. Then BLAST OFF!: the rocket lifts away, the scene becomes the school at night, the rocket comes down onto its pad with smoke puffs, and “Welcome home, Space Explorers!” appears. Reduced motion: a calm dissolve to the rocket parked at school.',
+      response: 'Space: the rocket idles beside five fuel cells (Moon, Sun, Comet, Space Cloud, Galaxy). Each press fills the next cell, lights its picture and pops its action word (STOMP! RUB HANDS! WHOOSH! TWINKLE! STIR!). Then big countdown numbers 5–1 while the rocket rumbles. Then BLAST OFF!: the rocket lifts away, the scene becomes the school at night, the rocket comes down onto its pad with smoke puffs, and “Welcome home, Space Explorers!” appears. Reduced motion: a calm dissolve to the rocket parked at school.',
     },
   },
   {

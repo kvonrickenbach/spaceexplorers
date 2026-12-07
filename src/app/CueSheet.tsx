@@ -20,11 +20,9 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
   {
     heading: '5–10 min · Crater Makers',
     rows: [
-      ['1 · SPACE', '“Space rocks made them! Let’s try a tiny one.” “Pick up your pretend rock. Three, two, one, THROW!” Press on THROW.'],
-      ['5 · SPACE', '“What about a GIANT rock? Three, two, one, THROW!” Compare: tiny crater, giant crater.'],
-      ['1–5 + SPACE', 'Turns (stretch as long as you like): “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” Press their number, everyone throws.'],
-      ['—', '“How many craters now? Let’s count!” (counter top-right). “Can we fill the whole Moon?” Space never leaves the Moon.'],
-      ['R', 'Optional: “Let’s give the Moon a fresh face” — clears craters for another round.'],
+      ['—', '“Space rocks made them! Our MISSION: one crater of EVERY size!” (ticks on the rock picker, “0 of 5 sizes”)'],
+      ['SPACE ×5', '“Three, two, one, THROW!” each time. Space alone goes tiny → giant; or 1–5 lets a child pick (only new sizes earn a tick).'],
+      ['—', '5th size lands: “MISSION COMPLETE! Bigger rock → BIGGER crater!” Then SPACE moves on. Bonus: 1–5 + SPACE throws once more. R restarts.'],
       ['P or →', '“Let’s find real craters! A big one? A little one?” Real Moon photo.'],
       ['SPACE', '“Next stop: our very own star — the Sun!” Travel.'],
     ],
@@ -70,7 +68,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Galaxy · MORE STARS!, our town, Andromeda',
     rows: [
-      ['SPACE ×7', '“One star — want more?” MORE! · even more · MORE STARS! · zoom out to a cloud · STIR! · STIR FASTER! · STIR EVEN FASTER! — “A galaxy!”'],
+      ['SPACE ×9', 'ONE star (“shout MORE STARS!”) · 10 · 100 · 1,000 “too many to count!” · zoom out: a jumbled cloud · STIR! · STIR FASTER! · STIR EVEN FASTER! — “A GALAXY!” · ARMS that spin (ribbon toy) — “where does our Sun live? Point!” · ring: our Sun, out in an arm of the Milky Way'],
       ['SPACE ×4', 'Pretend: Earth = our HOUSE · Sun + planets = our STREET · our galaxy = our whole TOWN (every light a star) · Andromeda = another town far away — just a fuzzy glow.'],
       ['SPACE ×6', 'My Andromeda photo: hidden black hole · blue arms: baby stars · dark dust · two neighbor galaxies · bright dots = stars in OUR galaxy. SPACE: camera.'],
     ],
@@ -78,15 +76,15 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Space Camera · why the telescope moves, find what’s hiding',
     rows: [
-      ['— · SPACE ×3', '“The Earth spins like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
-      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! · more pictures (illustration) · ALL together — the Orion Nebula! “When I pointed my camera at a dark-looking spot…”'],
+      ['— · SPACE ×3', '“How did I take these pictures? With a TELESCOPE! But the Earth is spinning” — like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
+      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 seconds: “count to 30!”) · more pictures (illustration) · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
       ['SPACE ×2', '“I take lots of long pictures and bring out the colours.” · “Let’s fly back home to school.”'],
     ],
   },
   {
     heading: 'Back to school',
     rows: [
-      ['SPACE ×5', 'Fuel the rocket: Moon STOMP! · Sun RUB HANDS! · Comet WHOOSH! · Cloud TWINKLE! · Galaxy SPIN!'],
+      ['SPACE ×5', 'Fuel the rocket: Moon STOMP! · Sun RUB HANDS! · Comet WHOOSH! · Cloud TWINKLE! · Galaxy STIR!'],
       ['SPACE ×6', 'Countdown: 5… 4… 3… 2… 1… BLAST OFF! Lands at school: “Welcome home!” SPACE: photo collage — “Which was your favorite?” Holds.'],
     ],
   },

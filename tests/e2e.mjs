@@ -277,7 +277,7 @@ try {
     await repeatKey(page, ' ', 'Space', 30);
     await wait(page, 1700);
     const b5 = await st(page);
-    record('B05', 'Space after impact throws again; only P/Right leave the Moon activity', b5.beat === 'M01' && b5.moon.craters.length === 2, `beat=${b5.beat}, craters=${b5.moon.craters.length} after 2 presses + 30 auto-repeats`);
+    record('B05', 'Space after impact throws again (mission not finished); held Space never skips the activity', b5.beat === 'M01' && b5.moon.craters.length === 2, `beat=${b5.beat}, craters=${b5.moon.craters.length} after 2 presses + 30 auto-repeats`);
 
     // B06: P → photo fills, aspect preserved; P back; craters kept
     await key(page, 'p');
@@ -293,6 +293,30 @@ try {
     await wait(page, 300);
     const back = await st(page);
     record('B06', 'P shows full photo (contain, uncropped), discovered; P returns with craters intact', ph.beat === 'M06' && box.fit === 'contain' && box.w >= 1800 && ph.discovered.includes('moon') && back.beat === 'M01' && back.moon.craters.length === 2, `object-fit=${box.fit}, image ${box.nw}×${box.nh} in ${box.w}×${box.h} box; label="${box.label}"; back on ${back.beat} with ${back.moon.craters.length} craters`);
+
+    // B05b: mission — one crater of every size; then Space moves on (a rock pick allows a bonus throw)
+    const mk0 = await st(page);
+    for (let i = 0; i < 3; i++) {
+      await key(page, 'Space');
+      await wait(page, 1650);
+    }
+    const mk1 = await st(page);
+    await key(page, '3');
+    await key(page, 'Space');
+    await repeatKey(page, ' ', 'Space', 10);
+    await wait(page, 1650);
+    const mk2 = await st(page);
+    await key(page, 'Space');
+    await wait(page, 600);
+    const mk3 = await st(page);
+    await key(page, 'p'); // back to the craters for A05
+    await wait(page, 300);
+    record(
+      'B05b',
+      'Crater mission: Space lines up each missing size; after all 5 sizes, a rock pick gives a bonus throw and Space moves on',
+      mk0.moon.made.join() === '1,2' && mk1.moon.complete && mk1.moon.made.join() === '1,2,3,4,5' && mk1.beat === 'M01' && mk1.moon.craters.map((c) => c.size).join() === '1,2,3,4,5' && mk2.moon.craters.length === 6 && mk2.beat === 'M01' && mk3.beat === 'M06',
+      `start sizes [${mk0.moon.made}]; 3 more Space → sizes thrown ${mk1.moon.craters.map((c) => c.size).join(',')}, complete=${mk1.moon.complete}; key 3 + Space (+10 repeats) → ${mk2.moon.craters.length} craters on ${mk2.beat}; Space → ${mk3.beat}`,
+    );
 
     // A05: hold Space on photo beats / nav beats must not skip multiple beats
     await key(page, 'ArrowRight');
@@ -911,20 +935,26 @@ try {
     await start(page);
     await toChapter(page, 5);
     await wait(page, 4800);
+    await page.screenshot({ path: join(OUT, 'c03-galaxy-one-star-words-720p.png') });
+    await page.evaluate(() => { window.__lseHideWords = true; }); // count stars, not words
+    await wait(page, 200);
     const stats = [await frameStats(page)];
     let oneStep = true;
-    for (let sIdx = 1; sIdx <= 7; sIdx++) {
+    for (let sIdx = 1; sIdx <= 9; sIdx++) {
       await key(page, 'Space');
       await repeatKey(page, ' ', 'Space', 6);
       await key(page, 'Space');
       const m = await st(page);
       oneStep &&= m.galaxy.stage === sIdx;
       await wait(page, sIdx === 4 ? 2600 : sIdx > 4 ? 2200 : 1200);
-      stats.push(await frameStats(page));
+      if (sIdx <= 7) stats.push(await frameStats(page));
       if (sIdx === 4) await page.screenshot({ path: join(OUT, 'c03-galaxy-cloud-720p.png') });
+      if (sIdx === 7) await page.screenshot({ path: join(OUT, 'c03-galaxy-720p.png') });
+      if (sIdx === 7) await page.evaluate(() => { window.__lseHideWords = false; });
+      if (sIdx === 8) await page.screenshot({ path: join(OUT, 'c03-galaxy-arms-ribbon-toy-720p.png') });
     }
-    await page.screenshot({ path: join(OUT, 'c03-galaxy-720p.png') });
-    const stirred = (await st(page)).galaxy.stage === 7;
+    await page.screenshot({ path: join(OUT, 'c03-galaxy-our-sun-720p.png') });
+    const stirred = (await st(page)).galaxy.stage === 9;
     const b = stats.map((x) => x.bright);
     const escalates = b[1] > b[0] && b[2] > b[1] * 1.5 && b[3] > b[2] * 1.5;
     const silhouette = stats[4].innerShare > 0.85 && stats[4].innerShare > stats[3].innerShare + 0.2;
@@ -932,7 +962,7 @@ try {
     await wait(page, 800);
     const ph = await st(page);
     const stays = stats[7].innerShare > 0.85 && stats[7].bright > stats[4].bright * 0.6;
-    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact star cloud, 3 STIR presses wind it into a spiral', escalates && silhouette && oneStep && stirred && stays && ph.beat === 'G05', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → cloud ${(stats[4].innerShare * 100).toFixed(0)}% → spiral ${(stats[7].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; 7 stages reached=${stirred}; then Space → ${ph.beat}. Spiral shape checked by screenshot (c03-galaxy-cloud / c03-galaxy), not by pixels. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
+    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact star cloud, 3 STIR presses wind it into a spiral, then arms (ribbon toy) and where our Sun lives', escalates && silhouette && oneStep && stirred && stays && ph.beat === 'G05', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → cloud ${(stats[4].innerShare * 100).toFixed(0)}% → spiral ${(stats[7].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; 9 stages reached=${stirred}; then Space → ${ph.beat}. Star pixels measured with the words hidden; words, spiral, ribbon toy and Sun ring checked by screenshot (c03-galaxy-*.png).`);
     await ctx.close();
   }
 
@@ -1171,24 +1201,20 @@ try {
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
         if (s.beat === 'F02') break;
-        if (s.beat === 'M01' && throws >= 2) {
-          await key(page, 'ArrowRight');
-        } else {
-          if (s.beat === 'M01') throws++;
-          await key(page, 'Space');
-          presses++;
-        }
+        if (s.beat === 'M01') throws++;
+        await key(page, 'Space');
+        presses++;
         await wait(page, 120);
       }
       const end = await st(page);
       const ms = Date.now() - t0;
       await ctx.close();
-      return { visited, presses, ms, end: end.beat, discovered: end.discovered, sound: end.settings.soundEnabled };
+      return { visited, presses, throws, ms, end: end.beat, discovered: end.discovered, sound: end.settings.soundEnabled };
     };
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Sun year: 4 seasons (no age pressed). Naming game: 4 clouds × 3 presses. Finale: 5 fuel + 5 countdown + blast off. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space only (Moon: 5 throws finish the crater mission), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Moon: ${on.throws} Space presses on the crater game. Sun year: 4 seasons (no age pressed). Naming game: 4 clouds × 3 presses. Finale: 5 fuel + 5 countdown + blast off. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

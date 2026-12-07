@@ -79,7 +79,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     await wait(p, 1600);
   }
   await wait(p, 500);
-  await shot('11-moon-twelve-craters.png');
+  await shot('11-moon-mission-complete.png');
   await p.keyboard.press('p');
   await wait(p, 1000);
   await shot('12-moon-photo.png');
@@ -192,6 +192,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await space(2100);
   await space(2600);
   await shot('21b-galaxy-spiral.jpg');
+  await space(3600);
+  await shot('21b2-galaxy-arms-ribbon-toy.jpg');
+  await space(2300);
+  await shot('21b3-galaxy-our-sun.jpg');
   await space(2500); // galaxy = our town
   await shot('21t-town-house.jpg');
   await space(2300);

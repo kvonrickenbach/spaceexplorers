@@ -217,7 +217,13 @@ export interface Throw {
 }
 
 export class MoonActivity {
-  selected: RockSize = 3;
+  selected: RockSize = 1;
+  /** Mission: one crater of every size. Sizes landed so far. */
+  made = new Set<RockSize>();
+  /** scene-clock time the fifth size landed (-1e9 = not yet) */
+  doneAt = -1e9;
+  /** after the mission, picking a rock (1–5) allows one more throw */
+  freeThrow = false;
   selectedAt = -1e9;
   craters: Crater[] = [];
   throwing: Throw | null = null;
@@ -234,7 +240,10 @@ export class MoonActivity {
     this.cancel();
     this.craters = [];
     this.impactCount = 0;
-    this.selected = 3;
+    this.made = new Set();
+    this.doneAt = -1e9;
+    this.freeThrow = false;
+    this.selected = 1;
     this.selectedAt = -1e9;
     this.readyAt = this.clock.now;
   }
@@ -244,7 +253,21 @@ export class MoonActivity {
     this.throwing = null;
   }
 
+  get complete() {
+    return this.made.size === ROCK_SIZES.length;
+  }
+
+  /** The next size still missing, counting up from the current one. */
+  nextMissing(): RockSize | null {
+    for (let i = 1; i <= ROCK_SIZES.length; i++) {
+      const s = (((this.selected - 1 + i) % ROCK_SIZES.length) + 1) as RockSize;
+      if (!this.made.has(s)) return s;
+    }
+    return null;
+  }
+
   select(size: RockSize) {
+    if (this.complete) this.freeThrow = true;
     if (this.selected === size) return;
     this.selected = size;
     this.selectedAt = this.clock.now;
@@ -262,9 +285,16 @@ export class MoonActivity {
     return { x: base.x + (rnd() - 0.5) * 0.18, y: base.y + (rnd() - 0.5) * 0.18 };
   }
 
-  /** Space: always throws while in the Moon beat (locked during a throw). */
+  /**
+   * Space: throws the selected rock (locked during a throw). Once every size has
+   * landed, Space moves on — unless a rock was picked again (1–5) for a bonus throw.
+   */
   primary(): boolean {
     if (this.throwing) return true;
+    if (this.complete) {
+      if (!this.freeThrow) return false;
+      this.freeThrow = false;
+    }
     const n = this.impactCount + (this.throwing ? 1 : 0);
     const th: Throw = {
       size: this.selected,
@@ -289,11 +319,23 @@ export class MoonActivity {
       });
       this.impactCount++;
       audio.play('moon-impact', { gain: ROCK_GAIN[th.size], rate: ROCK_RATE[th.size] });
+      const wasDone = this.complete;
+      this.made.add(th.size);
+      if (!wasDone && this.complete) {
+        this.doneAt = this.clock.now;
+        audio.play('discovery-chime');
+      }
     });
     this.clock.after(READY_MS, () => {
       if (this.throwing !== th) return;
       this.throwing = null;
       this.readyAt = this.clock.now;
+      // Line up the next size still missing (the class can still pick any rock).
+      const nx = this.nextMissing();
+      if (nx && this.made.has(this.selected)) {
+        this.selected = nx;
+        this.selectedAt = this.clock.now;
+      }
     });
     return true;
   }

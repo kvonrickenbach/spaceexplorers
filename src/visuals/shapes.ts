@@ -72,14 +72,14 @@ const PARTS: Record<ShapeKind, Part[]> = {
   flower: [0, 1, 2, 3, 4, 5].map((i) => ell(50 + Math.cos((i / 6) * Math.PI * 2) * 24, 50 + Math.sin((i / 6) * Math.PI * 2) * 24, 17, 17)).concat([ell(50, 50, 15, 15)]),
 };
 
-/** Where a little eye goes (or null). */
-const EYE: Partial<Record<ShapeKind, [number, number, number]>> = {
-  horse: [52, 30, 3.2],
-  elephant: [40, 30, 2.8],
-  fish: [24, 46, 3],
-  cat: [40, 56, 3],
-  rabbit: [42, 68, 2.6],
-  bird: [24, 37, 2.4],
+/** Where the eyes go: one for side views, two for faces seen from the front. */
+const EYE: Partial<Record<ShapeKind, [number, number, number][]>> = {
+  horse: [[52, 30, 3.2]],
+  elephant: [[40, 30, 2.8]],
+  fish: [[24, 46, 3]],
+  cat: [[39, 54, 3.2], [61, 54, 3.2]],
+  rabbit: [[42, 64, 2.8], [58, 64, 2.8]],
+  bird: [[24, 37, 2.4]],
 };
 
 export const SHAPE_WORD: Record<ShapeKind, string> = {
@@ -169,9 +169,11 @@ export function fillShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pose: 
     if (eye && e) {
       c.globalCompositeOperation = 'source-atop';
       c.fillStyle = eye;
-      c.beginPath();
-      c.arc(e[0], e[1], e[2], 0, Math.PI * 2);
-      c.fill();
+      for (const [ex, ey, er] of e) {
+        c.beginPath();
+        c.arc(ex, ey, er, 0, Math.PI * 2);
+        c.fill();
+      }
     }
   });
 }
@@ -196,9 +198,11 @@ export function outlineShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pos
     if (e) {
       c.globalCompositeOperation = 'source-over';
       c.fillStyle = ink;
-      c.beginPath();
-      c.arc(e[0], e[1], Math.max(e[2], (lineWidth * 0.9) / k), 0, Math.PI * 2);
-      c.fill();
+      for (const [ex, ey, er] of e) {
+        c.beginPath();
+        c.arc(ex, ey, Math.max(er, (lineWidth * 0.9) / k), 0, Math.PI * 2);
+        c.fill();
+      }
     }
   });
   ctx.restore();

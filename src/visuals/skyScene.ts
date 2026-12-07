@@ -183,6 +183,16 @@ export function drawSkyGame(v: View) {
   else if (st === 2) stepHeading(v, 'Add more and more pictures…', h * 0.1, headP, 0.85);
   else stepHeading(v, 'ALL the pictures together!', h * 0.1, headP, 0.85);
 
+  // how long the pictures take (left column, under the picture pile)
+  const timeP = st === 1 ? smooth(0.6, 1, p) : fresh ? smooth(0.3, 0.9, p) : 1;
+  const timeText =
+    st === 1
+      ? 'ONE picture takes about 30 seconds. Let’s count to 30!'
+      : st === 2
+        ? 'Picture after picture after picture…'
+        : 'ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!';
+  tag(v, timeText, w * 0.17, h * 0.86, { side: 'center', maxW: Math.min(w * 0.3, box.x - S * 0.04), size: 0.9, p: timeP });
+
   // honest labelling of what's on screen
   const lab =
     mode === 'pretend'

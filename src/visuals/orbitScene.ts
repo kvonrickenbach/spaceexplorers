@@ -115,7 +115,7 @@ export function drawOrbit(v: View) {
     stepHeading(v, 'How long is one trip around?', h * 0.1, p);
     const rows: [string, string][] = [
       ['EARTH:', '1 year — one birthday!'],
-      ["HALLEY'S COMET:", 'about 76 years — as old as a great-grandparent!'],
+      ["HALLEY'S COMET:", 'about 76 years — as old as a grandparent!'],
       ['COMET ZTF:', 'about 50,000 years!'],
     ];
     let y = h * 0.2;

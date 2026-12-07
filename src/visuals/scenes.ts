@@ -391,7 +391,7 @@ function drawMoonScene(v: View) {
   }
 
   // Ready rock: visible, stationary-ish, with a warm readiness glow.
-  if (!th) {
+  if (!th && (!m.complete || m.freeThrow)) {
     const pop = still ? 1 : easeOutBack(clamp((now - Math.max(m.readyAt, m.selectedAt)) / 320));
     const bob = still ? 0 : Math.sin(now / 650) * S * 0.004;
     const d = ROCK_D[m.selected] * S;
@@ -422,9 +422,50 @@ function drawMoonScene(v: View) {
       ctx.stroke();
     }
     drawRock(ctx, s.x, s.y, s.d, 300 + s.size, -0.15, sel ? 1 : 0.62);
+    // Mission checklist: a green tick badge once this size has made a crater.
+    if (m.made.has(s.size)) {
+      const cr = m.craters.find((k) => k.size === s.size);
+      const pop = still || !cr ? 1 : easeOutBack(clamp((now - cr.born) / 380));
+      const br = s.ring * 0.36 * pop;
+      const bx = s.x + s.ring * 0.62;
+      const by = s.y - s.ring * 0.62;
+      if (br > 0.5) {
+        ctx.fillStyle = '#3FBF6A';
+        ctx.strokeStyle = 'rgba(8,12,24,0.9)';
+        ctx.lineWidth = Math.max(2, br * 0.18);
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = Math.max(2, br * 0.28);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bx - br * 0.45, by + br * 0.02);
+        ctx.lineTo(bx - br * 0.1, by + br * 0.38);
+        ctx.lineTo(bx + br * 0.5, by - br * 0.36);
+        ctx.stroke();
+        ctx.lineCap = 'butt';
+      }
+    }
   }
 
-  title(v, 'THE MOON', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
+  const leftX = Math.max(w * 0.07, S * 0.09);
+  title(v, 'THE MOON', leftX, h * 0.12, 'left', 1, arrivalTitleAlpha(v));
+
+  // Mission line (under the title) and progress (above the rock picker).
+  const sel0 = L.selector[0];
+  if (!m.complete) {
+    smallLabel(v, 'MISSION: one crater of every size!', leftX, h * 0.205, 'left');
+    smallLabel(v, `${m.made.size} of 5 sizes`, sel0.x - sel0.ring, sel0.y - sel0.ring * 1.75, 'left');
+  } else {
+    const e = still ? 1 : clamp((now - m.doneAt) / 500);
+    const pop = still ? 1 : easeOutBack(e);
+    title(v, 'MISSION COMPLETE!', leftX, h * 0.215, 'left', 0.62 * Math.max(0.05, pop), e);
+    if (e > 0.3) smallLabel(v, 'Bigger rock → BIGGER crater!', leftX, h * 0.3, 'left');
+    smallLabel(v, '5 of 5 sizes', sel0.x - sel0.ring, sel0.y - sel0.ring * 1.75, 'left');
+  }
 
   // Crater counter (top right) so the class can count along; pops on each new crater.
   const n = m.craters.length;

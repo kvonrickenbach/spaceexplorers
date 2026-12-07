@@ -36,11 +36,12 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 ### 5–10 min · Crater Makers (stretch here if the class is enjoying it)
 | Key | Say / do | Screen |
 |---|---|---|
-| 1 | “Space rocks made them! Let’s try a tiny space rock.” | Tiny rock waits — it never throws by itself. |
-| Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays. Next rock ready at 1.5 s. |
-| 5 | “What about a GIANT rock?” | Giant rock waits; first crater stays. |
-| Space | “This one’s heavy! Three, two, one, THROW!” | Giant crater next to the tiny one. |
-| 1–5 + Space | “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” then “Let’s count the craters!” | Space always throws here and never leaves the Moon. Counter top-right. R clears the Moon. |
+| — | “Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” | “MISSION: one crater of every size!” under the title; the tiny rock waits (it never throws by itself); “0 of 5 sizes” above the rock picker. |
+| Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays; a green tick appears on that rock in the picker. At 1.5 s the next size you haven’t made yet is ready. |
+| 1–5 (optional) + Space | “Who wants to pick the next rock?” Press their number, then THROW. | Any size can be thrown; only new sizes earn a tick. Space alone goes tiny → small → medium → big → giant (5 throws). |
+| — | When the 5th size lands: “MISSION COMPLETE! Which crater is the biggest? The giant rock made the giant crater — bigger rock, BIGGER crater!” | “MISSION COMPLETE!” + “Bigger rock → BIGGER crater!”, a chime, all five ticks; the waiting rock disappears. |
+| 1–5 + Space (optional) | Bonus throw: “One more for fun!” | Picking a rock after the mission allows one more throw each time. |
+| Space | (after the mission) Moves on to the real Moon photo. | R clears the Moon and restarts the mission. |
 | P or → | “Let’s find real craters! A big one? A little one?” | Full Moon photo. P again returns to the craters. |
 | Space | “Next stop: our very own star — the Sun! Ready to fly?” | Travel (the rocket rides along). |
 
@@ -78,7 +79,7 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 |---|---|---|
 | — | “Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.” | A dashed oval loop, the Sun near one end with Earth on a small circle; the comet parked at the far end. |
 | Space | “Watch it go… slow and frozen far away… then ZOOM, close to the Sun it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!” | The comet goes round and round: slow far out, fast near the Sun; tails grow near the Sun and always point away. |
-| Space | “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a great-grandparent! Comet ZTF, the one in my photo, takes about 50,000 years!” | Three labels: Earth, Halley’s Comet, Comet ZTF. |
+| Space | “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a grandparent! Comet ZTF, the one in my photo, takes about 50,000 years!” | Three labels: Earth, Halley’s Comet, Comet ZTF. |
 | Space | “Let’s play a game!” | Into the tail game. R starts the loop again. |
 
 ### Comet · Which way does the tail point? (3 rounds)
@@ -150,13 +151,15 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 ### Galaxy · MORE STARS!
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Here’s one star. Our Sun is a star. Do you want more?” | One bright star. |
-| Space | “MORE!” | Ten stars bloom in. |
-| Space | “Even more?” | About a hundred. |
-| Space | “MORE STARS!” | About a thousand. |
-| Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a big round cloud of stars. |
-| Space | “Gravity pulls all the stars together and makes them spin. Everybody stir with your hands — round and round! STIR!” | “STIR!” with gold swirl arrows (~1.9 s); the cloud turns and spiral arms start to wind in. |
-| Space ×2 | “STIR FASTER!” · “STIR EVEN FASTER!” | “STIR FASTER!”, then “STIR EVEN FASTER!”, the arrows swirl faster each time; after the third stir a clear two-armed spiral and “A GALAXY!” |
+| — | “Here is ONE star. Our Sun is a star! Do you want more? Everybody shout: MORE STARS!” | One bright star; big heading “Here is ONE star!”, a label “Our Sun is a star!”, and a bottom chip “Everybody shout: “MORE STARS!””. |
+| Space | “Louder! MORE STARS!” | Ten stars bloom in; the heading counts up to “10 stars!”. |
+| Space | “Even LOUDER!” | About a hundred; “100 stars!”. |
+| Space | “MORE STARS! … Whoa — too many to count!” | About a thousand; “1,000 stars! Too many to count!”, chip “Let’s fly way, way back and look…”. |
+| Space | “Let’s fly way back… Whoa! A giant cloud of stars, all jumbled up. Let’s stir it — make circles with your finger!” | ~2.2 s zoom out to a big round cloud; heading “Whoa! A giant cloud of stars!”. |
+| Space | “Gravity pulls all the stars together and makes them spin. STIR!” (everyone stirs with a finger) | “STIR!” with gold swirl arrows (~1.9 s); then “It’s starting to spin!”. |
+| Space ×2 | “STIR FASTER!” · “STIR EVEN FASTER!” | Arrows swirl faster each time; “Look — arms are growing!”, then a clear two-armed spiral and “A GALAXY!” with “A galaxy is a giant family of stars, all spinning together.” |
+| Space | “See these? Galaxies have ARMS that spin around! It’s like a ribbon toy — when it’s still, the ribbons flop down. Spin it, and the ribbons swirl out behind, just like the galaxy’s arms!” | Heading “Galaxies have ARMS that spin around!”, both arms labelled ARM; the galaxy slides right for a card “Like a ribbon toy!”: two soft ribbons hang limp, then spin and curl into a spiral. Chip ends “Now… where does our Sun live? Point!” |
+| Space | Take a few points, then: “This is like OUR galaxy, the Milky Way. Our Sun lives HERE — out in an arm, not in the middle!” | A gold ring shrinks onto one star out in an arm; “Our galaxy: the MILKY WAY!”; chip “Pretend picture: the real Milky Way has way, WAY more stars.” |
 | Space | “How big is a galaxy? Let’s pretend! Earth is like our HOUSE.” | A street at night; our house ringed in gold with a little Earth. |
 | Space | “The Sun and its planets are like our STREET.” | Zooms out to the whole street. |
 | Space | “And our whole galaxy, the Milky Way, is like our whole TOWN — so many houses! Every light is like a star.” | Zooms out to the whole town of lights. |
@@ -173,7 +176,7 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 ### Space Camera · Why does my telescope move?
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Did you know the Earth is spinning? Like a merry-go-round! So the stars slowly slide across the sky. This is super sped up — really it takes all night.” | A telescope under a turning sky; the ground stays still. |
+| — | “How did I take all these pictures? With a TELESCOPE! But… the Earth is spinning! Like a merry-go-round! So the stars slowly slide across the sky. This is super sped up — really it takes all night.” | A telescope under a turning sky; the ground stays still. Heading “How did I take my pictures? With a TELESCOPE!”, then (1.6 s later) “But… the Earth is SPINNING!”. |
 | Space | “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” | Dashed circle = what the camera sees; the target slides out of it; the camera picture shows streaks. |
 | Space | “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” | The telescope follows the target, the motor gear spins, the camera picture shows sharp dots. |
 | Space | “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.” | Drops of light fall from a faint cloud: the camera bucket slowly fills; the “your eyes” cup keeps starting over (“blink!”). |
@@ -184,9 +187,9 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 |---|---|---|
 | — | “Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” | A dark starry sky; a dashed square pulses at the default spot. |
 | Tap / click (or Space) | A child taps a dark spot (or you press Space for the default spot). | A frame flies from that spot to the middle. |
-| — | “Here’s ONE picture — something is hiding there!” | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left. |
+| — | “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds. Let’s count to 30!” (count together, as far as the room’s patience lasts) | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left, with “ONE picture takes about 30 seconds. Let’s count to 30!” under it. |
 | Space | “Let’s add more and more pictures…” | The picture gets clearer; the pile of cards grows. Labelled “Many pictures together — illustration”. |
-| Space | “ALL the pictures together — WOW! The Orion Nebula!” | Your finished photo. “Photo by our presenter”. |
+| Space | “ALL the pictures together — WOW! The Orion Nebula! All those pictures took 8 to 10 hours. That’s as long as you sleep at night!” | Your finished photo. “Photo by our presenter”. Under the pile: “ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!” |
 | Space | “My real camera takes lots of long pictures, then I put them together and bring out the colours.” | Finished photo, held. |
 | Space | “Let’s fly back home to school.” | Travel home. |
 
@@ -199,7 +202,7 @@ finished photo; R starts the game again.
 | Key | Say / do | Screen |
 |---|---|---|
 | — | “Time to fly home! Our rocket needs power — from everything we saw!” | Our rocket in space beside five empty fuel cells: Moon, Sun, Comet, Space Cloud, Galaxy. |
-| Space ×5 | “Moon power: STOMP like rocks landing!” · “Sun power: rub your hands — warm!” · “Comet power: WHOOSH!” · “Space-cloud power: twinkle your fingers like new stars!” · “Galaxy power: SPIN around!” (one press each, after the children do it) | Each press fills the next cell, lights its picture and pops its word (STOMP! RUB HANDS! WHOOSH! TWINKLE! SPIN!). The engine glows a little more each time. |
+| Space ×5 | “Moon power: STOMP your feet like rocks landing!” · “Sun power: rub your hands — warm!” · “Comet power: WHOOSH!” · “Space-cloud power: twinkle your fingers like new stars!” · “Galaxy power: STIR your hands round and round!” (all seated actions: feet stomp from the carpet) (one press each, after the children do it) | Each press fills the next cell, lights its picture and pops its word (STOMP! RUB HANDS! WHOOSH! TWINKLE! STIR!). The engine glows a little more each time. |
 | Space ×5 | “Full power! Count with me: five… four… three… two… one…” (one press per number) | Big countdown numbers; the rocket rumbles harder. |
 | Space | “BLAST OFF!” | The rocket lifts away through the stars, the scene becomes our school at night, and the rocket comes down gently onto its pad with puffs of smoke (about 8 s). Then “Welcome home, Space Explorers!” |
 | Space | “Which was your favorite?” | All five photos together, uncropped. Stays on screen. |

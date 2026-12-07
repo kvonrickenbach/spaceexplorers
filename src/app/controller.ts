@@ -12,7 +12,7 @@ import { ShapeGameActivity } from '../chapters/shapesGame';
 import { YearActivity } from '../chapters/year';
 import { FINALE_STAGES, FUEL_CELLS, finaleStepMs } from '../visuals/finaleScene';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
-import { COMET_MS, COMET_STAGES, GALAXY_PULLBACK_MS, GALAXY_STAGES, GALAXY_STEP_MS, GALAXY_STIR_MS, IGNITE_MS } from '../visuals/expedition';
+import { COMET_MS, COMET_STAGES, GALAXY_SPIRAL, GALAXY_STAGES, galaxyStepMs, IGNITE_MS } from '../visuals/expedition';
 import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_EXPLAIN, SUN_EXPLAIN_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
@@ -65,8 +65,8 @@ export class Controller {
   galaxy = new StagedActivity(
     this.clock,
     GALAXY_STAGES,
-    (s) => (s === 4 ? GALAXY_PULLBACK_MS : s > 4 ? GALAXY_STIR_MS : GALAXY_STEP_MS),
-    (s) => (s > 4 ? audio.play('comet-shimmer', { rate: 0.9 + (s - 4) * 0.12 }) : audio.play('galaxy-expand', { rate: 1 + s * 0.08 })),
+    galaxyStepMs,
+    (s) => (s > GALAXY_SPIRAL ? audio.play('discovery-chime') : s > 4 ? audio.play('comet-shimmer', { rate: 0.9 + (s - 4) * 0.12 }) : audio.play('galaxy-expand', { rate: 1 + s * 0.08 })),
   );
   /** E01: tap a dark spot, then one picture → many → all of them */
   camera = new SkyActivity(this.clock, SKY_STAGES, (s) => SKY_MS[s] ?? 2000, (s) => audio.play(s === SKY_STAGES ? 'discovery-chime' : 'camera-complete', { rate: 0.9 + s * 0.08 }));
@@ -324,8 +324,7 @@ export class Controller {
     } else if (scene === 'zoom') {
       if (this.zoom.isBusy()) return;
     } else if (scene === 'moon') {
-      this.moon.primary();
-      return this.emit(); // Space never advances out of the Moon activity
+      if (this.moon.primary()) return this.emit(); // throws until every size has landed
     } else if (scene === 'shapes') {
       if (this.shapes.primary()) return this.emit();
     } else if (scene === 'year') {
@@ -494,6 +493,8 @@ export class Controller {
         craters: this.moon.craters.map((c) => ({ size: c.size, x: c.x, y: c.y, r: c.r })),
         throwing: !!this.moon.throwing,
         launches: this.moon.launches,
+        made: [...this.moon.made].sort(),
+        complete: this.moon.complete,
       },
       liftoff: { stage: this.liftoff.stage, busy: this.liftoff.isBusy() },
       sun: { stage: this.sun.stage, busy: this.sun.isBusy() },

@@ -2,8 +2,8 @@ import { photoById, type ResolvedPhoto } from '../content/content';
 import { makeCanvas } from './art';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
-import { arrivalTitleAlpha, background, title, type View } from './scenes';
-import { stepHeading, tag } from './tags';
+import { arrivalTitleAlpha, background, FONT, title, type View } from './scenes';
+import { GOLD, stepHeading, tag } from './tags';
 
 /*
  * Task C destinations: comet, space cloud, galaxy, space camera, finale recap.
@@ -556,8 +556,16 @@ export const GALAXY_STEP_MS = 900;
 export const GALAXY_PULLBACK_MS = 2200;
 /** After the zoom-out, three STIR! presses wind the round star cloud into a spiral. */
 export const GALAXY_STIRS = 3;
-export const GALAXY_STAGES = 4 + GALAXY_STIRS;
+/** stage after the last stir: the finished spiral */
+export const GALAXY_SPIRAL = 4 + GALAXY_STIRS;
+/** then: the arms spin (ribbon-toy picture) · where do we live? (a ring finds our Sun) */
+export const GALAXY_ARMS = GALAXY_SPIRAL + 1;
+export const GALAXY_STAGES = GALAXY_SPIRAL + 2;
 export const GALAXY_STIR_MS = 1900;
+export const GALAXY_ARMS_MS = 1600;
+export const GALAXY_FIND_MS = 1500;
+export const galaxyStepMs = (s: number) =>
+  s === 4 ? GALAXY_PULLBACK_MS : s === GALAXY_ARMS ? GALAXY_ARMS_MS : s > GALAXY_ARMS ? GALAXY_FIND_MS : s > 4 ? GALAXY_STIR_MS : GALAXY_STEP_MS;
 const STIR_SPIN = 1.6;
 
 /** Per-star scramble so the cloud starts round and stirring winds the arms in. */
@@ -646,12 +654,15 @@ export function drawGalaxy(v: View) {
   const prog = a.progress();
   const pb = stage >= 4 ? easeInOut(a.prevStage === 3 && stage === 4 ? prog : 1) : 0;
   // stirring: 0 = a round cloud of stars, 1 = the finished spiral
-  const stirsDone = Math.max(0, stage - 4);
-  const stirNow = stage > 4 && a.prevStage === stage - 1 ? easeInOut(prog) : 1;
+  const stirsDone = Math.min(GALAXY_STIRS, Math.max(0, stage - 4));
+  const stirring = stage > 4 && stage <= GALAXY_SPIRAL && a.prevStage === stage - 1;
+  const stirNow = stirring ? easeInOut(prog) : 1;
   const form = stage > 4 ? (stirsDone - 1 + stirNow) / GALAXY_STIRS : 0;
-  const spin = stage > 4 ? -(stirsDone - 1 + (stage > 4 && a.prevStage === stage - 1 ? easeOut(prog) : 1)) * STIR_SPIN : 0;
+  const spin = stage > 4 ? -(stirsDone - 1 + (stirring ? easeOut(prog) : 1)) * STIR_SPIN : 0;
   const unwind = 1 - easeInOut(clamp(form));
-  const cx = w * 0.5;
+  // On the "arms" step the galaxy slides right to make room for the ribbon-toy card.
+  const shiftE = stage === GALAXY_ARMS ? (still || a.prevStage !== stage - 1 ? 1 : easeInOut(clamp(prog * 1.6))) : stage === GALAXY_STAGES && a.prevStage === GALAXY_ARMS && !still ? 1 - easeInOut(clamp(prog * 1.6)) : 0;
+  const cx = w * 0.5 + shiftE * Math.max(0, S * 0.5 - (w * 0.5 - S * 0.48)) * 0.9;
   const cy = h * 0.5;
   const span = { x: w * 0.5, y: h * 0.5 };
   const Rg = S * 0.48;
@@ -730,7 +741,7 @@ export function drawGalaxy(v: View) {
   }
 
   // STIR! prompt with swirling arrows while each stir plays
-  if (stage > 4 && a.prevStage === stage - 1 && prog < 1) {
+  if (stirring && prog < 1) {
     const al = smooth(0, 0.12, prog) * (1 - smooth(0.75, 1, prog));
     ctx.save();
     ctx.globalAlpha = al;
@@ -760,10 +771,116 @@ export function drawGalaxy(v: View) {
     ctx.restore();
     title(v, stage === 5 ? 'STIR!' : stage === 6 ? 'STIR FASTER!' : 'STIR EVEN FASTER!', cx, h * 0.1, 'center', stage === 5 ? 1.3 : 1.1, al);
   }
-  if (stage === GALAXY_STAGES && !a.isBusy()) {
-    title(v, 'A GALAXY!', cx, h * 0.1, 'center', 1.1, clamp((now - a.stageStart - GALAXY_STIR_MS) / 600));
+  galaxyWords(v, stage, prog, { cx, cy, Rg, cosT, sinT });
+}
+
+/** Our Sun's spot in the finished spiral: a star out in an arm, right-hand side. */
+let sunSpot: { gx: number; gy: number } | null = null;
+function galaxySunSpot(stars: GStar[]) {
+  if (sunSpot) return sunSpot;
+  const spinF = -GALAXY_STIRS * STIR_SPIN;
+  let best = { gx: 0.6, gy: 0, d: 9 };
+  for (let i = 1000; i < stars.length; i++) {
+    const st = stars[i];
+    const gr = Math.hypot(st.gx, st.gy);
+    const ga = Math.atan2(st.gy, st.gx) + spinF * (1.25 - 0.5 * Math.min(1, gr));
+    const x = Math.cos(ga) * gr;
+    const y = Math.sin(ga) * gr;
+    // prefer ~60 % of the way out, lower right (clear of the heading)
+    const d = Math.abs(gr - 0.6) + Math.abs(Math.atan2(y, x) - 0.5) * 0.15;
+    if (d < best.d) best = { gx: x, gy: y, d };
   }
-  chapterTitle(v, 'MORE STARS!');
+  sunSpot = { gx: best.gx, gy: best.gy };
+  return sunSpot;
+}
+
+const fmt = (n: number) => n.toLocaleString('en-US');
+
+/** Big words for every step so the room always knows what it is looking at. */
+function galaxyWords(v: View, stage: number, prog: number, g: { cx: number; cy: number; Rg: number; cosT: number; sinT: number }) {
+  // test hook: the automated star-count check measures the stars without the words
+  if ((globalThis as { __lseHideWords?: boolean }).__lseHideWords) return;
+  const { ctx, w, h, S, now, still } = v;
+  const a = v.c.galaxy;
+  const fresh = a.prevStage === stage - 1;
+  // 0..1 for words that come in once the step's animation has finished
+  const after = still || !fresh || stage === 0 ? 1 : clamp((now - a.stageStart - galaxyStepMs(stage)) / 450);
+  const headY = h * 0.1;
+  const chipY = h * 0.9;
+  const chip = (text: string, p: number) => tag(v, text, w / 2, chipY, { side: 'center', maxW: w * 0.7, size: 1.05, p });
+
+  if (stage <= 3) {
+    const n = GALAXY_COUNTS[stage];
+    if (stage === 0) {
+      stepHeading(v, 'Here is ONE star!', headY);
+      tag(v, 'Our Sun is a star!', g.cx + S * 0.12, g.cy + S * 0.12, { side: 'right', to: [{ x: g.cx, y: g.cy, r: S * 0.04 }], p: still ? 1 : clamp((now - a.stageStart) / 900 + 0.3) });
+      chip('Everybody shout: “MORE STARS!”', 1);
+    } else {
+      const prev = GALAXY_COUNTS[stage - 1];
+      const shown = fresh && prog < 1 ? Math.round(lerp(prev, n, easeOut(prog))) : n;
+      stepHeading(v, stage === 3 ? `${fmt(shown)} stars! Too many to count!` : `${fmt(shown)} stars!`, headY);
+      chip(stage === 1 ? 'Louder: “MORE STARS!”' : stage === 2 ? 'Even LOUDER: “MORE STARS!”' : 'Let’s fly way, way back and look…', after);
+    }
+    return;
+  }
+  if (stage === 4) {
+    stepHeading(v, 'Whoa! A giant cloud of stars!', headY, after);
+    chip('It’s all jumbled up. Let’s STIR it! Make circles with your finger!', after);
+    return;
+  }
+  if (stage < GALAXY_SPIRAL) {
+    // between stirs (the STIR! title itself is drawn while the stir plays)
+    stepHeading(v, stage === 5 ? 'It’s starting to spin!' : 'Look — arms are growing!', headY, after);
+    chip(stage === 5 ? 'Again! “STIR FASTER!”' : 'One more time: “STIR EVEN FASTER!”', after);
+    return;
+  }
+  if (stage === GALAXY_SPIRAL) {
+    stepHeading(v, 'A GALAXY!', headY, after, 1.25);
+    chip('A galaxy is a giant family of stars, all spinning together.', after);
+    return;
+  }
+  if (stage === GALAXY_ARMS) {
+    stepHeading(v, 'Galaxies have ARMS that spin around!', headY, still || !fresh ? 1 : clamp(prog * 2));
+    // label both arms (points ~70 % out along each arm in the finished spiral)
+    const armPt = (k: number) => {
+      const ga = 1.7 * Math.PI * 0.62 + k * Math.PI - GALAXY_STIRS * STIR_SPIN * (1.25 - 0.5 * 0.66);
+      const gxr = Math.cos(ga) * 0.66 * g.Rg;
+      const gyr = Math.sin(ga) * 0.66 * g.Rg * 0.52;
+      return { x: g.cx + gxr * g.cosT - gyr * g.sinT, y: g.cy + gxr * g.sinT + gyr * g.cosT, r: S * 0.02 };
+    };
+    const a0 = armPt(0);
+    const a1 = armPt(1);
+    for (const pt of [a0, a1]) {
+      const dx = pt.x - g.cx;
+      const dy = pt.y - g.cy;
+      const d = Math.hypot(dx, dy) || 1;
+      tag(v, 'ARM', pt.x + (dx / d) * S * 0.13, pt.y + (dy / d) * S * 0.1, { side: 'center', to: [pt], p: after });
+    }
+    ribbonToy(v, still || !fresh ? 1 : clamp(prog * 1.4));
+    chip('Spin it round and round, and the arms swirl out behind — like a ribbon toy! Now… where does our Sun live? Point!', after);
+    return;
+  }
+  // Where we live: a ring closes in on our Sun, out in an arm.
+  const sp = galaxySunSpot(galaxyStars());
+  const gxr = sp.gx * g.Rg;
+  const gyr = sp.gy * g.Rg * 0.52;
+  const x = g.cx + gxr * g.cosT - gyr * g.sinT;
+  const y = g.cy + gxr * g.sinT + gyr * g.cosT;
+  const e = still || !fresh ? 1 : easeInOut(clamp(prog));
+  const rr = lerp(S * 0.3, S * 0.035, e);
+  ctx.save();
+  ctx.strokeStyle = '#FFD37A';
+  ctx.lineWidth = Math.max(3, S * 0.006);
+  ctx.globalAlpha = 0.35 + 0.65 * e;
+  ctx.beginPath();
+  ctx.arc(x, y, rr * (still ? 1 : 1 + 0.06 * Math.sin(now / 260) * e), 0, TAU);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.drawImage(softDot('255,246,200', 0.6), x - S * 0.012, y - S * 0.012, S * 0.024, S * 0.024);
+  ctx.restore();
+  stepHeading(v, 'Our galaxy: the MILKY WAY!', headY, after);
+  tag(v, 'Our Sun lives HERE — out in an arm, not in the middle!', x + S * 0.08, y + S * 0.14, { side: 'right', maxW: w * 0.3, to: [{ x, y, r: S * 0.035 }], p: after });
+  chip('Pretend picture: the real Milky Way has way, WAY more stars.', after);
 }
 
 /* ------------------------------------------------------------------ */
@@ -789,4 +906,76 @@ export const srcOf = (p: ResolvedPhoto | undefined) => (p ? p.src ?? placeholder
 export function drawCollageBackdrop(v: View) {
   background(v);
   title(v, 'Official Space Explorers!', v.w * 0.5, v.h * 0.09, 'center', 0.95, 1);
+}
+
+/** Card: a twirling ribbon toy. Still, its soft ribbons hang down; spinning, they swirl into a spiral. */
+function ribbonToy(v: View, appear: number) {
+  const { ctx, w, h, S, now, still } = v;
+  const a = v.c.galaxy;
+  if (appear <= 0) return;
+  const cw = S * 0.46;
+  const ch = S * 0.56;
+  const x0 = Math.max(w * 0.03, S * 0.03);
+  const y0 = h * 0.5 - ch / 2;
+  ctx.save();
+  ctx.globalAlpha = smooth(0, 0.5, appear);
+  ctx.fillStyle = 'rgba(10,16,34,0.86)';
+  ctx.strokeStyle = 'rgba(255,211,122,0.55)';
+  ctx.lineWidth = Math.max(2, S * 0.003);
+  ctx.beginPath();
+  ctx.roundRect(x0, y0, cw, ch, S * 0.03);
+  ctx.fill();
+  ctx.stroke();
+  const px = Math.round(clamp(S * 0.034, 16, 44));
+  ctx.font = `800 ${px}px ${FONT}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = GOLD;
+  ctx.fillText('Like a ribbon toy!', x0 + cw / 2, y0 + px * 1.1);
+  // spin: limp for ~0.6 s, then spins up and keeps twirling
+  const t = still ? 6 : (now - a.stageStart) / 1000;
+  const spinUp = still ? 1 : smooth(0.6, 2.0, t);
+  const theta = -(still ? 0.9 : Math.max(0, t - 0.6) * 2.6 * (0.3 + 0.7 * spinUp));
+  const cxT = x0 + cw / 2;
+  const cyT = y0 + ch * 0.55;
+  const L = cw * 0.42;
+  const R0 = S * 0.022;
+  const curl = 3.4;
+  const cols = ['#FF8FB8', '#7FD4FF'];
+  for (let k = 0; k < 2; k++) {
+    const pts: { x: number; y: number }[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const u = i / 24;
+      // limp: hanging down from the knob, a little apart
+      const lx = cxT + (k ? 1 : -1) * R0 * (0.6 + u * 0.5) + Math.sin(u * 5 + (still ? 0 : now / 500) + k) * u * S * 0.008;
+      const ly = cyT + R0 + u * L * 0.9;
+      // spinning: out from the knob, curling back behind the turn
+      const an = theta + k * Math.PI + curl * u;
+      const r = R0 + u * L;
+      const sx = cxT + Math.cos(an) * r;
+      const sy = cyT + Math.sin(an) * r;
+      pts.push({ x: lerp(lx, sx, spinUp), y: lerp(ly, sy, spinUp) });
+    }
+    ctx.strokeStyle = cols[k];
+    ctx.lineCap = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      ctx.lineWidth = S * 0.022 * (1 - (i / pts.length) * 0.65);
+      ctx.beginPath();
+      ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+      ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+    }
+  }
+  // the knob (where your hand holds it)
+  ctx.fillStyle = '#FFD37A';
+  ctx.strokeStyle = 'rgba(10,14,28,0.9)';
+  ctx.lineWidth = Math.max(2, S * 0.004);
+  ctx.beginPath();
+  ctx.arc(cxT, cyT, R0 * 1.15, 0, TAU);
+  ctx.fill();
+  ctx.stroke();
+  ctx.font = `700 ${Math.round(px * 0.72)}px ${FONT}`;
+  ctx.fillStyle = 'rgba(244,232,208,0.9)';
+  ctx.fillText(spinUp < 0.5 ? 'Not spinning: arms flop down' : 'Spinning: arms swirl out!', cxT, y0 + ch - px * 0.9);
+  ctx.restore();
 }

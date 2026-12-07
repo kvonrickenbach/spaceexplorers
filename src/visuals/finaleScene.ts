@@ -23,7 +23,7 @@ const CELLS: { icon: IconKind; ch: string; action: string }[] = [
   { icon: 'sun', ch: 'sun', action: 'RUB HANDS!' },
   { icon: 'comet', ch: 'comet', action: 'WHOOSH!' },
   { icon: 'nebula', ch: 'nebula', action: 'TWINKLE!' },
-  { icon: 'galaxy', ch: 'galaxy', action: 'SPIN!' },
+  { icon: 'galaxy', ch: 'galaxy', action: 'STIR!' },
 ];
 export const FUEL_ACTIONS = CELLS.map((c) => c.action);
 
