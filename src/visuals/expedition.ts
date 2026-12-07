@@ -1,10 +1,9 @@
 import { cameraFinalPhoto, cameraMode, photoById, type ResolvedPhoto } from '../content/content';
 import { EXPOSURE_MS } from '../chapters/staged';
-import { drawIcon, makeCanvas, PAL, type IconKind } from './art';
+import { makeCanvas, PAL } from './art';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { arrivalTitleAlpha, background, smallLabel, title, type View } from './scenes';
-import { drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 /*
  * Task C destinations: comet, space cloud, galaxy, space camera, finale recap.
@@ -768,40 +767,6 @@ export function drawCamera(v: View) {
 /* ------------------------------------------------------------------ */
 /* Finale: back at school, recap icons, then the photo collage          */
 /* ------------------------------------------------------------------ */
-
-const RECAP: [IconKind, 'moon' | 'sun' | 'comet' | 'nebula' | 'galaxy'][] = [
-  ['moon', 'moon'],
-  ['sun', 'sun'],
-  ['comet', 'comet'],
-  ['nebula', 'nebula'],
-  ['galaxy', 'galaxy'],
-];
-
-export function drawFinaleRecap(v: View) {
-  const { ctx, w, h, S, now, still } = v;
-  const a = v.c.finale;
-  background(v);
-  duskSky(ctx, w, h, 1, true);
-  drawSchoolWorld(ctx, w, h, 0, true);
-  const L = schoolLayout(w, h);
-  const bob = still ? 0 : Math.sin(now / 900) * S * 0.0015;
-  drawRocket(ctx, L.padX, L.rocketRestY + bob, L.rocketH, 0, now);
-  const size = S * 0.1;
-  const gap = size * 1.7;
-  const x0 = w * 0.5 - (gap * (RECAP.length - 1)) / 2;
-  const y = h * 0.33;
-  RECAP.forEach(([kind, ch], i) => {
-    if (i >= a.stage) return;
-    const q = i === a.stage - 1 && a.prevStage === i ? a.progress() : 1;
-    const sc = easeOutBack(q);
-    if (sc <= 0.01) return;
-    drawIcon(ctx, kind, x0 + i * gap, y, size * sc, v.c.discovered.has(ch));
-  });
-  if (a.stage >= RECAP.length) {
-    const q = a.prevStage === RECAP.length - 1 ? smooth(0.3, 1, a.progress()) : 1;
-    title(v, 'Official Space Explorers!', w * 0.5, h * 0.13, 'center', 1.1, q);
-  }
-}
 
 export function drawCollageBackdrop(v: View) {
   background(v);

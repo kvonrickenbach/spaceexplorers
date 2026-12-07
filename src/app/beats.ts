@@ -7,6 +7,7 @@ export type SceneKind =
   | 'moon'
   | 'photo'
   | 'sun'
+  | 'year'
   | 'comet'
   | 'nebula'
   | 'shapes'
@@ -137,8 +138,21 @@ export const BEATS: Beat[] = [
     primaryLabel: 'Fly to the comet',
     notes: {
       say: '“Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” Then: “The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!”',
-      key: 'Space on “next stop” · P returns to the Sun activity',
+      key: 'Space = one trip around the Sun · P returns to the Sun activity',
       response: 'Full real photo holds until you press.',
+    },
+  },
+  {
+    id: 'S07',
+    chapter: 'sun',
+    scene: 'year',
+    music: true,
+    title: 'One trip around the Sun',
+    primaryLabel: 'Earth goes a quarter of the way round (4 times: spring, summer, fall, winter); then 1–9 = a child’s age; Space = fly to the comet',
+    notes: {
+      say: '“Our Earth is always moving around the Sun. Let’s go for a ride!” (Space) “Spring — flowers!” (Space) “Summer — hot and sunny!” (Space) “Fall — leaves!” (Space) “Winter — snow! We went all the way around. One trip around the Sun takes one whole YEAR. Happy birthday, Earth!” Then: “How old are you? Every birthday, you have been around the Sun one more time! How many trips have YOU taken?” Press the number the children shout (4, 5…) and count the laps together. Optional: one child is the Sun in the middle, everyone walks one circle. Then: “The Sun warms things in space. Next stop: an icy space rock!”',
+      key: 'Space ×4 for the seasons · 1–9 = trips (a child’s age) · Space = fly to the comet · R = start the year again',
+      response: 'Earth travels a quarter of a plain circle per press (1.5 s), a season picture pops up beside that stretch. After winter: a birthday cake with one candle, “One trip around the Sun = 1 year”. A number: Earth zooms round that many times (1 s each), a candle lights and the count goes up each lap; ends “5 trips — you are 5!”. Seasons are shown for where we live (northern half of Earth); the circle is deliberately plain — seasons come from Earth’s tilt, not from being nearer the Sun.',
     },
   },
   {
@@ -282,11 +296,11 @@ export const BEATS: Beat[] = [
     scene: 'finale',
     music: true,
     travelIn: true,
-    primaryLabel: 'Show the next place we visited (5 times), then the photo collage',
+    primaryLabel: 'Fuel the rocket (5 places) → countdown 5…1 → blast off and land at school, then the photo collage',
     notes: {
-      say: '“We’re back at school! We found the Moon (Space), our Sun (Space), a comet (Space), a space cloud (Space) and a galaxy (Space).” Then Space for all our pictures.',
-      key: 'Space ×5 to recap · Space = photo collage',
-      response: 'Each press pops in one destination icon (lit if we saw its photo). After the fifth, “Official Space Explorers!” appears.',
+      say: '“Time to fly home! Our rocket needs power — from everything we saw! Moon power: STOMP like rocks landing!” (Space) “Sun power: rub your hands, warm!” (Space) “Comet power: WHOOSH!” (Space) “Space cloud power: twinkle your fingers like new stars!” (Space) “Galaxy power: SPIN around!” (Space) “Full power! Count with me: five (Space), four (Space), three (Space), two (Space), one (Space)…” (Space) “BLAST OFF!” — watch the rocket land — “Welcome home, Space Explorers!” Then Space for all our pictures.',
+      key: 'Space ×5 fuel · Space ×5 countdown · Space = blast off and landing (8 s) · Space = photo collage · R = start the power-up again',
+      response: 'Space: the rocket idles beside five fuel cells (Moon, Sun, Comet, Space Cloud, Galaxy). Each press fills the next cell, lights its picture and pops its action word (STOMP! RUB HANDS! WHOOSH! TWINKLE! SPIN!). Then big countdown numbers 5–1 while the rocket rumbles. Then BLAST OFF!: the rocket lifts away, the scene becomes the school at night, the rocket comes down onto its pad with smoke puffs, and “Welcome home, Space Explorers!” appears. Reduced motion: a calm dissolve to the rocket parked at school.',
     },
   },
   {

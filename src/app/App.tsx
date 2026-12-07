@@ -196,6 +196,13 @@ function PresenterChrome() {
             Guess {n}
           </button>
         ))}
+      {c.beat.scene === 'year' &&
+        c.year.quarter >= 4 &&
+        [3, 4, 5, 6, 7].map((n) => (
+          <button key={n} onClick={act(() => c.select(n))} title={`${n} trips (key ${n})`}>
+            {n} trips
+          </button>
+        ))}
       <button onClick={act(() => c.reset())} title="Reset (R)">↺ Reset</button>
       <button onClick={act(() => c.photo())} title="Photo (P)">Photo</button>
       <button onClick={act(() => c.setOverlay('menu'))} title="Missions (M)">Missions</button>

@@ -45,7 +45,14 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | Space ×5 | “See the dark dots? Sunspots! Let’s count.” — “One… two… three… four… five!” (one press per number) | Each press: a ring and a big number pop on the next sunspot. Extra presses while it pops are ignored. |
 | Space | “Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one.” | A tiny dot below sunspot 1, ringed, with a big labelled Earth beside the Sun. The tiny dot is true to scale (Earth is 1/109 of the Sun’s width). |
 | Space | “Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” | Your Sun photo (`sun.jpg`), full and uncropped. |
+| Space | “Our Earth is always moving around the Sun. Let’s go for a ride!” | One trip around the Sun: the Sun in the middle, Earth at the bottom of a dotted circle. |
+| Space ×4 | “Spring — flowers!” · “Summer — hot and sunny!” · “Fall — leaves!” · “Winter — snow!” (one press each) | Earth travels a quarter of the circle (1.5 s) and that season’s picture pops up beside the stretch it travelled. |
+| — | “We went all the way around! One trip around the Sun takes one whole YEAR. Happy birthday, Earth!” | After winter: a birthday cake with one candle and “One trip around the Sun = 1 year”; the title asks “How many trips have YOU taken?” |
+| 1–9 | “How old are you? Every birthday you have been around the Sun one more time! How many trips have YOU taken?” Press the number the children shout (usually 4 or 5) and count the laps out loud together. | Earth zooms round that many times (1 s a lap); a candle lights and the number on the cake goes up each lap; ends “5 trips — you are 5!”. Another number replays with that count. |
 | Space | “The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!” | Travel. |
+
+Optional movement: one child stands in the middle as the Sun and the class walks one slow circle around them. R on the year scene starts the year again; on the Sun scene it puts the filter back off.
+The control bar also shows “3 trips … 7 trips” buttons after winter.
 
 R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in the comet scene is also drawn from your photo.
 
@@ -116,8 +123,10 @@ in-between frames are pretend** — the screen says “Pretend exposure — illu
 ### Back to school · Official Space Explorers
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “We’re back at school!” | MKA at night, rocket parked. |
-| Space ×5 | “We found the Moon… the Sun… a comet… a space cloud… and a galaxy!” | One icon pops in per press (lit if we saw its photo); then “Official Space Explorers!” |
+| — | “Time to fly home! Our rocket needs power — from everything we saw!” | Our rocket in space beside five empty fuel cells: Moon, Sun, Comet, Space Cloud, Galaxy. |
+| Space ×5 | “Moon power: STOMP like rocks landing!” · “Sun power: rub your hands — warm!” · “Comet power: WHOOSH!” · “Space-cloud power: twinkle your fingers like new stars!” · “Galaxy power: SPIN around!” (one press each, after the children do it) | Each press fills the next cell, lights its picture and pops its word (STOMP! RUB HANDS! WHOOSH! TWINKLE! SPIN!). The engine glows a little more each time. |
+| Space ×5 | “Full power! Count with me: five… four… three… two… one…” (one press per number) | Big countdown numbers; the rocket rumbles harder. |
+| Space | “BLAST OFF!” | The rocket lifts away through the stars, the scene becomes our school at night, and the rocket comes down gently onto its pad with puffs of smoke (about 8 s). Then “Welcome home, Space Explorers!” |
 | Space | “Which was your favorite?” | All five photos together, uncropped. Stays on screen. |
 | — | Ask two questions. “You are official Space Explorers!” | Holds — no automatic exit. |
 
@@ -147,6 +156,10 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
 - Space cloud: gravity slowly pulls gas together over a very, very long time; we sped it up.
   Only call the photo a place where stars are born once the object is verified. Colours may
   come from special filters.
+- One trip around the Sun: a year is one trip around the Sun. Seasons happen because Earth is
+  tilted, not because it gets nearer to or farther from the Sun — so the path is drawn as a plain
+  circle and we do not say “closer = summer”. The seasons shown are ours (northern half of Earth);
+  in Australia it is summer at Christmas. Earth and the Sun are not drawn to scale here.
 - Cloud names: the names describe what people thought the shapes looked like; the outline
   is our drawing laid over the photo, not something in space.
 - Galaxy: the numbers of stars on screen are pretend, not real counts. The photo is another

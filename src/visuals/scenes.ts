@@ -1,5 +1,7 @@
 import { drawSunScene } from './sun';
 import { drawShapesScene } from './shapesScene';
+import { drawYearScene } from './yearScene';
+import { drawFinaleHome } from './finaleScene';
 import { BEATS, type SceneKind } from '../app/beats';
 import type { Controller } from '../app/controller';
 import {
@@ -24,7 +26,7 @@ import {
   type IconKind,
 } from './art';
 import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
-import { drawCamera, drawCollageBackdrop, drawComet, drawFinaleRecap, drawGalaxy, drawNebula } from './expedition';
+import { drawCamera, drawCollageBackdrop, drawComet, drawGalaxy, drawNebula } from './expedition';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 export const FONT = '"Nunito", "Avenir Next Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif';
@@ -435,12 +437,13 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   moon: drawMoonScene,
   photo: drawPhotoMatte,
   sun: drawSunScene,
+  year: drawYearScene,
   comet: drawComet,
   nebula: drawNebula,
   shapes: drawShapesScene,
   galaxy: drawGalaxy,
   camera: drawCamera,
-  finale: drawFinaleRecap,
+  finale: drawFinaleHome,
   collage: drawCollageBackdrop,
 };
 

@@ -2,6 +2,8 @@ import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { CameraActivity, StagedActivity } from '../chapters/staged';
 import { ShapeGameActivity } from '../chapters/shapesGame';
+import { YearActivity } from '../chapters/year';
+import { FINALE_STAGES, FUEL_CELLS, finaleStepMs } from '../visuals/finaleScene';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
 import { GALAXY_PULLBACK_MS, GALAXY_STEP_MS, IGNITE_MS } from '../visuals/expedition';
 import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
@@ -59,7 +61,14 @@ export class Controller {
   );
   camera = new CameraActivity(this.clock);
   shapes = new ShapeGameActivity(this.clock);
-  finale = new StagedActivity(this.clock, 5, () => 700, () => audio.play('finale-chime'));
+  year = new YearActivity(this.clock);
+  finale = new StagedActivity(this.clock, FINALE_STAGES, finaleStepMs, (s) =>
+    s <= FUEL_CELLS
+      ? audio.play('finale-chime', { rate: 0.9 + s * 0.08 })
+      : s < FINALE_STAGES
+        ? audio.play('camera-complete')
+        : audio.play('rocket-whoosh'),
+  );
 
   phase: 'setup' | 'show' = 'setup';
   beatIndex = 0;
@@ -115,6 +124,7 @@ export class Controller {
     this.staged(scene)?.reset();
     if (scene === 'camera') this.camera.reset();
     if (scene === 'shapes') this.shapes.reset();
+    if (scene === 'year') this.year.reset();
     if (scene === 'moon') this.moon.reset();
     if (scene === 'search') this.telescope.reset();
   }
@@ -190,6 +200,7 @@ export class Controller {
     this.moon.cancel();
     this.camera.cancel();
     this.shapes.settle();
+    this.year.settle();
     for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
@@ -221,7 +232,7 @@ export class Controller {
     }
     if (beat.scene === 'moon' && via !== 'back') this.moon.readyAt = this.clock.now;
     // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
-    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes') && beat.scene !== 'moon' && beat.scene !== 'search') {
+    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year') && beat.scene !== 'moon' && beat.scene !== 'search') {
       this.resetActivity(beat.scene);
     }
     if (beat.scene === 'photo' && beat.photoId) {
@@ -285,6 +296,8 @@ export class Controller {
       if (this.camera.primary()) return this.emit();
     } else if (scene === 'shapes') {
       if (this.shapes.primary()) return this.emit();
+    } else if (scene === 'year') {
+      if (this.year.primary()) return this.emit();
     } else if (scene === 'collage') {
       return; // end of show: hold
     } else {
@@ -304,6 +317,7 @@ export class Controller {
     else if (scene === 'moon') this.moon.reset();
     else if (scene === 'camera') this.camera.reset();
     else if (scene === 'shapes') this.shapes.reset();
+    else if (scene === 'year') this.year.reset();
     else if (this.staged(scene)) this.staged(scene)!.reset();
     else if (scene === 'zoom') {
       if (this.reducedMotion) this.zoom.finish();
@@ -336,14 +350,19 @@ export class Controller {
     this.emit();
   }
 
-  select(n: RockSize) {
+  select(n: number) {
     if (this.transition) return;
+    if (this.beat.scene === 'year') {
+      this.year.choose(n);
+      return this.emit();
+    }
+    if (n > 5) return;
     if (this.beat.scene === 'shapes') {
       this.shapes.guess(n - 1);
       return this.emit();
     }
     if (this.beat.scene !== 'moon') return;
-    this.moon.select(n);
+    this.moon.select(n as RockSize);
     this.emit();
   }
 
@@ -366,6 +385,7 @@ export class Controller {
     for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
     this.camera.reset();
     this.shapes.reset();
+    this.year.reset();
     this.zoom.finish();
     this.overlay = null;
     this.enterBeat(0, 'dissolve');
@@ -443,6 +463,7 @@ export class Controller {
       galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },
       camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
+      year: { quarter: this.year.quarter, trips: this.year.trips, laps: Math.floor(this.year.lapsDone() + 1e-6), busy: this.year.isBusy() },
       shapes: { index: this.shapes.index, phase: this.shapes.phase, busy: this.shapes.isBusy(), count: this.shapes.count, wrong: [...this.shapes.wrong.keys()], guessed: this.shapes.guessed },
       photoShown: this.beat.scene === 'photo' ? resolveBeatPhotoId(this.beat.photoId) ?? null : null,
       heroHasPhoto: !!hero?.src,

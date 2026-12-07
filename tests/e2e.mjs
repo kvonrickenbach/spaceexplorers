@@ -1,4 +1,4 @@
-// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C08 where automatable).
+// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C10 where automatable).
 // Runs the BUILT single-file release from a folder whose path contains spaces, under
 // file://, with the browser context forced offline and every request logged.
 //
@@ -521,6 +521,113 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- C09 one trip around the Sun ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 2);
+    // Sun activity (7) + photo → S07
+    for (let i = 0; i < 9; i++) {
+      await page.waitForFunction(() => !window.__lse.state().sun.busy && !window.__lse.state().transition, null, { timeout: 8000 });
+      await key(page, 'Space');
+      await wait(page, 150);
+    }
+    await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 8000 });
+    await wait(page, 6000); // no automatic progression
+    const idle = await st(page);
+    let ok = idle.beat === 'S07' && idle.year.quarter === 0;
+    await key(page, '5'); // a number before the seasons are done is ignored
+    await key(page, 'Space');
+    await repeatKey(page, ' ', 'Space', 8);
+    await wait(page, 300);
+    const q1 = await st(page);
+    ok &&= q1.year.quarter === 1 && q1.year.trips === 0 && q1.year.busy;
+    for (let i = 0; i < 3; i++) {
+      await page.waitForFunction(() => !window.__lse.state().year.busy, null, { timeout: 5000 });
+      await key(page, 'Space');
+    }
+    await page.waitForFunction(() => !window.__lse.state().year.busy, null, { timeout: 5000 });
+    const q4 = await st(page);
+    ok &&= q4.beat === 'S07' && q4.year.quarter === 4;
+    await page.screenshot({ path: join(OUT, 'c09-year-birthday.png') });
+    await key(page, '5');
+    await wait(page, 200);
+    await key(page, 'Space'); // ignored while Earth goes round
+    await wait(page, 2400);
+    const mid = await st(page);
+    ok &&= mid.beat === 'S07' && mid.year.trips === 5 && mid.year.busy && mid.year.laps >= 1 && mid.year.laps < 5;
+    await page.waitForFunction(() => !window.__lse.state().year.busy, null, { timeout: 8000 });
+    const five = await st(page);
+    ok &&= five.year.laps === 5;
+    await page.screenshot({ path: join(OUT, 'c09-year-five-trips.png') });
+    await key(page, '3');
+    await wait(page, 300);
+    const three = await st(page);
+    ok &&= three.year.trips === 3 && three.year.laps === 0;
+    await key(page, 'r');
+    await wait(page, 400);
+    const rr = await st(page);
+    const ra = await au(page);
+    ok &&= rr.year.quarter === 0 && rr.year.trips === 0 && ra.activeEffects === 0 && rr.pendingTasks === 0;
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction(() => !window.__lse.state().year.busy, null, { timeout: 5000 });
+      await key(page, 'Space');
+    }
+    await wait(page, 300);
+    const out = await st(page);
+    ok &&= out.beat === 'C01';
+    record('C09', 'One trip around the Sun: 4 seasons → birthday; 1–9 = trips with a candle per lap; Space moves on', ok, `arrived ${idle.beat}, 6 s idle → quarter ${idle.year.quarter}; 5 before the seasons ignored; Space + 8 repeats → quarter ${q1.year.quarter}; 3 more → quarter ${q4.year.quarter}; key 5 → trips ${mid.year.trips}, Space ignored mid-lap (laps ${mid.year.laps} at 2.6 s), ends laps ${five.year.laps}; key 3 → replay (trips ${three.year.trips}); R → quarter ${rr.year.quarter}, effects ${ra.activeEffects}, pending ${rr.pendingTasks}; 4 seasons + Space → ${out.beat}.`);
+    await ctx.close();
+  }
+
+  /* ---------------- C10 finale: power up, countdown, fly home ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 7);
+    await wait(page, 5000);
+    const idle = await st(page);
+    let ok = idle.beat === 'F01' && idle.finale.stage === 0;
+    await key(page, 'Space');
+    await repeatKey(page, ' ', 'Space', 8);
+    await wait(page, 300);
+    const f1 = await st(page);
+    ok &&= f1.finale.stage === 1;
+    for (let i = 0; i < 9; i++) {
+      await page.waitForFunction(() => !window.__lse.state().finale.busy, null, { timeout: 5000 });
+      await key(page, 'Space');
+    }
+    await page.waitForFunction(() => !window.__lse.state().finale.busy, null, { timeout: 5000 });
+    const f10 = await st(page);
+    ok &&= f10.beat === 'F01' && f10.finale.stage === 10;
+    await key(page, 'Space'); // blast off
+    await wait(page, 1500);
+    await key(page, 'Space'); // ignored during the flight home
+    await wait(page, 200);
+    const fly = await st(page);
+    ok &&= fly.beat === 'F01' && fly.finale.stage === 11 && fly.finale.busy;
+    await key(page, 'r');
+    await wait(page, 400);
+    const rr = await st(page);
+    const ra = await au(page);
+    ok &&= rr.finale.stage === 0 && ra.activeEffects === 0;
+    for (let i = 0; i < 11; i++) {
+      await page.waitForFunction(() => !window.__lse.state().finale.busy, null, { timeout: 10000 });
+      await key(page, 'Space');
+    }
+    await wait(page, 3000);
+    await page.screenshot({ path: join(OUT, 'c10-landing.png') });
+    await page.waitForFunction(() => !window.__lse.state().finale.busy, null, { timeout: 10000 });
+    await page.screenshot({ path: join(OUT, 'c10-welcome-home.png') });
+    const landed = await st(page);
+    await key(page, 'Space');
+    await wait(page, 900);
+    const out = await st(page);
+    ok &&= landed.finale.stage === 11 && out.beat === 'F02';
+    record('C10', 'Finale: 5 fuel cells → countdown 5…1 → blast off, land at school → collage', ok, `arrived ${idle.beat}, 5 s idle → stage ${idle.finale.stage}; Space + 8 repeats → stage ${f1.finale.stage}; 9 more → stage ${f10.finale.stage} (5 fuel + 5 count); Space → flight (stage ${fly.finale.stage}, Space ignored mid-flight); R mid-flight → stage ${rr.finale.stage}, effects ${ra.activeEffects}; full run then Space → ${out.beat}.`);
+    await ctx.close();
+  }
+
   /* ---------------- C08 cloud-names game ---------------- */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
@@ -833,7 +940,7 @@ try {
       for (let guard = 0; guard < 120; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy && !s.year.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
@@ -855,7 +962,7 @@ try {
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Naming game: 4 clouds × 3 presses. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Sun year: 4 seasons (no age pressed). Naming game: 4 clouds × 3 presses. Finale: 5 fuel + 5 countdown + blast off. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

@@ -38,29 +38,28 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['SPACE ×5', '“See the dark dots? Sunspots! Let’s count.” One… two… three… four… five! (ring + number each press)'],
       ['SPACE', '“Where is our Earth? That tiny dot! Earth is smaller than sunspot number one.”'],
       ['SPACE', 'Real Sun photo: “My telescope + a special filter. Can we count the sunspots?”'],
-      ['SPACE', '“Next stop: an icy space rock that the Sun warms up!”'],
-    ],
-  },
-  {
-    heading: 'Comet · Grow a Tail',
-    rows: [
-      ['—', '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!”'],
-      ['SPACE ×2', '“Let’s go closer to the warm Sun.” · “Look, it’s growing a tail! Stretch your hands out like a tail.”'],
-      ['SPACE', '“The Sun warms the comet and some gas and dust escape. Can you find its tail?” Photo.'],
-      ['SPACE', '“Next stop: a great big cloud in space.”'],
+      ['SPACE ×4', 'One trip around the Sun: “Spring… summer… fall… winter!” One whole year — happy birthday, Earth!'],
+      ['1–9', '“How many trips have YOU taken?” Press their age; count the laps as candles light. Space: “Next stop: an icy space rock!”'],
     ],
   },
 ];
 
 const PAGE2: { heading: string; rows: Row[] }[] = [
   {
+    heading: 'Comet · Grow a Tail',
+    rows: [
+      ['—', '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!”'],
+      ['SPACE ×2', '“Let’s go closer to the warm Sun.” · “Look, it’s growing a tail! Stretch your hands out like a tail.”'],
+      ['SPACE', '“The Sun warms it; gas and dust escape. Find its tail?” Photo. SPACE: “Next: a big cloud in space.”'],
+    ],
+  },
+  {
     heading: 'Space cloud · Make a Baby Star',
     rows: [
       ['—', '“Space has enormous clouds of gas and tiny bits of dust. Show me a big cloud with your arms.”'],
       ['SPACE ×2', '“Bring your hands a little closer…” · “Closer… squeeze into a little ball.”'],
       ['SPACE', '“Open your hands. A new STAR!” (soft bloom + chime)'],
-      ['SPACE', '“It takes a very, very long time — we pretended to speed it up. What colors can you see?” Photo.'],
-      ['SPACE', '“Some clouds are named after what they look like. Let’s guess!” → cloud-names game.'],
+      ['SPACE', '“It takes a very long time — we sped it up. What colors?” Photo. SPACE: “Some clouds have names. Let’s guess!”'],
     ],
   },
   {
@@ -77,8 +76,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
       ['—', '“Here’s one star. Our Sun is a star. Do you want more?”'],
       ['SPACE ×3', '“MORE!” · “Even more?” · “MORE STARS!”'],
       ['SPACE', '“So many we can’t count them. Let’s zoom out!” → spiral galaxy.'],
-      ['SPACE', '“A galaxy is a huge family of stars. We live in the Milky Way. This is another galaxy I photographed.”'],
-      ['SPACE', '“Let’s see how my camera makes a picture.”'],
+      ['SPACE', '“A galaxy is a huge family of stars. We live in the Milky Way; this is another one I photographed.” SPACE: camera.'],
     ],
   },
   {
@@ -91,7 +89,8 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Back to school',
     rows: [
-      ['SPACE ×5', '“We found the Moon… the Sun… a comet… a space cloud… and a galaxy!” Icons pop in.'],
+      ['SPACE ×5', 'Fuel the rocket: Moon STOMP! · Sun RUB HANDS! · Comet WHOOSH! · Cloud TWINKLE! · Galaxy SPIN!'],
+      ['SPACE ×5', 'Countdown together: 5… 4… 3… 2… 1… then SPACE: BLAST OFF! Rocket lands at school (8 s): “Welcome home!”'],
       ['SPACE', 'Photo collage. “Which was your favorite?” Two questions. “You are official Space Explorers!” Holds.'],
     ],
   },
@@ -137,10 +136,9 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           </div>
         ))}
         <p className="cs-foot">
-          Moon tip: Space repeats the throw; use P or → to leave. No real throwing. Telescope secured; never aimed at the Sun. Assisting teacher: wait for the presenter’s cue, press the named key once, never advance on your own.
+          Moon: Space repeats the throw; P or → leaves. No real throwing; telescope never aimed at the Sun. Helper: press the named key once, on cue only.
           <br />
-          20-minute route: assisted find; Moon tiny + giant only; Space through each activity; skip extras with →; keep all five photo reveals; M jumps if behind.
-          If the app fails, use the static photo backup folder (01 Moon, 02 Sun, 03 comet, 04 nebula, 05 galaxy).
+          20 min: Moon tiny + giant only; skip extras with →; M jumps. App fails? Backup photo folder (01 Moon … 05 galaxy).
         </p>
       </section>
     </div>

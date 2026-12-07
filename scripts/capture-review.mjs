@@ -63,7 +63,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('11-moon-twelve-craters.png');
   await p.keyboard.press('p');
   await wait(p, 1000);
-  await shot('12-moon-photo-placeholder.png');
+  await shot('12-moon-photo.png');
   await ctx.close();
 }
 
@@ -95,6 +95,14 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('12d-sun-five-sunspots.jpg');
   await space(1500);
   await shot('12e-sun-earth-to-scale.jpg');
+  await space(2200); // sun photo
+  await space(2900); // one trip around the Sun
+  await shot('12f-year-start.jpg');
+  for (let i = 0; i < 4; i++) await space(1700);
+  await shot('12g-year-birthday.jpg');
+  await p.keyboard.press('5');
+  await wait(p, 5600);
+  await shot('12h-year-five-trips.jpg');
   await go(3);
   await shot('13-comet-far.jpg');
   await space(1500);
@@ -130,11 +138,18 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('21-galaxy-spiral.jpg');
   await go(6);
   await space(2500);
-  await shot('22-camera-exposing-pretend.jpg');
+  await shot('22-camera-exposing.jpg');
   await go(7);
-  for (let i = 0; i < 5; i++) await space(800);
-  await wait(p, 500);
-  await shot('23-back-at-school.jpg');
+  for (let i = 0; i < 5; i++) await space(1000);
+  await shot('23a-finale-fuelled.jpg');
+  for (let i = 0; i < 3; i++) await space(850);
+  await shot('23b-finale-countdown.jpg');
+  await space(850);
+  await space(850);
+  await space(4500);
+  await shot('23c-finale-landing.jpg');
+  await wait(p, 4000);
+  await shot('23d-welcome-home.jpg');
   await space(1500);
   await shot('24-collage.jpg');
   await ctx.close();

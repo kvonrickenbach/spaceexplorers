@@ -116,7 +116,7 @@ function drawSpot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
 }
 
 /** The calm, filtered Sun: disc + spots. */
-function filteredSun(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, spotAlpha: number) {
+export function filteredSun(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, spotAlpha: number) {
   const halo = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.12);
   halo.addColorStop(0, 'rgba(240,140,60,0.35)');
   halo.addColorStop(1, 'rgba(240,140,60,0)');
