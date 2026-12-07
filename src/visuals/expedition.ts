@@ -1,9 +1,8 @@
-import { cameraFinalPhoto, cameraMode, photoById, type ResolvedPhoto } from '../content/content';
-import { EXPOSURE_MS } from '../chapters/staged';
-import { makeCanvas, PAL } from './art';
+import { photoById, type ResolvedPhoto } from '../content/content';
+import { makeCanvas } from './art';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
-import { arrivalTitleAlpha, background, smallLabel, title, type View } from './scenes';
+import { arrivalTitleAlpha, background, title, type View } from './scenes';
 import { tag } from './tags';
 
 /*
@@ -724,7 +723,7 @@ export function drawGalaxy(v: View) {
 /* ------------------------------------------------------------------ */
 
 const imgCache = new Map<string, HTMLImageElement>();
-function loadImg(src: string): HTMLImageElement {
+export function loadImg(src: string): HTMLImageElement {
   let im = imgCache.get(src);
   if (!im) {
     im = new Image();
@@ -733,153 +732,7 @@ function loadImg(src: string): HTMLImageElement {
   }
   return im;
 }
-const srcOf = (p: ResolvedPhoto | undefined) => (p ? p.src ?? placeholderFor(p) : null);
-
-let grain: HTMLCanvasElement | null = null;
-function grainTile(): HTMLCanvasElement {
-  if (grain) return grain;
-  const c = makeCanvas(256, 256);
-  const ctx = c.getContext('2d')!;
-  const img = ctx.createImageData(256, 256);
-  const rnd = mulberry32(99);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = Math.pow(rnd(), 3) * 255;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 255;
-  }
-  ctx.putImageData(img, 0, 0);
-  grain = c;
-  return c;
-}
-
-/** Pretend frames: display-level brightness + grain only. No invented features. */
-const PRETEND = [
-  { bright: 0, grain: 0.35 },
-  { bright: 0.3, grain: 0.55 },
-  { bright: 0.68, grain: 0.22 },
-  { bright: 1, grain: 0 },
-];
-
-export function cameraBox(w: number, h: number, aspect: number) {
-  const maxW = w * 0.74;
-  const maxH = h * 0.64;
-  let bw = maxW;
-  let bh = bw / aspect;
-  if (bh > maxH) {
-    bh = maxH;
-    bw = bh * aspect;
-  }
-  return { x: (w - bw) / 2, y: h * 0.47 - bh / 2, w: bw, h: bh };
-}
-
-function drawCameraFrame(v: View, k: number, box: { x: number; y: number; w: number; h: number }, alpha: number) {
-  const { ctx } = v;
-  if (alpha <= 0) return;
-  const mode = cameraMode();
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  ctx.beginPath();
-  ctx.rect(box.x, box.y, box.w, box.h);
-  ctx.clip();
-  ctx.fillStyle = '#05070A';
-  ctx.fillRect(box.x, box.y, box.w, box.h);
-  let src: string | null = null;
-  let bright = 1;
-  let gr = 0;
-  if (mode === 'partial') {
-    if (k === 1) src = srcOf(photoById('exposure-single'));
-    else if (k >= 2) src = srcOf(photoById('exposure-final'));
-    if (k === 2) bright = PRETEND[2].bright;
-    gr = k === 0 || k === 2 ? PRETEND[k].grain : 0;
-  } else if (mode === 'matched') {
-    if (k === 1) src = srcOf(photoById('exposure-single'));
-    else if (k === 2) src = srcOf(photoById('exposure-stack'));
-    else if (k >= 3) src = srcOf(photoById('exposure-final'));
-    gr = k === 0 ? PRETEND[0].grain : 0;
-  } else {
-    src = k === 0 ? null : srcOf(cameraFinalPhoto());
-    bright = PRETEND[k].bright;
-    gr = PRETEND[k].grain;
-  }
-  if (src) {
-    const im = loadImg(src);
-    if (im.complete && im.naturalWidth) {
-      const ar = im.naturalWidth / im.naturalHeight;
-      let dw = box.w;
-      let dh = dw / ar;
-      if (dh > box.h) {
-        dh = box.h;
-        dw = dh * ar;
-      }
-      const s = v.c.settings;
-      const f: string[] = [];
-      if (bright !== 1) f.push(`brightness(${bright})`);
-      if (s.photoBrightness !== 1) f.push(`brightness(${s.photoBrightness})`);
-      if (s.photoContrast !== 1) f.push(`contrast(${s.photoContrast})`);
-      ctx.filter = f.length ? f.join(' ') : 'none';
-      ctx.drawImage(im, box.x + (box.w - dw) / 2, box.y + (box.h - dh) / 2, dw, dh);
-      ctx.filter = 'none';
-    }
-  }
-  if (gr > 0) {
-    ctx.globalAlpha *= gr;
-    ctx.globalCompositeOperation = 'screen';
-    const t = grainTile();
-    const sc = Math.max(1, v.S / 540);
-    for (let y = box.y; y < box.y + box.h; y += 256 * sc) for (let x = box.x; x < box.x + box.w; x += 256 * sc) ctx.drawImage(t, x, y, 256 * sc, 256 * sc);
-  }
-  ctx.restore();
-}
-
-export function drawCamera(v: View) {
-  const { ctx, w, h, S } = v;
-  const a = v.c.camera;
-  ctx.fillStyle = '#07090D';
-  ctx.fillRect(0, 0, w, h);
-  const fin = srcOf(cameraFinalPhoto());
-  const im = fin ? loadImg(fin) : null;
-  const aspect = im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1.5;
-  const box = cameraBox(w, h, aspect);
-  const k = Math.min(3, a.stage);
-  drawCameraFrame(v, k, box, 1);
-  if (a.exposing) drawCameraFrame(v, Math.min(3, k + 1), box, a.progress());
-  // frame
-  ctx.strokeStyle = 'rgba(244,232,208,0.4)';
-  ctx.lineWidth = Math.max(2, S * 0.004);
-  ctx.strokeRect(box.x - S * 0.006, box.y - S * 0.006, box.w + S * 0.012, box.h + S * 0.012);
-  // gentle exposure bar (no text)
-  const bw = Math.min(w * 0.34, S * 0.5);
-  const bx = (w - bw) / 2;
-  const by = box.y + box.h + S * 0.05;
-  const bh = Math.max(6, S * 0.014);
-  ctx.fillStyle = 'rgba(244,232,208,0.16)';
-  ctx.beginPath();
-  ctx.roundRect(bx, by, bw, bh, bh / 2);
-  ctx.fill();
-  const fillW = a.exposing ? bw * a.progress() : 0;
-  if (fillW > 0) {
-    ctx.fillStyle = PAL.amber;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, Math.max(bh, fillW), bh, bh / 2);
-    ctx.fill();
-  }
-  // completed-exposure pips
-  for (let i = 0; i < 3; i++) {
-    ctx.fillStyle = i < a.stage ? PAL.amber : 'rgba(244,232,208,0.25)';
-    ctx.beginPath();
-    ctx.arc(w / 2 + (i - 1) * S * 0.035, by + bh + S * 0.035, S * 0.009, 0, TAU);
-    ctx.fill();
-  }
-  // honest labelling
-  const mode = cameraMode();
-  if (mode === 'pretend' || (mode === 'partial' && k === 2)) smallLabel(v, mode === 'partial' ? 'Many pictures together — illustration' : 'Pretend exposure — illustration', box.x + box.w, box.y - S * 0.04, 'right');
-  else if (k > 0) {
-    const p = photoById(k === 1 ? 'exposure-single' : k === 2 ? 'exposure-stack' : 'exposure-final');
-    if (p?.title) smallLabel(v, p.title, box.x + box.w, box.y - S * 0.04, 'right');
-  }
-  chapterTitle(v, 'SPACE CAMERA');
-  void EXPOSURE_MS;
-}
+export const srcOf = (p: ResolvedPhoto | undefined) => (p ? p.src ?? placeholderFor(p) : null);
 
 /* ------------------------------------------------------------------ */
 /* Finale: back at school, recap icons, then the photo collage          */

@@ -66,6 +66,9 @@ export function Stage() {
       if (c.beat.scene === 'moon') {
         const s = hitSelector(cssW, cssH, e.clientX, e.clientY);
         if (s) c.select(s);
+      } else if (c.beat.scene === 'camera') {
+        const p = toFrac(e);
+        c.pickSky(p.x, p.y);
       }
     };
     canvas.addEventListener('pointermove', onMove);

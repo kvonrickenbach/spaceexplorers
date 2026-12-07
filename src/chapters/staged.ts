@@ -1,4 +1,3 @@
-import { audio } from '../audio/audio';
 import type { SceneClock } from '../app/clock';
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -73,58 +72,25 @@ export class StagedActivity {
   }
 }
 
-export const EXPOSURE_MS = 5000;
-export const EXPOSURES = 3;
-
 /**
- * Space Camera: Space starts a 5-second exposure (starts exactly on the press);
- * at the end a quiet click and the next frame. After the third exposure the
- * controller shows the finished photograph. Navigation cancels an exposure in
- * progress (it does not complete later).
+ * E01 Space Camera game: tap a dark spot of sky (or Space for a default spot),
+ * then each press adds pictures: one picture → many (illustration) → all of them.
  */
-export class CameraActivity {
-  /** completed exposures, 0..3 */
-  stage = 0;
-  exposing = false;
-  exposeStart = -1e9;
-  private clock: SceneClock;
-  onFinished: () => void = () => {};
-
-  constructor(clock: SceneClock) {
-    this.clock = clock;
-  }
+export class SkyActivity extends StagedActivity {
+  spot = { x: 0.64, y: 0.34 };
+  picked = false;
 
   reset() {
-    this.stage = 0;
-    this.exposing = false;
-    this.exposeStart = -1e9;
+    super.reset();
+    this.spot = { x: 0.64, y: 0.34 };
+    this.picked = false;
   }
 
-  cancel() {
-    this.exposing = false;
-  }
-
-  isBusy() {
-    return this.exposing;
-  }
-
-  progress() {
-    return this.exposing ? clamp01((this.clock.now - this.exposeStart) / EXPOSURE_MS) : 0;
-  }
-
-  primary(): boolean {
-    if (this.exposing) return true;
-    if (this.stage >= EXPOSURES) return false;
-    this.exposing = true;
-    this.exposeStart = this.clock.now;
-    const gen = this.exposeStart;
-    this.clock.after(EXPOSURE_MS, () => {
-      if (!this.exposing || this.exposeStart !== gen) return;
-      this.exposing = false;
-      this.stage++;
-      audio.play('camera-complete');
-      if (this.stage >= EXPOSURES) this.onFinished();
-    });
-    return true;
+  /** Tap on the sky (fractions of the screen). Only the first step takes a spot. */
+  pick(fx: number, fy: number): boolean {
+    if (this.stage !== 0 || this.isBusy()) return false;
+    this.spot = { x: Math.min(0.88, Math.max(0.12, fx)), y: Math.min(0.8, Math.max(0.2, fy)) };
+    this.picked = true;
+    return this.primary();
   }
 }

@@ -18,6 +18,7 @@ export type SceneKind =
   | 'galaxy'
   | 'town'
   | 'camera'
+  | 'mount'
   | 'finale'
   | 'collage';
 
@@ -326,17 +327,30 @@ export const BEATS: Beat[] = [
     },
   },
   {
+    id: 'E00',
+    chapter: 'camera',
+    scene: 'mount',
+    music: false,
+    travelIn: true,
+    title: 'Space Camera',
+    primaryLabel: 'Next: no motor → motor ON → why a long picture',
+    notes: {
+      say: '“Did you know the Earth is spinning? Like a merry-go-round! So the stars slowly slide across the sky — this is super sped up, really it takes all night.” (Space) “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” (Space) “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” (Space) “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.”',
+      key: 'Space ×3 · R = start again',
+      response: 'Sky turns about a point above the screen. No motor: target leaves the dashed circle, camera picture shows streaks. Motor ON: telescope follows, gear spins, picture shows sharp dots. Last: drops of light fill the camera bucket; the eye cup keeps starting over.',
+    },
+  },
+  {
     id: 'E01',
     chapter: 'camera',
     scene: 'camera',
     music: false,
-    travelIn: true,
     title: 'Space Camera',
-    primaryLabel: 'Start a 5-second exposure (3 times), then the finished photo',
+    primaryLabel: 'Point the camera (tap the sky or Space), then add pictures',
     notes: {
-      say: '“The camera has to catch lots of tiny bits of light. Can you hold still like my telescope?” — “Let’s count to five. One… two… three… four… five!” (Space on “One”) ×3. If the frames are pretend: “We’re pretending to collect light.”',
-      key: 'Space on “One” · → or P = jump to the finished photo · R = start again',
-      response: 'Bar fills over exactly 5 s, the picture gently gets clearer, a click at the end. After the third, the finished photo appears.',
+      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
+      key: 'Tap a dark spot (or Space) · Space ×2 more · R = start again',
+      response: 'Frame flies from the tapped spot to the middle with the real single picture; the middle step is labelled an illustration; the finished photo last, credited “Photo by our presenter”. A pile of picture cards grows on the left.',
     },
   },
   {

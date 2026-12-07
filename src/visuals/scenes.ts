@@ -30,7 +30,9 @@ import {
   type IconKind,
 } from './art';
 import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
-import { drawCamera, drawCollageBackdrop, drawComet, drawGalaxy, drawNebula } from './expedition';
+import { drawMount } from './mountScene';
+import { drawSkyGame } from './skyScene';
+import { drawCollageBackdrop, drawComet, drawGalaxy, drawNebula } from './expedition';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 export const FONT = '"Nunito", "Avenir Next Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif';
@@ -458,7 +460,8 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   shapes: drawShapesScene,
   galaxy: drawGalaxy,
   town: drawTownScene,
-  camera: drawCamera,
+  camera: drawSkyGame,
+  mount: drawMount,
   finale: drawFinaleHome,
   collage: drawCollageBackdrop,
 };

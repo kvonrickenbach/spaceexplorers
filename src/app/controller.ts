@@ -1,6 +1,8 @@
 import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
-import { CameraActivity, StagedActivity } from '../chapters/staged';
+import { SkyActivity, StagedActivity } from '../chapters/staged';
+import { MOUNT_MS, MOUNT_STAGES } from '../visuals/mountScene';
+import { SKY_MS, SKY_STAGES } from '../visuals/skyScene';
 import { TailGameActivity } from '../chapters/tailGame';
 import { NEBULA_WHAT_MS, NEBULA_WHAT_STAGES } from '../visuals/nebulaWhatScene';
 import { TOWN_MS, TOWN_STAGES } from '../visuals/townScene';
@@ -63,7 +65,10 @@ export class Controller {
     (s) => (s === 4 ? GALAXY_PULLBACK_MS : s > 4 ? GALAXY_STIR_MS : GALAXY_STEP_MS),
     (s) => (s > 4 ? audio.play('comet-shimmer', { rate: 0.9 + (s - 4) * 0.12 }) : audio.play('galaxy-expand', { rate: 1 + s * 0.08 })),
   );
-  camera = new CameraActivity(this.clock);
+  /** E01: tap a dark spot, then one picture → many → all of them */
+  camera = new SkyActivity(this.clock, SKY_STAGES, (s) => SKY_MS[s] ?? 2000, (s) => audio.play(s === SKY_STAGES ? 'discovery-chime' : 'camera-complete', { rate: 0.9 + s * 0.08 }));
+  /** E00: the Earth spins, so the telescope's motor has to follow the stars */
+  mount = new StagedActivity(this.clock, MOUNT_STAGES, (s) => MOUNT_MS[s] ?? 1200, (s) => audio.play(s === 3 ? 'cloud-gather' : 'discovery-chime', { rate: 0.9 + s * 0.08 }));
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
   tails = new TailGameActivity(this.clock);
@@ -118,10 +123,6 @@ export class Controller {
     audio.musicGain = this.settings.musicGain;
     audio.effectsGain = this.settings.effectsGain;
     audio.usePlaceholders = this.settings.placeholderSounds;
-    this.camera.onFinished = () => {
-      const idx = BEATS.findIndex((b) => b.id === 'E04');
-      if (idx >= 0 && this.beat.scene === 'camera') this.enterBeat(idx, 'dissolve');
-    };
   }
 
   /** Optional extra photo beats are skipped when their file is not supplied. */
@@ -133,12 +134,11 @@ export class Controller {
   }
 
   private staged(scene: string): StagedActivity | null {
-    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : scene === 'nebulaWhat' ? this.nebulaWhat : scene === 'town' ? this.town : null;
+    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : scene === 'nebulaWhat' ? this.nebulaWhat : scene === 'town' ? this.town : scene === 'camera' ? this.camera : scene === 'mount' ? this.mount : null;
   }
 
   private resetActivity(scene: string) {
     this.staged(scene)?.reset();
-    if (scene === 'camera') this.camera.reset();
     if (scene === 'shapes') this.shapes.reset();
     if (scene === 'year') this.year.reset();
     if (scene === 'tails') this.tails.reset();
@@ -215,11 +215,10 @@ export class Controller {
   private cancelInFlight() {
     this.clock.cancelAll();
     this.moon.cancel();
-    this.camera.cancel();
     this.shapes.settle();
     this.year.settle();
     this.tails.settle();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town]) a.settle();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -255,7 +254,7 @@ export class Controller {
       this.callouts.reset();
     }
     // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
-    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year' || beat.scene === 'tails' || beat.scene === 'nebulaWhat' || beat.scene === 'town') && beat.scene !== 'moon' && beat.scene !== 'search') {
+    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year' || beat.scene === 'tails' || beat.scene === 'nebulaWhat' || beat.scene === 'town' || beat.scene === 'mount' || beat.scene === 'camera') && beat.scene !== 'moon' && beat.scene !== 'search') {
       this.resetActivity(beat.scene);
     }
     if ((beat.scene === 'photo' || beat.scene === 'callouts') && beat.photoId) {
@@ -303,6 +302,13 @@ export class Controller {
     this.enterBeat(target, 'back');
   }
 
+  /** E01: a tap on the sky points the camera there (first step only). */
+  pickSky(fx: number, fy: number) {
+    if (this.transition || this.beat.scene !== 'camera') return;
+    this.actionCount++;
+    if (this.camera.pick(fx, fy)) this.emit();
+  }
+
   /** Space: the current beat's primary action, otherwise advance. */
   primary() {
     if (this.transition) return; // locked during travel; Right skips
@@ -315,8 +321,6 @@ export class Controller {
     } else if (scene === 'moon') {
       this.moon.primary();
       return this.emit(); // Space never advances out of the Moon activity
-    } else if (scene === 'camera') {
-      if (this.camera.primary()) return this.emit();
     } else if (scene === 'shapes') {
       if (this.shapes.primary()) return this.emit();
     } else if (scene === 'year') {
@@ -340,7 +344,6 @@ export class Controller {
     audio.stopAllEffects();
     if (scene === 'search') this.telescope.reset();
     else if (scene === 'moon') this.moon.reset();
-    else if (scene === 'camera') this.camera.reset();
     else if (scene === 'shapes') this.shapes.reset();
     else if (scene === 'year') this.year.reset();
     else if (scene === 'tails') this.tails.reset();
@@ -412,8 +415,7 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town]) a.reset();
-    this.camera.reset();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount]) a.reset();
     this.shapes.reset();
     this.year.reset();
     this.tails.reset();
@@ -493,7 +495,8 @@ export class Controller {
       comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
       nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },
       galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },
-      camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
+      camera: { stage: this.camera.stage, busy: this.camera.isBusy(), spot: this.camera.spot, picked: this.camera.picked },
+      mount: { stage: this.mount.stage, busy: this.mount.isBusy() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
       town: { stage: this.town.stage, busy: this.town.isBusy() },
       nebulaWhat: { stage: this.nebulaWhat.stage, busy: this.nebulaWhat.isBusy() },
