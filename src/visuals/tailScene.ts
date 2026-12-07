@@ -145,7 +145,7 @@ export function drawTailScene(v: View) {
 
   // heading
   const last = a.round === TAIL_ROUNDS.length - 1;
-  if (a.phase === 0) stepHeading(v, last ? 'Tricky one! It’s flying AWAY. Where’s the tail?' : 'Which way will the tail point?', h * 0.09, intro, last ? 0.72 : 0.85);
+  if (a.phase === 0) stepHeading(v, last ? 'Tricky one! It’s flying AWAY. Where’s the tail?' : 'Which way will the tail point?', h * 0.09, intro, last ? 0.72 : 0.85, 'guess');
   else stepHeading(v, last ? 'AWAY from the Sun — even out in front!' : 'AWAY from the Sun!', h * 0.09, smooth(0.3, 0.8, rev), 0.85);
 
   // round dots

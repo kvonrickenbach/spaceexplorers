@@ -9,6 +9,8 @@ export interface Settings {
   /** Non-destructive projector adjustment applied to the photo viewer only (CSS filter). */
   photoBrightness: number;
   photoContrast: number;
+  /** The robot helper's three name choices; the class votes with keys 1–3 (Space keeps the first). */
+  robotNames: [string, string, string];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: 'auto',
   photoBrightness: 1,
   photoContrast: 1,
+  robotNames: ['BEEP', 'ZIGGY', 'COSMO'],
 };
 
 const KEY = 'lse-settings-v1';
@@ -27,7 +30,11 @@ const KEY = 'lse-settings-v1';
 export function loadSettings(): Settings {
   try {
     const raw = window.localStorage?.getItem(KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      const s = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } as Settings;
+      if (!Array.isArray(s.robotNames) || s.robotNames.length !== 3) s.robotNames = [...DEFAULT_SETTINGS.robotNames];
+      return s;
+    }
   } catch {
     /* storage unavailable under some file:// policies — defaults are fine */
   }

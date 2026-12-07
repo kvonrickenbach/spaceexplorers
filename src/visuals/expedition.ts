@@ -4,6 +4,7 @@ import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { arrivalTitleAlpha, background, FONT, title, type View } from './scenes';
 import { GOLD, stepHeading, tag } from './tags';
+import type { ActionKind } from './actions';
 
 /*
  * Task C destinations: comet, space cloud, galaxy, space camera, finale recap.
@@ -807,31 +808,31 @@ function galaxyWords(v: View, stage: number, prog: number, g: { cx: number; cy: 
   const after = still || !fresh || stage === 0 ? 1 : clamp((now - a.stageStart - galaxyStepMs(stage)) / 450);
   const headY = h * 0.1;
   const chipY = h * 0.9;
-  const chip = (text: string, p: number) => tag(v, text, w / 2, chipY, { side: 'center', maxW: w * 0.7, size: 1.05, p });
+  const chip = (text: string, p: number, icon?: ActionKind) => tag(v, text, w / 2, chipY, { side: 'center', maxW: w * 0.7, size: 1.05, p, icon });
 
   if (stage <= 3) {
     const n = GALAXY_COUNTS[stage];
     if (stage === 0) {
       stepHeading(v, 'Here is ONE star!', headY);
       tag(v, 'Our Sun is a star!', g.cx + S * 0.12, g.cy + S * 0.12, { side: 'right', to: [{ x: g.cx, y: g.cy, r: S * 0.04 }], p: still ? 1 : clamp((now - a.stageStart) / 900 + 0.3) });
-      chip('Everybody shout: “MORE STARS!”', 1);
+      chip('Everybody shout: “MORE STARS!”', 1, 'shout');
     } else {
       const prev = GALAXY_COUNTS[stage - 1];
       const shown = fresh && prog < 1 ? Math.round(lerp(prev, n, easeOut(prog))) : n;
       stepHeading(v, stage === 3 ? `${fmt(shown)} stars! Too many to count!` : `${fmt(shown)} stars!`, headY);
-      chip(stage === 1 ? 'Louder: “MORE STARS!”' : stage === 2 ? 'Even LOUDER: “MORE STARS!”' : 'Let’s fly way, way back and look…', after);
+      chip(stage === 1 ? 'Louder: “MORE STARS!”' : stage === 2 ? 'Even LOUDER: “MORE STARS!”' : 'Let’s fly way, way back and look…', after, stage === 3 ? 'look' : 'shout');
     }
     return;
   }
   if (stage === 4) {
     stepHeading(v, 'Whoa! A giant cloud of stars!', headY, after);
-    chip('It’s all jumbled up. Let’s STIR it! Make circles with your finger!', after);
+    chip('It’s all jumbled up. Let’s STIR it! Make circles with your finger!', after, 'stir');
     return;
   }
   if (stage < GALAXY_SPIRAL) {
     // between stirs (the STIR! title itself is drawn while the stir plays)
     stepHeading(v, stage === 5 ? 'It’s starting to spin!' : 'Look — arms are growing!', headY, after);
-    chip(stage === 5 ? 'Again! “STIR FASTER!”' : 'One more time: “STIR EVEN FASTER!”', after);
+    chip(stage === 5 ? 'Again! “STIR FASTER!”' : 'One more time: “STIR EVEN FASTER!”', after, 'stir');
     return;
   }
   if (stage === GALAXY_SPIRAL) {
@@ -857,7 +858,7 @@ function galaxyWords(v: View, stage: number, prog: number, g: { cx: number; cy: 
       tag(v, 'ARM', pt.x + (dx / d) * S * 0.13, pt.y + (dy / d) * S * 0.1, { side: 'center', to: [pt], p: after });
     }
     ribbonToy(v, still || !fresh ? 1 : clamp(prog * 1.4));
-    chip('Spin it round and round, and the arms swirl out behind — like a ribbon toy! Now… where does our Sun live? Point!', after);
+    chip('Spin it round and round, and the arms swirl out behind — like a ribbon toy! Now… where does our Sun live? Point!', after, 'point');
     return;
   }
   // Where we live: a ring closes in on our Sun, out in an arm.

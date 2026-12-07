@@ -4,18 +4,23 @@ import { loadImg, srcOf } from './expedition';
 import { clamp, easeInOut, lerp, mulberry32 } from './rng';
 import { background, FONT, smallLabel, type View } from './scenes';
 import { GOLD, smooth, stepHeading, tag } from './tags';
+import { robotSays } from './robot';
 
 /**
  * E01 Space Camera game: "tap a dark spot of sky".
  * 0 the sky as our eyes see it — tap (or Space) to point the camera ·
  * 1 ONE picture: the presenter's real single exposure appears in the frame ·
  * 2 more pictures stacked (an illustration: the finished photo dimmed, with grain) ·
- * 3 ALL the pictures together: the finished photo.
+ * 3 pretend sleep: night passes (sped up), the robot snores, the pile of pictures grows; morning chime ·
+ * 4 ALL the pictures together: the finished photo.
  * Honest labels: the middle frame is an illustration; if the real single/final
  * frames are missing the whole sequence is labelled as pretend.
  */
-export const SKY_STAGES = 3;
-export const SKY_MS = [0, 2000, 2400, 2000];
+/** 3 = pretend-sleep: the telescope works all night while the class "sleeps"; a morning chime wakes them */
+export const SKY_SLEEP = 3;
+export const SKY_STAGES = 4;
+export const SLEEP_MS = 5200;
+export const SKY_MS = [0, 2000, 2400, SLEEP_MS, 2000];
 
 let grain: HTMLCanvasElement | null = null;
 function grainTile(): HTMLCanvasElement {
@@ -143,7 +148,7 @@ export function drawSkyGame(v: View) {
 
   if (st === 0) {
     const sinceEnter = clamp((now - v.c.beatEnteredAt) / 800);
-    stepHeading(v, 'Pick a DARK spot in the sky!', h * 0.1, sinceEnter);
+    stepHeading(v, 'Pick a DARK spot in the sky!', h * 0.1, sinceEnter, 1, 'tap');
     tag(v, 'With just our eyes, it looks empty… Tap a dark spot (or press Space).', w * 0.5, h * 0.88, { side: 'center', maxW: w * 0.7, p: smooth(0.2, 1, sinceEnter) });
     // a gentle pulsing finder ring hints where to tap
     const pulse = 0.5 + 0.5 * Math.sin(now / 420);
@@ -157,53 +162,122 @@ export function drawSkyGame(v: View) {
     return;
   }
 
+  if (st === SKY_SLEEP) {
+    drawSleep(v, p);
+    return;
+  }
+  // after the sleep step the picture steps continue as before (k = 1, 2, 3)
+  const k = st > SKY_SLEEP ? st - 1 : st;
+
   // the frame flies from the tapped spot to the middle on step 1
-  const fly = st === 1 && fresh ? easeInOut(smooth(0, 0.55, p)) : 1;
+  const fly = k === 1 && fresh ? easeInOut(smooth(0, 0.55, p)) : 1;
   const small = { x: spot.x - S * 0.05, y: spot.y - S * 0.05, w: S * 0.1, h: S * 0.1 };
   const box = { x: lerp(small.x, big.x, fly), y: lerp(small.y, big.y, fly), w: lerp(small.w, big.w, fly), h: lerp(small.h, big.h, fly) };
   ctx.fillStyle = '#020306';
   ctx.fillRect(box.x, box.y, box.w, box.h);
 
   // pictures: cross-fade from the previous step's frame to this one
-  const kPrev = fresh ? st - 1 : st;
-  const appear = st === 1 ? smooth(0.45, 1, p) : smooth(0.1, 0.9, p);
+  const kPrev = fresh ? k - 1 : k;
+  const appear = k === 1 ? smooth(0.45, 1, p) : smooth(0.1, 0.9, p);
   if (kPrev >= 1 && appear < 1) drawFrame(v, frameFor(kPrev), box, 1);
-  drawFrame(v, frameFor(st), box, st === 1 ? appear : fresh ? appear : 1);
+  drawFrame(v, frameFor(k), box, k === 1 ? appear : fresh ? appear : 1);
   ctx.strokeStyle = 'rgba(244,232,208,0.6)';
   ctx.lineWidth = Math.max(2, S * 0.004);
   ctx.strokeRect(box.x - S * 0.006, box.y - S * 0.006, box.w + S * 0.012, box.h + S * 0.012);
 
   // picture pile on the left grows
-  const nCards = st === 1 ? 1 : st === 2 ? lerp(1, 8, fresh ? smooth(0, 0.9, p) : 1) : st === 3 ? lerp(8, 14, fresh ? smooth(0, 0.9, p) : 1) : 0;
-  drawCards(v, w * 0.17, h * 0.62, nCards, st === 1 ? smooth(0.5, 1, p) : 1);
+  const nCards = k === 1 ? 1 : k === 2 ? lerp(1, 8, fresh ? smooth(0, 0.9, p) : 1) : k === 3 ? lerp(8, 14, fresh ? smooth(0, 0.9, p) : 1) : 0;
+  drawCards(v, w * 0.17, h * 0.62, nCards, k === 1 ? smooth(0.5, 1, p) : 1);
 
-  const headP = st === 1 ? smooth(0.4, 1, p) : p;
+  const headP = k === 1 ? smooth(0.4, 1, p) : p;
   const mode = cameraMode();
-  if (st === 1) stepHeading(v, 'ONE picture: something is hiding there!', h * 0.1, headP, 0.85);
-  else if (st === 2) stepHeading(v, 'Add more and more pictures…', h * 0.1, headP, 0.85);
-  else stepHeading(v, 'ALL the pictures together!', h * 0.1, headP, 0.85);
+  if (k === 1) stepHeading(v, 'ONE picture: something is hiding there!', h * 0.1, headP, 0.85);
+  else if (k === 2) stepHeading(v, 'Add more and more pictures…', h * 0.1, headP, 0.85);
+  else stepHeading(v, 'Good morning! ALL the pictures together!', h * 0.1, headP, 0.85);
 
   // how long the pictures take (left column, under the picture pile)
-  const timeP = st === 1 ? smooth(0.6, 1, p) : fresh ? smooth(0.3, 0.9, p) : 1;
+  const timeP = k === 1 ? smooth(0.6, 1, p) : fresh ? smooth(0.3, 0.9, p) : 1;
   const timeText =
-    st === 1
+    k === 1
       ? 'ONE picture takes about 30 seconds: as long as singing “Twinkle, Twinkle, Little Star”!'
-      : st === 2
-        ? 'Picture after picture after picture…'
+      : k === 2
+        ? 'Picture after picture… ALL NIGHT long! Let’s pretend to sleep!'
         : 'ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!';
-  tag(v, timeText, w * 0.17, h * 0.86, { side: 'center', maxW: Math.min(w * 0.3, box.x - S * 0.04), size: 0.9, p: timeP });
+  tag(v, timeText, w * 0.17, h * 0.86, { side: 'center', maxW: Math.min(w * 0.3, box.x - S * 0.04), size: 0.9, p: timeP, icon: k === 2 ? 'sleep' : undefined });
 
   // honest labelling of what's on screen
   const lab =
     mode === 'pretend'
       ? 'Pretend pictures — illustration'
-      : st === 2 && mode === 'partial'
+      : k === 2 && mode === 'partial'
         ? 'Many pictures together — illustration'
-        : st === 1
+        : k === 1
           ? 'One real picture of the Orion Nebula'
-          : st === 3
+          : k === 3
             ? 'The finished picture: the Orion Nebula'
             : photoById('exposure-stack')?.title ?? '';
-  const full = mode !== 'pretend' && st !== 2 ? `${lab} · Photo by our presenter` : lab;
+  const full = mode !== 'pretend' && k !== 2 ? `${lab} · Photo by our presenter` : lab;
   if (headP > 0.5 && full) smallLabel(v, full, box.x + box.w / 2, box.y + box.h + S * 0.045, 'center');
+}
+
+/** Step 3: everybody pretends to sleep while the telescope works all night. */
+function drawSleep(v: View, p: number) {
+  const { ctx, w, h, S, still } = v;
+  const q = still ? 1 : p;
+  const dawn = smooth(0.72, 0.95, q);
+  // night sky
+  ctx.fillStyle = '#03050B';
+  ctx.fillRect(0, 0, w, h);
+  background(v, 0.55 * (1 - dawn * 0.6));
+  if (dawn > 0) {
+    const g = ctx.createLinearGradient(0, h * 0.3, 0, h);
+    g.addColorStop(0, 'rgba(255,170,110,0)');
+    g.addColorStop(0.7, `rgba(255,170,110,${0.35 * dawn})`);
+    g.addColorStop(1, `rgba(255,214,150,${0.6 * dawn})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+  // the Moon crosses the sky during the night
+  const t = clamp(q / 0.85);
+  const mx = lerp(w * 0.12, w * 0.88, t);
+  const my = h * 0.42 - Math.sin(t * Math.PI) * h * 0.25;
+  ctx.save();
+  ctx.globalAlpha = 1 - dawn * 0.7;
+  const mg = ctx.createRadialGradient(mx, my, S * 0.02, mx, my, S * 0.1);
+  mg.addColorStop(0, 'rgba(244,232,208,0.35)');
+  mg.addColorStop(1, 'rgba(244,232,208,0)');
+  ctx.fillStyle = mg;
+  ctx.beginPath();
+  ctx.arc(mx, my, S * 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#EDE6D6';
+  ctx.beginPath();
+  ctx.arc(mx, my, S * 0.035, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  // ground
+  ctx.fillStyle = '#0B1018';
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.86);
+  ctx.quadraticCurveTo(w * 0.5, h * 0.8, w, h * 0.86);
+  ctx.lineTo(w, h);
+  ctx.lineTo(0, h);
+  ctx.fill();
+  // the picture pile keeps growing all night
+  drawCards(v, w * 0.17, h * 0.6, lerp(8, 14, smooth(0.05, 0.8, q)), 1);
+  smallLabel(v, 'more and more pictures…', w * 0.17, h * 0.79, 'center');
+
+  const awake = q > 0.86;
+  stepHeading(v, awake ? 'Good morning! Wake up, Space Explorers!' : 'Shhh… everybody close your eyes!', h * 0.1, still ? 1 : awake ? smooth(0.86, 0.95, q) : smooth(0, 0.12, q), 0.85);
+  if (!awake) tag(v, 'The telescope keeps taking pictures ALL NIGHT…', w * 0.5, h * 0.2, { side: 'center', maxW: w * 0.6, p: smooth(0.08, 0.25, q), icon: 'sleep' });
+  robotSays(v, awake ? 'Our picture is ready!' : 'Zzz… zzz…', {
+    x: w * 0.58,
+    y: h * 0.72,
+    size: S * 0.24,
+    bubble: 'right',
+    mood: awake ? 'happy' : 'sleep',
+    wave: awake,
+    textSize: 1.2,
+    p: 1,
+  });
 }

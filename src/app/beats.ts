@@ -67,9 +67,9 @@ export const BEATS: Beat[] = [
     title: 'MKA Junior K Blue Space Explorers',
     primaryLabel: 'Countdown 3 → 2 → 1 (one press each), then Space = blast off (rocket lifts off from school, then the telescope search)',
     notes: {
-      say: '“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then: “Let’s climb aboard! Count down with me!” (Space) “THREE!” (Space) “TWO!” (Space) “ONE!” (Space) “BLAST OFF!”',
-      key: 'B / B for the telescope demo · Space ×3 = 3, 2, 1 · Space = blast off · R = start the countdown again',
-      response: 'Each countdown press: a big 3 / 2 / 1 pops up, the rocket engine glows and rumbles a bit more, puffs on the pad. Then the rocket lifts off past the school into the night sky (~3.4 s), and the telescope search waits.',
+      say: '“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then (Space) the robot helper pops up: “Our robot needs a name! Who likes BEEP? ZIGGY? COSMO?” — class votes, press 1, 2 or 3 (or nothing: BEEP). (Space) “Our mission: find 5 hidden things in space, then fly home!” (Space) “Count down with me!” (Space) “THREE!” (Space) “TWO!” (Space) the robot says “BANANA?!” — let them shout “NO! ONE!” (Space) “ONE!” (Space) “BLAST OFF!”',
+      key: 'B / B for the telescope demo · Space = robot · 1 2 3 = robot name vote · Space = mission · Space ×4 = 3, 2, BANANA, 1 · Space = blast off · R = start again',
+      response: 'Robot appears beside the rocket with a speech bubble and three name cards (the picked card glows; names are set on the setup screen). Mission screen: five “?” tiles. Each countdown press: a big 3 / 2 / 1 pops up, the rocket engine glows and rumbles a bit more, puffs on the pad; “BANANA?!” is a silly squeak with the robot pulling a face. Then the rocket lifts off past the school into the night sky (~3.4 s), and the telescope search waits.',
     },
   },
   {
@@ -119,7 +119,7 @@ export const BEATS: Beat[] = [
     title: 'The Moon',
     primaryLabel: 'THROW the selected rock — mission: one crater of every size (then Space moves on)',
     notes: {
-      say: '“Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “Who wants to pick the next rock?” (1–5, then Space) — after the fifth size: “MISSION COMPLETE! Which crater is the biggest? Bigger rock, BIGGER crater!”',
+      say: '“Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “Who wants to pick the next rock?” (1–5, then Space) — after the fifth size: “MISSION COMPLETE! Which crater is the biggest? Bigger rock, BIGGER crater!” The robot (by its class name) gives the mission in a speech bubble; a tiny rock makes a little squeak — enjoy the giggle.',
       key: '1–5 choose rock (tiny → giant) · Space on THROW · after the mission Space = real photo (1–5 first for a bonus throw) · R = restart the mission',
       response: 'Rock flies ~0.8 s, dusty thump, crater stays and the rock gets a green tick (“N of 5 sizes”). ~1.5 s later the next missing size is ready. Fifth size: chime, “MISSION COMPLETE!” and “Bigger rock → BIGGER crater!”.',
     },
@@ -281,7 +281,7 @@ export const BEATS: Beat[] = [
     notes: {
       say: '“Many nebulae are named after animals and plants! Look at this one — guess what it is called! What do you see?” (Space) — “Is it named after a … a … or a …? Point to your guess!” (press 1, 2 or 3 for a child’s guess, or Space to show the answer) — then read the answer line. Next Space: the next cloud.',
       key: 'Space = choices / answer / next cloud · 1 2 3 = a guess (wrong: tried on the cloud, “Try again!”) · R = back to the first cloud · → = skip to the galaxy',
-      response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. A wrong guess: that picture flies onto the cloud as a gold outline, “Try again!”, and flies back. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Jellyfish: “Wiggle like a jellyfish! A giant star went BOOM long ago.” Eagle: “Spread your wings! The tall towers are the Pillars of Creation.” Christmas Tree: “Young stars are the lights; the pointy tip is the Cone.”',
+      response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. A wrong guess: that picture flies onto the cloud as a gold outline, “Try again!”, and flies back. On the first cloud the robot guesses “Is it a… CHICKEN?” — let the class shout “NO!”. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Jellyfish: “Wiggle like a jellyfish! A giant star went BOOM long ago.” Eagle: “Spread your wings! The tall towers are the Pillars of Creation.” Christmas Tree: “Young stars are the lights; the pointy tip is the Cone.”',
     },
   },
   {
@@ -361,9 +361,9 @@ export const BEATS: Beat[] = [
     title: 'Space Camera',
     primaryLabel: 'Point the camera (tap the sky or Space), then add pictures',
     notes: {
-      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — that’s as long as singing “Twinkle, Twinkle, Little Star”!” (Space) “Let’s add more and more pictures…” (Space) “ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
-      key: 'Tap a dark spot (or Space) · Space ×2 more · R = start again',
-      response: 'Frame flies from the tapped spot to the middle with the real single picture; the middle step is labelled an illustration; the finished photo last, credited “Photo by our presenter”. A pile of picture cards grows on the left.',
+      say: '“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” (child taps a dark spot, or Space) “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — that’s as long as singing “Twinkle, Twinkle, Little Star”!” (Space) “Let’s add more and more pictures… the camera works ALL NIGHT. Let’s pretend to sleep!” (Space) “Shhh… close your eyes…” (about 5 s of night; a soft morning chime) “Good morning! Wake up!” (Space) “ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night!” Honest note: the real photo is the Orion Nebula wherever they tap; say “When I pointed my camera at a dark-looking spot, this is what came out.”',
+      key: 'Tap a dark spot (or Space) · Space ×3 more (the 3rd step is the 5-second pretend sleep) · R = start again',
+      response: 'Frame flies from the tapped spot to the middle with the real single picture; the middle step is labelled an illustration; the finished photo last, credited “Photo by our presenter”. A pile of picture cards grows on the left. Sleep step: night sky, the Moon crosses, the robot snores “Zzz…”, dawn glows, a soft chime, “Good morning!”.',
     },
   },
   {
@@ -387,7 +387,7 @@ export const BEATS: Beat[] = [
     travelIn: true,
     primaryLabel: 'Fuel the rocket (5 places) → countdown 5…1 → blast off and land at school, then the photo collage',
     notes: {
-      say: '“Time to fly home! Our rocket needs power — from everything we saw! Moon power: STOMP your feet like rocks landing!” (Space) “Sun power: rub your hands, warm!” (Space) “Comet power: WHOOSH!” (Space) “Space cloud power: twinkle your fingers like new stars!” (Space) “Galaxy power: STIR your hands round and round!” (Space) “Full power! Count with me: five (Space), four (Space), three (Space), two (Space), one (Space)…” (Space) “BLAST OFF!” — watch the rocket land — “Welcome home, Space Explorers!” Then Space for all our pictures.',
+      say: '(The robot says “We found all 5! Let’s power up the rocket and fly home!”) “Time to fly home! Our rocket needs power — from everything we saw! Moon power: STOMP your feet like rocks landing!” (Space) “Sun power: rub your hands, warm!” (Space) “Comet power: WHOOSH!” (Space) “Space cloud power: twinkle your fingers like new stars!” (Space) “Galaxy power: STIR your hands round and round!” (Space) “Full power! Count with me: five (Space), four (Space), three (Space), two (Space), one (Space)…” (Space) “BLAST OFF!” — watch the rocket land — “Welcome home, Space Explorers!” Then Space for all our pictures.',
       key: 'Space ×5 fuel · Space ×5 countdown · Space = blast off and landing (8 s) · Space = photo collage · R = start the power-up again',
       response: 'Space: the rocket idles beside five fuel cells (Moon, Sun, Comet, Space Cloud, Galaxy). Each press fills the next cell, lights its picture and pops its action word (STOMP! RUB HANDS! WHOOSH! TWINKLE! STIR!). Then big countdown numbers 5–1 while the rocket rumbles. Then BLAST OFF!: the rocket lifts away, the scene becomes the school at night, the rocket comes down onto its pad with smoke puffs, and “Welcome home, Space Explorers!” appears. Reduced motion: a calm dissolve to the rocket parked at school.',
     },

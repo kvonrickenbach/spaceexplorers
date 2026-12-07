@@ -74,9 +74,11 @@ async function start(page) {
 }
 /** W01: the class counts 3, 2, 1 (one Space each) before the Space that launches. */
 async function countdown(page) {
-  for (let i = 0; i < 3; i++) {
+  // 0.14.0: robot name → mission → 3 → 2 → BANANA?! → 1, then the launch press
+  for (let i = 0; i < 6; i++) {
     await key(page, 'Space');
-    await wait(page, 750);
+    await wait(page, 150);
+    await page.waitForFunction(() => !window.__lse.state().liftoff.busy, null, { timeout: 6000 });
   }
 }
 async function toMoon(page) {
@@ -1006,10 +1008,16 @@ try {
       await wait(page, 150);
       await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
     }
+    const c3 = await st(page);
+    ok &&= c3.camera.stage === 3; // pretend-sleep step
+    await page.screenshot({ path: join(OUT, 'c04-sky-sleep.png') });
+    await key(page, 'Space');
+    await wait(page, 150);
+    await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
     await wait(page, 300);
     await page.screenshot({ path: join(OUT, 'c04-sky-all-pictures.png') });
-    const c3 = await st(page);
-    ok &&= c3.camera.stage === 3;
+    const c4 = await st(page);
+    ok &&= c4.camera.stage === 4;
     // R starts the game again; Space alone uses the default spot
     await key(page, 'r');
     await wait(page, 200);
@@ -1018,7 +1026,7 @@ try {
     await wait(page, 150);
     const dflt = await st(page);
     ok &&= rr.camera.stage === 0 && !rr.camera.picked && dflt.camera.stage === 1 && !dflt.camera.picked;
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 3; i++) {
       await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
       await key(page, 'Space');
     }
@@ -1034,7 +1042,7 @@ try {
     await wait(page, 700);
     const skipP = await st(page);
     ok &&= fin.beat === 'E04' && (filt === 'none' || filt === '') && skipP.beat === 'E04';
-    record('C04', 'Camera: Earth-spin / motor / light-bucket explainer (3 steps), then tap a dark spot → one picture → many (illustration) → finished photo', ok, `mode=${mode} (partial = real single + finished frames; middle frame labelled "Many pictures together — illustration"); E00 idle 4 s stage ${m0.mount.stage}, Space ×3 with repeats → ${mStages.join(' → ')}; E01 tap at (0.30, 0.40) → stage ${c1.camera.stage}, spot (${c1.camera.spot.x.toFixed(2)}, ${c1.camera.spot.y.toFixed(2)}), second tap and Space mid-step ignored; Space ×2 → stage ${c3.camera.stage}; R → stage ${rr.camera.stage}; Space alone → stage ${dflt.camera.stage} at the default spot; end → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; P → ${skipP.beat}.`);
+    record('C04', 'Camera: Earth-spin / motor / light-bucket explainer (3 steps), then tap a dark spot → one picture → many (illustration) → finished photo', ok, `mode=${mode} (partial = real single + finished frames; middle frame labelled "Many pictures together — illustration"); E00 idle 4 s stage ${m0.mount.stage}, Space ×3 with repeats → ${mStages.join(' → ')}; E01 tap at (0.30, 0.40) → stage ${c1.camera.stage}, spot (${c1.camera.spot.x.toFixed(2)}, ${c1.camera.spot.y.toFixed(2)}), second tap and Space mid-step ignored; Space ×2 → stage ${c3.camera.stage} (pretend sleep, 5.2 s) → Space → stage ${c4.camera.stage}; R → stage ${rr.camera.stage}; Space alone → stage ${dflt.camera.stage} at the default spot; end → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; P → ${skipP.beat}.`);
     await ctx.close();
   }
 
@@ -1081,6 +1089,39 @@ try {
     const out = await st(page);
     ok &&= presses === 6 && out.beat === 'C04';
     record('C12', 'Comet tail game: 3 rounds; a wrong arrow says "Try again!", the right one grows the tail AWAY from the Sun; R restarts; Space plays it through', ok, `arrived ${t0.beat}, 5 s idle → round ${t0.tails.round + 1} phase ${t0.tails.phase}; key 1 → wrong (${w1.tails.wrong.length} dimmed); key 3 → reveal (guessed=${r1.tails.guessed}); R → round ${rr.tails.round + 1}; Space alone: ${presses} presses (reveal + next × 3) → ${out.beat}.`);
+    await ctx.close();
+  }
+
+  /* ---------------- C14 robot helper: class names it, mission, BANANA joke ---------------- */
+  {
+    const { ctx, page } = await newPage();
+    await start(page);
+    const w0 = await st(page);
+    await key(page, 'Space'); // robot asks for a name
+    await wait(page, 150);
+    await page.waitForFunction(() => !window.__lse.state().liftoff.busy, null, { timeout: 6000 });
+    const n1 = await st(page);
+    await key(page, '2'); // class votes for name 2
+    await wait(page, 200);
+    const n2 = await st(page);
+    await page.screenshot({ path: join(OUT, 'c14-robot-name.png') });
+    const stages = [];
+    for (let i = 0; i < 4; i++) {
+      await key(page, 'Space');
+      await wait(page, 150);
+      await page.waitForFunction(() => !window.__lse.state().liftoff.busy, null, { timeout: 6000 });
+      stages.push((await st(page)).liftoff.stage);
+    }
+    await page.screenshot({ path: join(OUT, 'c14-banana.png') });
+    const banana = await st(page);
+    await key(page, 'Space');
+    await wait(page, 150);
+    await page.waitForFunction(() => !window.__lse.state().liftoff.busy, null, { timeout: 6000 });
+    await key(page, 'Space'); // launch
+    await page.waitForFunction(() => window.__lse.state().beat !== 'W01' && !window.__lse.state().transition, null, { timeout: 12000 });
+    const moon = await st(page);
+    const ok = w0.beat === 'W01' && n1.liftoff.stage === 1 && n2.robot.name === 'ZIGGY' && n2.robot.pick === 1 && banana.liftoff.stage === 5 && moon.robot.name === 'ZIGGY' && pageErrors.length === 0;
+    record('C14', 'Robot helper: class votes a name with keys 1–3, mission screen, "3, 2, BANANA?!" joke, then lift-off; name sticks for the show', ok, `stage after first Space ${n1.liftoff.stage}; key 2 → name ${n2.robot.name} (pick ${n2.robot.pick}); stages ${stages.join(' → ')} (5 = BANANA); after launch landed on ${moon.beat} with robot name ${moon.robot.name}. Screenshots c14-robot-name.png, c14-banana.png.`);
     await ctx.close();
   }
 

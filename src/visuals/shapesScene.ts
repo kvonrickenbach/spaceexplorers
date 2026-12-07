@@ -1,4 +1,5 @@
 import { tag } from './tags';
+import { robotSays } from './robot';
 import { GAME_TRY_MS, GAME_WIGGLE_MS } from '../chapters/shapesGame';
 import type { ResolvedPhoto } from '../content/content';
 import { placeholderFor } from './placeholderPhotos';
@@ -48,7 +49,7 @@ export function gameCards(w: number, h: number, t: number) {
 }
 
 export function drawShapesScene(v: View) {
-  const { ctx, w, h, S, now } = v;
+  const { ctx, w, h, S, now, still } = v;
   const a = v.c.shapes;
   background(v);
   const item = a.item();
@@ -89,7 +90,22 @@ export function drawShapesScene(v: View) {
   // the first cloud opens with the game's idea
   if (a.index === 0 && a.phase === 0) {
     const ia = clamp((now - v.c.beatEnteredAt) / 900);
-    tag(v, 'Many nebulae are named after animals and plants! Guess what this one is called!', w / 2, box.y + S * 0.07, { side: 'center', maxW: Math.min(box.w * 0.95, w * 0.7), p: ia });
+    tag(v, 'Many nebulae are named after animals and plants! Guess what this one is called!', w / 2, box.y + S * 0.07, { side: 'center', maxW: Math.min(box.w * 0.95, w * 0.7), p: ia, icon: 'guess' });
+  }
+
+  // the robot's silly guess on the first cloud (the class shouts "NO!")
+  if (a.index === 0 && a.phase === 1 && !a.guessed && a.wrong.size === 0 && !a.trying) {
+    const size = S * 0.17;
+    const cardsLeft = w / 2 - S * 0.52;
+    robotSays(v, 'Is it a… CHICKEN?', {
+      size,
+      x: Math.min(Math.max(w * 0.03, S * 0.03) + size * 0.4, cardsLeft - size * 0.4),
+      bubble: 'above',
+      mood: 'silly',
+      maxW: Math.max(S * 0.3, cardsLeft),
+      textSize: 1.15,
+      p: still ? 1 : clamp((now - v.c.beatEnteredAt) / 600) * clamp((now - a.phaseStart - 900) / 600) * (a.trying ? 0 : 1),
+    });
   }
 
   // which photo of how many (small, for the presenter)

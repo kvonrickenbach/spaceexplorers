@@ -1,6 +1,7 @@
 import { drawIcon, type IconKind } from './art';
 import { clamp, easeIn, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { background, FONT, title, type View } from './scenes';
+import { robotSays } from './robot';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 /*
@@ -144,6 +145,19 @@ function drawPowerUp(v: View, launchP: number) {
     bigText(v, 'BLAST OFF!', w * 0.5, h * 0.4, S * 0.16, 1 - smooth(0.12, 0.26, launchP), '#FFD86B', easeOutBack(clamp(launchP / 0.08)));
   }
 
+  if (a.stage === 0) {
+    const found = ['moon', 'sun', 'comet', 'nebula', 'galaxy'].filter((k) => v.c.discovered.has(k as never)).length;
+    robotSays(v, found >= 5 ? 'We found all 5! Let’s power up the rocket and fly home!' : 'Let’s power up the rocket and fly home!', {
+      x: (L.gx0 + L.gx1) / 2 - S * 0.22,
+      y: h * 0.42,
+      size: S * 0.2,
+      bubble: 'right',
+      wave: true,
+      textSize: 1.15,
+      maxW: (L.gx1 - L.gx0) * 0.75,
+      p: still ? 1 : clamp((now - v.c.beatEnteredAt) / 700),
+    });
+  }
   const head = a.stage === 0 ? 'Power up the rocket to fly home!' : a.stage <= FUEL_CELLS ? 'Power up the rocket!' : counting ? 'Countdown!' : '';
   if (head) title(v, head, w * 0.5, h * 0.1, 'center', 0.9, 1);
 }

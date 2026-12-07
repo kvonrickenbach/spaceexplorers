@@ -25,7 +25,9 @@ export type EffectId =
   | 'cloud-gather'
   | 'galaxy-expand'
   | 'camera-complete'
-  | 'finale-chime';
+  | 'finale-chime'
+  | 'squeak'
+  | 'morning-chime';
 
 interface ActiveSfx {
   stop: () => void;

@@ -2,7 +2,7 @@ import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { SkyActivity, StagedActivity } from '../chapters/staged';
 import { MOUNT_MS, MOUNT_STAGES } from '../visuals/mountScene';
-import { SKY_MS, SKY_STAGES } from '../visuals/skyScene';
+import { SKY_MS, SKY_SLEEP, SKY_STAGES, SLEEP_MS } from '../visuals/skyScene';
 import { ORBIT_MS, ORBIT_STAGES } from '../visuals/orbitScene';
 import { TailGameActivity } from '../chapters/tailGame';
 import { NEBULA_WHAT_MS, NEBULA_WHAT_STAGES } from '../visuals/nebulaWhatScene';
@@ -17,6 +17,7 @@ import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_EXPLAIN, SUN_EXPLAIN_MS, SUN_FILTER_MS,
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
 import { loadSettings, saveSettings, type Settings } from './settings';
+import { LIFTOFF_BANANA, LIFTOFF_MISSION, LIFTOFF_NAME, LIFTOFF_STAGES, liftoffStepMs } from '../chapters/welcome';
 
 export type Overlay = null | 'help' | 'notes' | 'menu';
 
@@ -69,7 +70,16 @@ export class Controller {
     (s) => (s > GALAXY_SPIRAL ? audio.play('discovery-chime') : s > 4 ? audio.play('comet-shimmer', { rate: 0.9 + (s - 4) * 0.12 }) : audio.play('galaxy-expand', { rate: 1 + s * 0.08 })),
   );
   /** E01: tap a dark spot, then one picture → many → all of them */
-  camera = new SkyActivity(this.clock, SKY_STAGES, (s) => SKY_MS[s] ?? 2000, (s) => audio.play(s === SKY_STAGES ? 'discovery-chime' : 'camera-complete', { rate: 0.9 + s * 0.08 }));
+  camera = new SkyActivity(this.clock, SKY_STAGES, (s) => SKY_MS[s] ?? 2000, (s) => {
+    if (s === SKY_SLEEP) {
+      // pretend sleep: quiet, then a gentle morning chime as the sky turns to dawn
+      this.clock.after(SLEEP_MS * 0.86, () => {
+        if (this.camera.stage === SKY_SLEEP) audio.play('morning-chime');
+      });
+      return;
+    }
+    audio.play(s === SKY_STAGES ? 'discovery-chime' : 'camera-complete', { rate: 0.9 + s * 0.08 });
+  });
   /** C03: comets go round the Sun in long loops */
   orbit = new StagedActivity(this.clock, ORBIT_STAGES, (s) => ORBIT_MS[s] ?? 1200, (s) => audio.play(s === 1 ? 'comet-shimmer' : 'discovery-chime'));
   /** E00: the Earth spins, so the telescope's motor has to follow the stars */
@@ -87,7 +97,10 @@ export class Controller {
   );
   calloutSet: CalloutSetId = 'moon';
   /** W01: shout 3, 2, 1 together before the launch */
-  liftoff = new StagedActivity(this.clock, 3, () => 650, (s) => audio.play('camera-complete', { rate: 0.9 + s * 0.1 }));
+  /** W01: robot says hi + name vote → the five-discoveries mission → 3, 2, "BANANA?!", 1 → (Space) blast off */
+  liftoff = new StagedActivity(this.clock, LIFTOFF_STAGES, liftoffStepMs, (s) =>
+    s === LIFTOFF_NAME || s === LIFTOFF_MISSION ? audio.play('discovery-chime', { rate: s === LIFTOFF_NAME ? 1.2 : 1 }) : s === LIFTOFF_BANANA ? audio.play('squeak') : audio.play('camera-complete', { rate: 0.9 + (s - LIFTOFF_MISSION) * 0.1 }),
+  );
   finale = new StagedActivity(this.clock, FINALE_STAGES, finaleStepMs, (s) =>
     s <= FUEL_CELLS
       ? audio.play('finale-chime', { rate: 0.9 + s * 0.08 })
@@ -108,6 +121,13 @@ export class Controller {
   /** Beat to return to when P is pressed again on a photo reached via P. */
   photoReturnBeat: number | null = null;
   settings: Settings = loadSettings();
+  /** which of the three robot names the class picked (0 = the first, also the default) */
+  robotPick = 0;
+  robotPickedAt = -1e9;
+  get robotName() {
+    const n = (this.settings.robotNames?.[this.robotPick] ?? '').trim();
+    return n || this.settings.robotNames?.[0]?.trim() || 'BEEP';
+  }
   systemReducedMotion = false;
   /** Bumped on every state change; React subscribes to it. */
   version = 0;
@@ -390,6 +410,12 @@ export class Controller {
       return this.emit();
     }
     if (n > 5) return;
+    if (this.beat.scene === 'welcome' && this.liftoff.stage === LIFTOFF_NAME && n <= 3) {
+      this.robotPick = n - 1;
+      this.robotPickedAt = this.clock.now;
+      audio.play('discovery-chime', { rate: 1 + n * 0.08 });
+      return this.emit();
+    }
     if (this.beat.scene === 'shapes') {
       this.shapes.guess(n - 1);
       return this.emit();
@@ -497,6 +523,7 @@ export class Controller {
         complete: this.moon.complete,
       },
       liftoff: { stage: this.liftoff.stage, busy: this.liftoff.isBusy() },
+      robot: { name: this.robotName, pick: this.robotPick },
       sun: { stage: this.sun.stage, busy: this.sun.isBusy() },
       comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
       nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },

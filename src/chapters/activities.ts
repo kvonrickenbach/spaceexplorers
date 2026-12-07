@@ -319,6 +319,7 @@ export class MoonActivity {
       });
       this.impactCount++;
       audio.play('moon-impact', { gain: ROCK_GAIN[th.size], rate: ROCK_RATE[th.size] });
+      if (th.size === 1) audio.play('squeak', { rate: 1.15 }); // the tiny pebble: a silly plink
       const wasDone = this.complete;
       this.made.add(th.size);
       if (!wasDone && this.complete) {

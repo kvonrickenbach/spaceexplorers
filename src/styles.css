@@ -109,6 +109,9 @@ body.cursor-idle, body.cursor-idle * { cursor: none !important; }
 .display-adjust { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: center; }
 .display-adjust .preview { background: #06080c; border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 2; }
 .display-adjust .preview img { width: 100%; height: 100%; object-fit: contain; }
+.robot-names { display: flex; gap: 14px; flex-wrap: wrap; }
+.robot-names label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.robot-names input { width: 9em; font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid #556; background: #0e1426; color: #f4e8d0; text-transform: uppercase; }
 .preflight { list-style: none; padding: 0; margin: 0; font-size: 14px; color: #d8dbe4; }
 .preflight li { padding: 4px 0; }
 .preflight .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: #6fbf8a; }

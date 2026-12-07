@@ -1,5 +1,6 @@
 import { clamp, easeInOut } from './rng';
 import { FONT, type View } from './scenes';
+import { drawAction, type ActionKind } from './actions';
 
 export const GOLD = '#FFD37A';
 export const CREAM = '#F4E8D0';
@@ -17,6 +18,8 @@ export interface TagTarget {
 }
 
 export interface TagOpts {
+  /** a picture badge on the left showing what to do (for children who can't read yet) */
+  icon?: ActionKind;
   /** 'left': the pill ends at x · 'right': the pill starts at x · 'center' */
   side?: 'left' | 'right' | 'center';
   /** max pill width in px (defaults to 30% of the screen width) */
@@ -61,9 +64,11 @@ export function tag(v: View, text: string, x: number, y: number, o: TagOpts = {}
   const full = o.head ? `${o.head} ${text}` : text;
   const lines = wrap(ctx, full, Math.max(px * 5, maxW - px * 1.2));
   const tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
-  const bw = tw + px * 1.2;
   const lh = px * 1.18;
   const bh = lines.length * lh + px * 0.7;
+  const iconD = o.icon ? Math.max(bh * 1.0, px * 2.5) : 0;
+  const iconPad = o.icon ? iconD * 0.92 : 0;
+  const bw = tw + px * 1.2 + iconPad;
   const side = o.side ?? 'center';
   let bx = side === 'left' ? x - bw : side === 'right' ? x : x - bw / 2;
   bx = clamp(bx, S * 0.015, w - bw - S * 0.015);
@@ -105,17 +110,19 @@ export function tag(v: View, text: string, x: number, y: number, o: TagOpts = {}
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
+  if (o.icon) drawAction(ctx, o.icon, bx + iconD * 0.36, by + bh / 2, iconD, v.now, v.still);
+  const tx0 = bx + iconPad;
   lines.forEach((l, i) => {
     const ly = by + px * 0.35 + lh * (i + 0.5);
     if (i === 0 && o.head && l.startsWith(o.head)) {
       ctx.fillStyle = GOLD;
-      ctx.fillText(o.head, bx + px * 0.6, ly);
+      ctx.fillText(o.head, tx0 + px * 0.6, ly);
       const hw = ctx.measureText(`${o.head} `).width;
       ctx.fillStyle = CREAM;
-      ctx.fillText(l.slice(o.head.length + 1), bx + px * 0.6 + hw, ly);
+      ctx.fillText(l.slice(o.head.length + 1), tx0 + px * 0.6 + hw, ly);
     } else {
       ctx.fillStyle = CREAM;
-      ctx.fillText(l, bx + px * 0.6, ly);
+      ctx.fillText(l, tx0 + px * 0.6, ly);
     }
   });
   ctx.restore();
@@ -123,7 +130,7 @@ export function tag(v: View, text: string, x: number, y: number, o: TagOpts = {}
 }
 
 /** Big centred heading for explainer steps (fades in with p). */
-export function stepHeading(v: View, text: string, y: number, p = 1, sizeMul = 1) {
+export function stepHeading(v: View, text: string, y: number, p = 1, sizeMul = 1, icon?: ActionKind) {
   const { ctx, w, S } = v;
   const a = smooth(0, 0.5, p);
   if (a <= 0.01) return;
@@ -136,8 +143,10 @@ export function stepHeading(v: View, text: string, y: number, p = 1, sizeMul = 1
   ctx.lineJoin = 'round';
   ctx.lineWidth = px * 0.12;
   ctx.strokeStyle = 'rgba(10,14,28,0.85)';
-  ctx.strokeText(text, w / 2, y);
+  ctx.strokeText(text, icon ? w / 2 + px * 0.75 : w / 2, y);
   ctx.fillStyle = GOLD;
-  ctx.fillText(text, w / 2, y);
+  const tx = icon ? w / 2 + px * 0.75 : w / 2;
+  ctx.fillText(text, tx, y);
+  if (icon) drawAction(ctx, icon, tx - ctx.measureText(text).width / 2 - px * 0.95, y, px * 1.45, v.now, v.still);
   ctx.restore();
 }

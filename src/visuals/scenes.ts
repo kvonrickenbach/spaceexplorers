@@ -1,4 +1,8 @@
 import { drawCalloutsScene } from './calloutsScene';
+import { tag } from './tags';
+import { robotSays, type RobotMood } from './robot';
+import { DISCOVERIES, discoveryIndex, drawDiscoveryMeter } from './discoveries';
+import { countdownText, LIFTOFF_BANANA, LIFTOFF_MISSION, LIFTOFF_NAME, LIFTOFF_STAGES } from '../chapters/welcome';
 import { drawTailScene } from './tailScene';
 import { drawNebulaWhat } from './nebulaWhatScene';
 import { drawTownScene } from './townScene';
@@ -172,16 +176,97 @@ function drawWelcome(v: View) {
   drawSchoolWorld(ctx, w, h, 0, false);
   const L = schoolLayout(w, h);
   const a = v.c.liftoff;
+  const st = a.stage;
+  const fresh = a.prevStage === st - 1;
+  const prog = a.progress();
   const bob = still ? 0 : Math.sin(now / 900) * S * 0.0015;
-  // countdown 3-2-1: the rocket warms up and rumbles a little more each number
-  const shake = still || a.stage === 0 ? 0 : Math.sin(now / 21) * S * 0.0009 * a.stage;
-  drawRocket(ctx, L.padX + shake, L.rocketRestY + bob, L.rocketH, a.stage * 0.13, now);
-  if (a.stage > 0) {
-    drawPuffs(ctx, L.padX, L.groundY - S * 0.035, S, 0.15 + a.stage * 0.12);
-    const pop = a.prevStage === a.stage - 1 ? easeOutBack(clamp(a.progress() / 0.5)) : 1;
-    bigText(v, String(4 - a.stage), w * 0.36, h * 0.5, S * 0.36, 1, '#F4E8D0', pop);
+  // countdown: the rocket warms up and rumbles a little more each number
+  const heat = Math.max(0, st - LIFTOFF_MISSION);
+  const shake = still || heat === 0 ? 0 : Math.sin(now / 21) * S * 0.0009 * heat;
+  drawRocket(ctx, L.padX + shake, L.rocketRestY + bob, L.rocketH, heat * 0.1, now);
+  if (heat > 0) drawPuffs(ctx, L.padX, L.groundY - S * 0.035, S, 0.15 + heat * 0.09);
+  twoLineTitle(v, arrivalTitleAlpha(v, true) * (st >= LIFTOFF_NAME ? 0.0 : 1), h * 0.14);
+
+  const midX = L.schoolX;
+  const midY = h * 0.36;
+  // robot helper beside the rocket from step 1 on
+  if (st >= LIFTOFF_NAME) {
+    const rp = st === LIFTOFF_NAME && fresh ? prog : 1;
+    const picked = v.c.robotPickedAt > a.stageStart && st === LIFTOFF_NAME;
+    const rx = L.padX - L.rocketH * 0.42;
+    const size = S * 0.26;
+    const ry = L.groundY - size * 0.48;
+    let text = '';
+    let mood: RobotMood = 'happy';
+    if (st === LIFTOFF_NAME) text = picked ? 'Yay! My name is {name}! Thank you!' : 'Hi, Space Explorers! I’m your robot helper. What should my name be?';
+    else if (st === LIFTOFF_MISSION) text = '5 things are hiding in space! Let’s find them ALL, then fly home!';
+    else if (st === LIFTOFF_BANANA) {
+      text = 'Three, two… BANANA?!';
+      mood = 'silly';
+    } else if (st === LIFTOFF_STAGES) text = 'Oops! You’re right — ONE!';
+    else text = 'Count with me!';
+    robotSays(v, text, { x: rx, y: ry, size, bubble: 'left', p: rp, mood, wave: st === LIFTOFF_NAME || st === LIFTOFF_STAGES, maxW: w * 0.42, textSize: 1.25 });
   }
-  twoLineTitle(v, arrivalTitleAlpha(v, true), h * 0.14);
+
+  if (st === LIFTOFF_NAME) {
+    // three name cards; keys 1–3 vote
+    const names = v.c.settings.robotNames ?? ['BEEP', 'ZIGGY', 'COSMO'];
+    const picked = v.c.robotPickedAt > a.stageStart;
+    title(v, 'What’s my name?', midX, h * 0.13, 'center', 1, fresh ? clamp(prog * 2) : 1);
+    const cw = S * 0.3;
+    const chh = S * 0.15;
+    const gap = cw * 1.12;
+    names.forEach((nm, i) => {
+      const x = midX + (i - 1) * gap;
+      const ap = still || !fresh ? 1 : easeOutBack(clamp(prog * 1.6 - i * 0.2));
+      if (ap <= 0) return;
+      const chosen = picked && v.c.robotPick === i;
+      const dim = picked && !chosen;
+      ctx.save();
+      ctx.translate(x, midY);
+      const pop = chosen && !still ? 1 + 0.12 * Math.max(0, 1 - (now - v.c.robotPickedAt) / 400) : 1;
+      ctx.scale(ap * pop, ap * pop);
+      ctx.globalAlpha *= dim ? 0.4 : 1;
+      ctx.fillStyle = chosen ? 'rgba(233,183,107,0.95)' : 'rgba(14,20,38,0.88)';
+      ctx.strokeStyle = chosen ? '#FFE3A6' : 'rgba(255,211,122,0.8)';
+      ctx.lineWidth = Math.max(3, S * 0.005);
+      ctx.beginPath();
+      ctx.roundRect(-cw / 2, -chh / 2, cw, chh, chh * 0.25);
+      ctx.fill();
+      ctx.stroke();
+      // number badge
+      const br = chh * 0.2;
+      ctx.fillStyle = '#FFD37A';
+      ctx.beginPath();
+      ctx.arc(-cw / 2 + br * 1.1, -chh / 2 + br * 1.1, br, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#14202E';
+      ctx.font = `900 ${Math.round(br * 1.3)}px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), -cw / 2 + br * 1.1, -chh / 2 + br * 1.15);
+      ctx.fillStyle = chosen ? '#14202E' : '#F4E8D0';
+      let px = Math.round(chh * 0.36);
+      ctx.font = `900 ${px}px ${FONT}`;
+      while (ctx.measureText(nm).width > cw * 0.8 && px > 10) ctx.font = `900 ${(px -= 2)}px ${FONT}`;
+      ctx.fillText(nm, br * 0.4, chh * 0.06);
+      ctx.restore();
+    });
+  } else if (st === LIFTOFF_MISSION) {
+    title(v, 'Our mission: find 5 hidden things!', midX, h * 0.13, 'center', 0.9, fresh ? clamp(prog * 2) : 1);
+    drawDiscoveryMeter(v, midX, midY, {
+      size: S * 0.14,
+      lit: () => false,
+      appear: (i) => (still || !fresh ? 1 : clamp((prog - 0.08 - i * 0.14) / 0.25)),
+    });
+  } else if (st > LIFTOFF_MISSION) {
+    const txt = countdownText(st);
+    if (txt) {
+      const pop = fresh ? easeOutBack(clamp(prog / 0.5)) : 1;
+      const banana = st === LIFTOFF_BANANA;
+      bigText(v, txt, midX, midY + (banana ? 0 : S * 0.04), banana ? S * 0.16 : S * 0.36, 1, banana ? '#FFE066' : '#F4E8D0', pop);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -452,18 +537,25 @@ function drawMoonScene(v: View) {
   }
 
   const leftX = Math.max(w * 0.07, S * 0.09);
-  title(v, 'THE MOON', leftX, h * 0.12, 'left', 1, arrivalTitleAlpha(v));
+  title(v, 'THE MOON', leftX, h * 0.12, 'left', 1, m.complete ? 0 : arrivalTitleAlpha(v));
 
-  // Mission line (under the title) and progress (above the rock picker).
+  // Mission (the robot asks), progress (above the rock picker), and the payoff.
   const sel0 = L.selector[0];
+  const rSize = S * 0.15;
+  const rx = leftX + rSize * 0.32;
+  const ry = h * 0.33;
+  const lastC = m.craters[m.craters.length - 1];
+  const lastTiny = lastC && lastC.size === 1 ? lastC : undefined;
+  const plink = lastTiny && !still && now - lastTiny.born < 3200 && now >= lastTiny.born;
   if (!m.complete) {
-    smallLabel(v, 'MISSION: one crater of every size!', leftX, h * 0.205, 'left');
+    if (plink) robotSays(v, 'Plink! That rock was SO tiny!', { x: rx, y: ry, size: rSize, mood: 'surprised', maxW: Math.min(w * 0.3, L.cx - L.R - rx), p: clamp((now - lastTiny!.born) / 500) });
+    else robotSays(v, '{name} says: throw one rock of EVERY size at the Moon!', { x: rx, y: ry, size: rSize, maxW: Math.min(w * 0.3, L.cx - L.R - rx), p: still ? 1 : clamp((now - v.c.beatEnteredAt) / 700) });
     smallLabel(v, `${m.made.size} of 5 sizes`, sel0.x - sel0.ring, sel0.y - sel0.ring * 1.75, 'left');
   } else {
     const e = still ? 1 : clamp((now - m.doneAt) / 500);
     const pop = still ? 1 : easeOutBack(e);
-    title(v, 'MISSION COMPLETE!', leftX, h * 0.215, 'left', 0.62 * Math.max(0.05, pop), e);
-    if (e > 0.3) smallLabel(v, 'Bigger rock → BIGGER crater!', leftX, h * 0.3, 'left');
+    title(v, 'MISSION COMPLETE!', leftX, h * 0.12, 'left', 0.75 * Math.max(0.05, pop), e);
+    robotSays(v, 'We did it! Bigger rock → BIGGER crater!', { x: rx, y: ry, size: rSize, wave: true, maxW: Math.min(w * 0.3, L.cx - L.R - rx), p: still ? 1 : clamp((now - m.doneAt - 250) / 600) });
     smallLabel(v, '5 of 5 sizes', sel0.x - sel0.ring, sel0.y - sel0.ring * 1.75, 'left');
   }
 
@@ -606,6 +698,36 @@ function drawLaunch(v: View, p: number, toScene: SceneKind) {
   }
 }
 
+/** During each trip: the five discoveries, the one just found pops, the next stop pulses. */
+function travelMeter(v: View, p: number, fromCh: string, toCh: string) {
+  const { w, h, S } = v;
+  const a = clamp((p - 0.06) / 0.14) * (1 - clamp((p - 0.82) / 0.12));
+  if (a <= 0.01) return;
+  const fromI = discoveryIndex(fromCh);
+  const toI = discoveryIndex(toCh);
+  const found = DISCOVERIES.filter((d) => v.c.discovered.has(d.kind as never)).length;
+  const justFound = fromI >= 0 && v.c.discovered.has(DISCOVERIES[fromI].kind as never);
+  v.ctx.save();
+  v.ctx.globalAlpha *= a;
+  drawDiscoveryMeter(v, w / 2, h * 0.13, {
+    size: S * 0.1,
+    celebrate: justFound ? { i: fromI, p: clamp((p - 0.18) / 0.45) } : undefined,
+    next: toI >= 0 && !v.c.discovered.has(DISCOVERIES[toI].kind as never) ? toI : undefined,
+  });
+  const line =
+    toCh === 'finale'
+      ? found >= DISCOVERIES.length
+        ? 'All 5 discoveries! Let’s fly home!'
+        : `${found} of 5 found · Let’s fly home!`
+      : toI >= 0
+        ? `${found} of 5 found · Next stop: ${DISCOVERIES[toI].name}!`
+        : toCh === 'camera'
+          ? `${found} of 5 found · Next: how I take my space pictures!`
+          : `${found} of 5 found!`;
+  tag(v, line, w / 2, h * 0.25, { side: 'center', maxW: w * 0.7, size: 0.95 });
+  v.ctx.restore();
+}
+
 /* ------------------------------------------------------------------ */
 /* Frame                                                                */
 /* ------------------------------------------------------------------ */
@@ -642,6 +764,7 @@ export function drawFrame(v: View) {
     ctx.restore();
   }
   drawTravel(v, p);
+  travelMeter(v, p, BEATS[tr.fromBeat].chapter, BEATS[tr.toBeat].chapter);
   const inA = easeInOut(clamp((p - 0.7) / 0.3));
   if (inA > 0) {
     ctx.save();

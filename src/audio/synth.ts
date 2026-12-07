@@ -136,6 +136,29 @@ export function playPlaceholderEffect(
     case 'finale-chime':
       [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => bell(ctx, bus, f, t + i * 0.12, 0.2, 1.2, nodes));
       break;
+    case 'squeak': {
+      // a silly rubber-toy squeak (two quick upward chirps)
+      for (const [dt, f0] of [[0, 900], [0.13, 1200]] as const) {
+        const o = ctx.createOscillator();
+        o.type = 'square';
+        o.frequency.setValueAtTime(f0 * rate, t + dt);
+        o.frequency.exponentialRampToValueAtTime(f0 * 2.1 * rate, t + dt + 0.09);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 3200;
+        const g = ctx.createGain();
+        env(g, t + dt, 0.005, 0.22, 0.1);
+        o.connect(lp).connect(g).connect(bus);
+        o.start(t + dt);
+        o.stop(t + dt + 0.16);
+        nodes.push(o);
+      }
+      break;
+    }
+    case 'morning-chime':
+      // gentle wake-up: a slow rising four-note music-box arpeggio
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => bell(ctx, bus, f, t + i * 0.22, 0.16, 1.6, nodes));
+      break;
     case 'camera-complete':
       noiseSweep(ctx, bus, t, 0.06, 2000, 2400, 1800, 0.6, 3, nodes);
       bell(ctx, bus, 1318.5, t + 0.08, 0.15, 0.4, nodes);

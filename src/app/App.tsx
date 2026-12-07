@@ -1,3 +1,4 @@
+import { LIFTOFF_NAME } from '../chapters/welcome';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { audio } from '../audio/audio';
 import { checkPhotoDecoding, heroFor, photoById, preflight, resolveBeatPhotoId } from '../content/content';
@@ -187,6 +188,13 @@ function PresenterChrome() {
         ROCK_SIZES.map((n) => (
           <button key={n} className={c.moon.selected === n ? 'on' : ''} onClick={act(() => c.select(n))}>
             {ROCK_NAMES[n]}
+          </button>
+        ))}
+      {c.beat.scene === 'welcome' &&
+        c.liftoff.stage === LIFTOFF_NAME &&
+        [0, 1, 2].map((i) => (
+          <button key={i} className={c.robotPick === i ? 'on' : ''} onClick={act(() => c.select(i + 1))} title={`Robot name ${i + 1} (key ${i + 1})`}>
+            {i + 1} {c.settings.robotNames?.[i] ?? ''}
           </button>
         ))}
       {c.beat.scene === 'shapes' &&
@@ -463,6 +471,29 @@ function SetupScreen() {
               </label>
               <button onClick={() => c.updateSettings({ photoBrightness: 1, photoContrast: 1 })}>Reset display</button>
             </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Robot helper</h2>
+          <p className="sub small">The class picks the robot’s name at the start (keys 1, 2, 3 — Space keeps name 1). The robot is silent: you read its speech bubbles aloud.</p>
+          <div className="robot-names">
+            {[0, 1, 2].map((i) => (
+              <label key={i}>
+                Name {i + 1}
+                <input
+                  type="text"
+                  maxLength={12}
+                  value={s.robotNames?.[i] ?? ''}
+                  onChange={(e) => {
+                    const names = [...(s.robotNames ?? ['BEEP', 'ZIGGY', 'COSMO'])] as [string, string, string];
+                    names[i] = e.target.value.toUpperCase();
+                    c.updateSettings({ robotNames: names });
+                  }}
+                  onKeyDown={(e) => e.stopPropagation()}
+                />
+              </label>
+            ))}
           </div>
         </section>
 

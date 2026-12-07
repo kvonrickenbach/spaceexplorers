@@ -10,7 +10,8 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
     rows: [
       ['—', '“Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?”'],
       ['B … B', 'Show the lens: “It catches light from far away.” Show the camera: “It takes the picture.” B again returns to the school.'],
-      ['SPACE ×3 + SPACE', '“Count with me!” THREE! · TWO! · ONE! (one press each, big number + rumble) · SPACE: “BLAST OFF!” — rocket lifts off.'],
+      ['SPACE · 1 2 3', 'Robot helper: “What should my name be?” Class votes — 1, 2 or 3 (BEEP · ZIGGY · COSMO, set on setup). SPACE: mission — find 5 hidden things!'],
+      ['SPACE ×4 + SPACE', '“Count with me!” THREE! · TWO! · robot: “BANANA?!” (they shout “ONE!”) · ONE! · SPACE: “BLAST OFF!”'],
       ['SPACE', '“Where is the Moon? Point!” — circle glides to the Moon, chime. (Or move the circle with the trackpad.)'],
       ['SPACE', '“Make a telescope with your hands!” — zoom to the Moon. “Can you see all those circles?”'],
       ['SPACE ×5', 'My Moon photo: “What do you notice?” (rings on craters — “CRATERS!”) · “Tycho — splash lines” · “Copernicus” · “Dark seas — no water, just old flat rock” · “What do you think made them?” (take guesses)'],
@@ -77,7 +78,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     heading: 'Space Camera · why the telescope moves, find what’s hiding',
     rows: [
       ['— · SPACE ×3', '“How did I take these pictures? With a TELESCOPE! But the Earth is spinning” — like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
-      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 seconds: as long as singing “Twinkle, Twinkle”) · more pictures (illustration) · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
+      ['TAP / SPACE ×4', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 s: “Twinkle, Twinkle”) · more pictures, ALL night · “Let’s pretend to sleep! Shhh…” (5 s, chime) “Good morning!” · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
       ['SPACE ×2', '“I take lots of long pictures and bring out the colours.” · “Let’s fly back home to school.”'],
     ],
   },

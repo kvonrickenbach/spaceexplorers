@@ -24,10 +24,17 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 400);
   const shot = (n) => p.screenshot({ path: join(OUT, n.replace('.png', '.jpg')), type: 'jpeg', quality: 88 });
   await shot('01-welcome.png');
-  for (let i = 0; i < 3; i++) {
-    await p.keyboard.press('Space');
-    await wait(p, i === 2 ? 300 : 800);
-  }
+  const lift = async (ms) => { await p.keyboard.press('Space'); await wait(p, ms); };
+  await lift(1200);
+  await shot('01a-robot-name.png');
+  await p.keyboard.press('2');
+  await wait(p, 900);
+  await shot('01b-robot-named.png');
+  await lift(2400);
+  await shot('01c-mission-five.png');
+  await lift(900); await lift(900); await lift(1000);
+  await shot('01d-banana.png');
+  await lift(400);
   await shot('01a-countdown-one.png');
   await wait(p, 600);
   await p.keyboard.press('Space');
@@ -83,6 +90,9 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await p.keyboard.press('p');
   await wait(p, 1000);
   await shot('12-moon-photo.png');
+  await p.keyboard.press('Space'); // fly to the Sun: mission meter lights the Moon
+  await wait(p, 1300);
+  await shot('12a-travel-1-of-5.png');
   await ctx.close();
 }
 
@@ -218,8 +228,12 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 2600);
   await shot('22e-one-picture.jpg');
   await space(2700);
+  await space(2600);
+  await shot('22f-pretend-sleep.jpg');
+  await wait(p, 3000);
+  await shot('22g-good-morning.jpg');
   await space(2400);
-  await shot('22f-all-pictures.jpg');
+  await shot('22h-all-pictures.jpg');
   await go(7);
   for (let i = 0; i < 5; i++) await space(1000);
   await shot('23a-finale-fuelled.jpg');

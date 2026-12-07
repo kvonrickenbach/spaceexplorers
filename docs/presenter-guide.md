@@ -12,6 +12,10 @@ Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Prin
 4. Click **Start the show**, then press **F** (fullscreen). Keep the laptop within reach.
 5. Don't press **H** or **N** while the children watch — they appear on the projector.
 
+**Picture icons:** the on-screen “do this” instructions start with a small gold picture of the action — megaphone = shout, swirl = stir, pointing hand = point / tap, sleepy face = pretend sleep, question mark = guess, eye = look. They are on the galaxy steps, the tail game, the cloud-names game and the camera game. The Moon mission and the finale use the robot’s bubble and the big action words instead.
+
+**Robot helper:** a small silent robot appears in speech bubbles (you read them out). Its three name choices are on the setup screen, under “Robot helper”.
+
 Nothing ever moves on by itself: every step waits for your key, however long the class takes.
 
 ## Running order (keys on the left, say on the right)
@@ -21,7 +25,10 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 |---|---|---|
 | — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | MKA at dusk, rocket on its launch pad. |
 | B … B | Show the lens (“catches light from far away”) and the camera (“takes the picture”). | Calm dark screen; B again returns to the same moment. |
-| Space ×3 | “Let’s climb aboard! Count down with me!” — “THREE!” · “TWO!” · “ONE!” (one press per number) | A big 3, 2, 1 pops up; the engine glows and rumbles a bit more each time, puffs on the pad. |
+| Space | “Look who’s here — our robot helper! It needs a name!” | A small robot beside the rocket: “Hi, Space Explorers! I’m your robot helper. What should my name be?” and three name cards (BEEP · ZIGGY · COSMO by default — change them on the setup screen). The robot never talks out loud; you read its bubble. |
+| 1 / 2 / 3 | Class votes by cheering; press the winner’s number (skip it and the name is BEEP). | The picked card glows; “Yay! My name is ZIGGY!”. The name is used in the robot’s bubbles for the rest of the show. |
+| Space | “Our mission: find 5 hidden things in space, then fly home!” | Five “?” tiles pop in. After each chapter, during the flight, one tile lights up with its picture (“2 of 5 found · Next stop: …”). |
+| Space ×4 | “Count down with me!” — “THREE!” · “TWO!” · (robot) “BANANA?!” — let them shout “NO! ONE!” · “ONE!” | Big 3, 2; then a silly yellow “BANANA?!” with a squeak and the robot pulling a face; then “Oops! You’re right — ONE!”. |
 | Space | “BLAST OFF!” | ~3.4 s lift-off past the school into the night sky, then search. |
 | Space (or trackpad) | “Where is the Moon? Point!” | Circle glides to the Moon; one chime. |
 | Space | “Make a telescope with your hands!” | ~2 s zoom to the Moon picture. |
@@ -36,9 +43,9 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 ### 5–10 min · Crater Makers (stretch here if the class is enjoying it)
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” | “MISSION: one crater of every size!” under the title; the tiny rock waits (it never throws by itself); “0 of 5 sizes” above the rock picker. |
+| — | “ZIGGY says: throw one rock of EVERY size at the Moon!” (read the robot’s bubble) “Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” | “MISSION: one crater of every size!” under the title; the tiny rock waits (it never throws by itself); “0 of 5 sizes” above the rock picker. |
 | Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays; a green tick appears on that rock in the picker. At 1.5 s the next size you haven’t made yet is ready. |
-| 1–5 (optional) + Space | “Who wants to pick the next rock?” Press their number, then THROW. | Any size can be thrown; only new sizes earn a tick. Space alone goes tiny → small → medium → big → giant (5 throws). |
+| 1–5 (optional) + Space | “Who wants to pick the next rock?” Press their number, then THROW. | Any size can be thrown; only new sizes earn a tick. Space alone goes tiny → small → medium → big → giant (5 throws). The tiny rock lands with a little squeak and the robot says “Plink! That rock was SO tiny!” — a planned giggle. |
 | — | When the 5th size lands: “MISSION COMPLETE! Which crater is the biggest? The giant rock made the giant crater — bigger rock, BIGGER crater!” | “MISSION COMPLETE!” + “Bigger rock → BIGGER crater!”, a chime, all five ticks; the waiting rock disappears. |
 | 1–5 + Space (optional) | Bonus throw: “One more for fun!” | Picking a rock after the mission allows one more throw each time. |
 | Space | (after the mission) Moves on to the real Moon photo. | R clears the Moon and restarts the mission. |
@@ -140,7 +147,7 @@ For each cloud: photo → choices → answer. Nothing moves by itself.
 | Space | “Here’s another cloud!” | Next photo. After the last cloud, Space flies to the galaxy. |
 
 Answer lines:
-- **Horsehead:** “It’s called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.” (choices: rabbit, horse, fish)
+- **Horsehead:** before you show the choices the robot asks “Is it a… CHICKEN?” — let them shout “NO!”. Then: “It’s called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.” (choices: rabbit, horse, fish)
 - **Jellyfish:** “It’s the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind.” (choices: crab, jellyfish, fish — all ocean animals)
 - **Eagle:** “It’s the Eagle! Spread your wings! The tall dark towers in the middle are called the Pillars of Creation. New stars are being born inside them.” (choices: eagle, fish, rabbit)
 - **Christmas Tree:** “It’s the Christmas Tree! The bright dots are young stars, like lights on the tree. And look at the top: a tiny dark upside-down tree! That’s the Cone Nebula.” (choices: flower, tree, cactus — all plants). After the big tree outline lands, a copy flips upside down, shrinks and lands on the little Cone at the top (gold ring).
@@ -188,8 +195,9 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | — | “Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” | A dark starry sky; a dashed square pulses at the default spot. |
 | Tap / click (or Space) | A child taps a dark spot (or you press Space for the default spot). | A frame flies from that spot to the middle. |
 | — | “Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — as long as singing “Twinkle, Twinkle, Little Star”!” (optional: sing it together) | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left, with “ONE picture takes about 30 seconds: as long as singing “Twinkle, Twinkle, Little Star”!” under it. |
-| Space | “Let’s add more and more pictures…” | The picture gets clearer; the pile of cards grows. Labelled “Many pictures together — illustration”. |
-| Space | “ALL the pictures together — WOW! The Orion Nebula! All those pictures took 8 to 10 hours. That’s as long as you sleep at night!” | Your finished photo. “Photo by our presenter”. Under the pile: “ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!” |
+| Space | “Let’s add more and more pictures… the camera keeps going ALL NIGHT. Let’s pretend to sleep!” | The picture gets clearer; the pile of cards grows. Labelled “Many pictures together — illustration”. |
+| Space | “Shhh… everybody close your eyes…” (whisper; snore if you like) | About 5 s of night: the Moon crosses the sky, the robot sleeps “Zzz…”, the pile keeps growing, dawn glows, a soft morning chime, “Good morning! Wake up, Space Explorers!”. |
+| Space | “Good morning! ALL the pictures together — WOW! The Orion Nebula! All those pictures took 8 to 10 hours. That’s as long as you sleep at night!” | Your finished photo. “Photo by our presenter”. Under the pile: “ALL the pictures: 8 to 10 hours. That’s as long as you sleep at night!” |
 | Space | “My real camera takes lots of long pictures, then I put them together and bring out the colours.” | Finished photo, held. |
 | Space | “Let’s fly back home to school.” | Travel home. |
 
@@ -201,7 +209,7 @@ finished photo; R starts the game again.
 ### Back to school · Official Space Explorers
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Time to fly home! Our rocket needs power — from everything we saw!” | Our rocket in space beside five empty fuel cells: Moon, Sun, Comet, Space Cloud, Galaxy. |
+| — | “Time to fly home! Our rocket needs power — from everything we saw!” | The robot: “We found all 5! Let’s power up the rocket and fly home!”. Our rocket in space beside five empty fuel cells: Moon, Sun, Comet, Space Cloud, Galaxy. |
 | Space ×5 | “Moon power: STOMP your feet like rocks landing!” · “Sun power: rub your hands — warm!” · “Comet power: WHOOSH!” · “Space-cloud power: twinkle your fingers like new stars!” · “Galaxy power: STIR your hands round and round!” (all seated actions: feet stomp from the carpet) (one press each, after the children do it) | Each press fills the next cell, lights its picture and pops its word (STOMP! RUB HANDS! WHOOSH! TWINKLE! STIR!). The engine glows a little more each time. |
 | Space ×5 | “Full power! Count with me: five… four… three… two… one…” (one press per number) | Big countdown numbers; the rocket rumbles harder. |
 | Space | “BLAST OFF!” | The rocket lifts away through the stars, the scene becomes our school at night, and the rocket comes down gently onto its pad with puffs of smoke (about 8 s). Then “Welcome home, Space Explorers!” |
