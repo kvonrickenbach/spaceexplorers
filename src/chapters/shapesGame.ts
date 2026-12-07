@@ -8,6 +8,8 @@ export const GAME_NEXT_MS = 600;
 export const GAME_WIGGLE_MS = 450;
 /** a wrong guess: its picture flies onto the cloud, doesn't fit, "Try again!", flies home */
 export const GAME_TRY_MS = 2400;
+/** extra time when the answer also flies onto a second, smaller match (the tree's Cone) */
+export const GAME_ECHO_MS = 1800;
 
 /**
  * "What is this cloud named after?" For each nebula photo:
@@ -70,7 +72,20 @@ export class ShapeGameActivity {
   }
 
   duration() {
-    return this.phase === 2 ? GAME_REVEAL_MS : this.phase === 1 ? GAME_CHOICES_MS : GAME_NEXT_MS;
+    if (this.phase === 2) return GAME_REVEAL_MS + (this.item()?.game?.echo ? GAME_ECHO_MS : 0);
+    return this.phase === 1 ? GAME_CHOICES_MS : GAME_NEXT_MS;
+  }
+
+  /** 0..1 through the main reveal (answer flies on, outline, name) */
+  revealProgress() {
+    const t = (this.clock.now - this.phaseStart) / GAME_REVEAL_MS;
+    return t < 0 ? 0 : t > 1 ? 1 : t;
+  }
+
+  /** 0..1 through the echo (second, smaller match), or 0 before it starts */
+  echoProgress() {
+    const t = (this.clock.now - this.phaseStart - GAME_REVEAL_MS) / GAME_ECHO_MS;
+    return t < 0 ? 0 : t > 1 ? 1 : t;
   }
 
   progress() {

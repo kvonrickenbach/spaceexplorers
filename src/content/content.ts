@@ -28,7 +28,7 @@ export interface PhotoEntry {
   game?: GameSpec;
 }
 
-export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'tree' | 'jellyfish' | 'eagle' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
+export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'tree' | 'jellyfish' | 'eagle' | 'crab' | 'cactus' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
 
 export interface GameSpec {
   /** Three pictures shown as choices; `answer` is one of them. */
@@ -37,6 +37,9 @@ export interface GameSpec {
   /** Where the answer's outline sits on the photo: centre (fractions of width/height),
    *  height as a fraction of the photo's height, rotation in radians, mirrored. */
   pose: { x: number; y: number; h: number; rot?: number; flip?: boolean };
+  /** Optional second, smaller match: after the outline lands, a copy flies here
+   *  (e.g. the Christmas Tree's little upside-down Cone). Same units as `pose`. */
+  echo?: { x: number; y: number; h: number; rot?: number; flip?: boolean };
   /** Spoken punchline for the presenter notes. */
   say?: string;
 }

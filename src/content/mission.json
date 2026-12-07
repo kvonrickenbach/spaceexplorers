@@ -79,23 +79,23 @@
     {
       "id": "game-jellyfish", "chapterId": "nebula", "file": "jellyfish.jpg", "role": "game",
       "title": "Jellyfish Nebula", "objectName": "Jellyfish Nebula (IC 443)", "verified": true, "credit": "Photo by our presenter",
-      "alt": "A round orange cloud with wispy strands trailing away, like a jellyfish",
-      "game": { "choices": ["flower", "cat", "jellyfish"], "answer": "jellyfish", "pose": { "x": 0.6, "y": 0.52, "h": 0.6, "rot": -1.0 },
+      "alt": "A round orange cloud with wispy strands trailing up and away, like a jellyfish",
+      "game": { "choices": ["crab", "jellyfish", "fish"], "answer": "jellyfish", "pose": { "x": 0.45, "y": 0.4, "h": 0.6, "rot": 2.36 },
         "say": "It's the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind." }
     },
     {
       "id": "game-eagle", "chapterId": "nebula", "file": "eagle.jpg", "role": "game",
       "title": "Eagle Nebula", "objectName": "Eagle Nebula (M16)", "verified": true, "credit": "Photo by our presenter",
       "alt": "A glowing blue and gold cloud with tall dark towers, shaped like an eagle",
-      "game": { "choices": ["eagle", "fish", "rabbit"], "answer": "eagle", "pose": { "x": 0.48, "y": 0.6, "h": 0.6 },
+      "game": { "choices": ["eagle", "fish", "rabbit"], "answer": "eagle", "pose": { "x": 0.5, "y": 0.58, "h": 0.6, "rot": 0.6 },
         "say": "It's the Eagle! Spread your wings! The tall dark towers in the middle are called the Pillars of Creation. New stars are being born inside them." }
     },
     {
       "id": "game-christmas-tree", "chapterId": "nebula", "file": "christmas-tree.jpg", "role": "game",
       "title": "Christmas Tree Cluster", "objectName": "Christmas Tree Cluster and Cone Nebula (NGC 2264)", "verified": true, "credit": "Photo by our presenter",
       "alt": "A triangle of young blue stars in glowing gold gas, like a Christmas tree",
-      "game": { "choices": ["cat", "tree", "bird"], "answer": "tree", "pose": { "x": 0.5, "y": 0.45, "h": 0.6 },
-        "say": "It's the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone." }
+      "game": { "choices": ["flower", "tree", "cactus"], "answer": "tree", "pose": { "x": 0.5, "y": 0.535, "h": 0.56 }, "echo": { "x": 0.487, "y": 0.205, "h": 0.1, "rot": 3.14159 },
+        "say": "It's the Christmas Tree! The bright dots are young stars, like lights on the tree. And look at the top: a tiny dark upside-down tree! That's the Cone Nebula." }
     },
     { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
     { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },

@@ -13,6 +13,8 @@ const smooth = (e0: number, e1: number, x: number) => {
 /** Earth starts at the bottom of its circle and goes round anticlockwise (as seen from above the north pole). */
 const A0 = Math.PI / 2;
 const SEASONS = ['Spring', 'Summer', 'Fall', 'Winter'] as const;
+/** It is winter now (December), so the year starts with winter. Indexes into SEASONS / seasonIcon. */
+const ORDER = [3, 0, 1, 2];
 
 export function yearLayout(w: number, h: number) {
   const S = Math.min(w, h);
@@ -215,7 +217,7 @@ export function drawYearScene(v: View) {
 
   filteredSun(ctx, L.cx, L.cy, L.sunR, 0);
 
-  // seasons: each pops up beside the stretch Earth just travelled
+  // seasons (winter first — it's winter now): each pops up beside the stretch Earth just travelled
   for (let i = 0; i < 4; i++) {
     if (a.quarter < i + 1) break;
     const q = a.quarter === i + 1 ? smooth(0.35, 0.8, a.quarterProgress()) : 1;
@@ -229,9 +231,9 @@ export function drawYearScene(v: View) {
     ctx.translate(x, y);
     const sc = easeOutBack(q);
     ctx.scale(sc, sc);
-    seasonIcon(ctx, i, 0, 0, r);
+    seasonIcon(ctx, ORDER[i], 0, 0, r);
     ctx.restore();
-    label(v, SEASONS[i], x, y + r * 1.55, S * 0.032, q);
+    label(v, SEASONS[ORDER[i]], x, y + r * 1.55, S * 0.032, q);
   }
 
   // Earth
@@ -256,6 +258,6 @@ export function drawYearScene(v: View) {
     else label(v, 'trips around the Sun', L.cakeX, L.cakeY + size * 0.55, S * 0.03, 1);
   }
 
-  const t = a.quarter >= 4 && a.trips === 0 && pop >= 1 ? 'How many trips have YOU taken?' : 'ONE TRIP AROUND THE SUN';
+  const t = a.quarter >= 4 && a.trips === 0 && pop >= 1 ? 'How many times have YOU gone around the Sun?' : 'ONE TRIP AROUND THE SUN';
   title(v, t, Math.max(w * 0.05, S * 0.07), h * 0.1, 'left', 0.8, a.quarter >= 4 ? 1 : arrivalTitleAlpha(v, true));
 }

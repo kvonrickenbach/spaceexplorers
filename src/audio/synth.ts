@@ -163,9 +163,29 @@ export function playPlaceholderEffect(
 }
 
 /**
- * Placeholder ambient loop: slow, quiet felt-piano-ish pad chords plus a sparse
- * four-note motif. Not a final soundtrack.
+ * Placeholder music: a light, bouncy "space adventure" loop for 4–5 year olds.
+ * Major key, 104 BPM, ukulele-ish off-beat chords, a round plucked bass, a
+ * glockenspiel tune on a pentatonic scale, and soft kick/shaker/clap. Friendly,
+ * never loud or driving. Not a final soundtrack.
  */
+const BPM = 104;
+const EIGHTH = 60 / BPM / 2;
+// C – Am – F – G, one bar each (root, third, fifth in a mid octave)
+const PROG: { bass: number; chord: number[] }[] = [
+  { bass: 65.41, chord: [261.63, 329.63, 392.0] },
+  { bass: 55.0, chord: [220.0, 261.63, 329.63] },
+  { bass: 43.65, chord: [220.0, 261.63, 349.23] },
+  { bass: 49.0, chord: [246.94, 293.66, 392.0] },
+];
+// Glockenspiel tune: 4 two-bar phrases (16 eighths each); 0 = rest. Notes from C-major pentatonic.
+const N = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.0, C6: 1046.5, D6: 1174.66, E6: 1318.51 };
+const TUNE: number[][] = [
+  [N.E5, 0, N.G5, 0, N.A5, N.G5, N.E5, 0, N.D5, 0, N.E5, 0, N.G5, 0, 0, 0],
+  [N.C6, 0, N.A5, 0, N.G5, N.A5, N.C6, 0, N.D6, 0, N.C6, 0, N.A5, 0, 0, 0],
+  [N.G5, N.A5, N.C6, 0, N.A5, 0, N.G5, 0, N.E5, N.G5, N.A5, 0, N.G5, 0, N.E5, 0],
+  [N.D5, 0, N.E5, 0, N.G5, 0, N.E5, N.D5, N.C5, 0, 0, 0, N.C6, 0, 0, 0],
+];
+
 export class PlaceholderMusic {
   private timer: number | null = null;
   private nextTime = 0;
@@ -179,69 +199,90 @@ export class PlaceholderMusic {
     this.ctx = ctx;
     this.lp = ctx.createBiquadFilter();
     this.lp.type = 'lowpass';
-    this.lp.frequency.value = 1500;
+    this.lp.frequency.value = 5200;
     this.out = ctx.createGain();
-    this.out.gain.value = 0.55;
+    this.out.gain.value = 0.5;
     this.lp.connect(this.out).connect(dest);
   }
-
-  private chords = [
-    [130.81, 196.0, 246.94, 329.63], // Cmaj7
-    [110.0, 164.81, 246.94, 261.63], // Am9-ish
-    [87.31, 174.61, 220.0, 329.63], // Fmaj7
-    [98.0, 146.83, 246.94, 293.66], // G6
-  ];
-  private motif = [659.25, 783.99, 880.0, 783.99];
 
   start() {
     this.nextTime = this.ctx.currentTime + 0.1;
     this.tick();
-    this.timer = window.setInterval(() => this.tick(), 500);
+    this.timer = window.setInterval(() => this.tick(), 100);
+  }
+
+  private osc(type: OscillatorType, f: number, t: number, peak: number, attack: number, decay: number, dest: AudioNode = this.lp) {
+    const o = this.ctx.createOscillator();
+    o.type = type;
+    o.frequency.value = f;
+    const g = this.ctx.createGain();
+    env(g, t, attack, peak, decay);
+    o.connect(g).connect(dest);
+    o.start(t);
+    o.stop(t + attack + decay + 0.05);
+    this.track(o);
+    return o;
+  }
+
+  private noiseHit(t: number, type: BiquadFilterType, freq: number, q: number, peak: number, decay: number) {
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = noise(ctx);
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    f.Q.value = q;
+    const g = ctx.createGain();
+    env(g, t, 0.003, peak, decay);
+    src.connect(f).connect(g).connect(this.lp);
+    src.start(t, Math.random() * 1.5);
+    src.stop(t + decay + 0.05);
+    this.track(src);
   }
 
   private tick() {
     const ctx = this.ctx;
-    while (this.nextTime < ctx.currentTime + 1.5) {
-      const chord = this.chords[this.step % this.chords.length];
+    while (this.nextTime < ctx.currentTime + 0.35) {
       const t = this.nextTime;
-      for (const f of chord) {
-        for (const [type, det, amp] of [
-          ['sine', 0, 0.06],
-          ['triangle', 3, 0.025],
-        ] as const) {
-          const o = ctx.createOscillator();
-          o.type = type;
-          o.frequency.value = f;
-          o.detune.value = det;
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(amp, t + 2.8);
-          g.gain.setValueAtTime(amp, t + 5.5);
-          g.gain.linearRampToValueAtTime(0.0001, t + 9.5);
-          o.connect(g).connect(this.lp);
-          o.start(t);
-          o.stop(t + 9.6);
-          this.track(o);
-        }
+      const s = this.step;
+      const inBar = s % 8; // eighth within the bar (4/4)
+      const bar = Math.floor(s / 8);
+      const ch = PROG[bar % PROG.length];
+      const intro = bar < 2; // first two bars: chords + shaker only, then everyone joins
+      // bass: bouncy root / octave / fifth
+      if (!intro) {
+        if (inBar === 0) this.osc('triangle', ch.bass * 2, t, 0.16, 0.005, EIGHTH * 1.6);
+        if (inBar === 3) this.osc('triangle', ch.bass * 3, t, 0.1, 0.005, EIGHTH * 0.9);
+        if (inBar === 4) this.osc('triangle', ch.bass * 2, t, 0.13, 0.005, EIGHTH * 1.4);
+        if (inBar === 6) this.osc('triangle', ch.bass * 4, t, 0.08, 0.005, EIGHTH * 0.8);
       }
-      if (this.step % 2 === 0) {
-        this.motif.forEach((f, i) => {
-          const o = ctx.createOscillator();
-          o.type = 'sine';
-          o.frequency.value = f / (this.step % 4 === 0 ? 1 : 2);
-          const g = ctx.createGain();
-          const nt = t + 1.2 + i * 0.7;
-          g.gain.setValueAtTime(0.0001, nt);
-          g.gain.linearRampToValueAtTime(0.045, nt + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, nt + 2.2);
-          o.connect(g).connect(this.lp);
-          o.start(nt);
-          o.stop(nt + 2.3);
-          this.track(o);
+      // ukulele-ish off-beat chord strums (tiny stagger between strings)
+      if (inBar % 2 === 1) {
+        ch.chord.forEach((f, k) => {
+          this.osc('triangle', f, t + k * 0.012, 0.035, 0.004, EIGHTH * 1.1);
+          this.osc('sine', f * 2, t + k * 0.012, 0.012, 0.004, EIGHTH * 0.7);
         });
       }
+      // glockenspiel tune
+      if (!intro) {
+        const phrase = TUNE[Math.floor((bar - 2) / 2) % TUNE.length];
+        const f = phrase[((bar - 2) % 2) * 8 + inBar];
+        if (f) {
+          const nodes: AudioScheduledSourceNode[] = [];
+          bell(ctx, this.lp, f, t, 0.05, 0.9, nodes);
+          nodes.forEach((n) => this.track(n));
+        }
+      }
+      // soft drums: kick on 1 and 3, light clap on 2 and 4, shaker on eighths
+      if (!intro && (inBar === 0 || inBar === 4)) {
+        const o = this.osc('sine', 110, t, 0.22, 0.004, 0.18);
+        o.frequency.setValueAtTime(120, t);
+        o.frequency.exponentialRampToValueAtTime(48, t + 0.15);
+      }
+      if (!intro && (inBar === 2 || inBar === 6)) this.noiseHit(t, 'bandpass', 1500, 1.2, 0.07, 0.09);
+      this.noiseHit(t, 'highpass', 7000, 0.7, inBar % 2 === 0 ? 0.035 : 0.02, 0.05);
       this.step++;
-      this.nextTime += 7;
+      this.nextTime += EIGHTH;
     }
   }
 

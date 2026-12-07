@@ -1,7 +1,7 @@
 import { drawSunScene } from './sun';
 import { drawShapesScene } from './shapesScene';
 import { drawYearScene } from './yearScene';
-import { drawFinaleHome } from './finaleScene';
+import { bigText, drawFinaleHome } from './finaleScene';
 import { BEATS, type SceneKind } from '../app/beats';
 import type { Controller } from '../app/controller';
 import {
@@ -164,8 +164,16 @@ function drawWelcome(v: View) {
   duskSky(ctx, w, h, 1);
   drawSchoolWorld(ctx, w, h, 0, false);
   const L = schoolLayout(w, h);
+  const a = v.c.liftoff;
   const bob = still ? 0 : Math.sin(now / 900) * S * 0.0015;
-  drawRocket(ctx, L.padX, L.rocketRestY + bob, L.rocketH, 0, now);
+  // countdown 3-2-1: the rocket warms up and rumbles a little more each number
+  const shake = still || a.stage === 0 ? 0 : Math.sin(now / 21) * S * 0.0009 * a.stage;
+  drawRocket(ctx, L.padX + shake, L.rocketRestY + bob, L.rocketH, a.stage * 0.13, now);
+  if (a.stage > 0) {
+    drawPuffs(ctx, L.padX, L.groundY - S * 0.035, S, 0.15 + a.stage * 0.12);
+    const pop = a.prevStage === a.stage - 1 ? easeOutBack(clamp(a.progress() / 0.5)) : 1;
+    bigText(v, String(4 - a.stage), w * 0.36, h * 0.5, S * 0.36, 1, '#F4E8D0', pop);
+  }
   twoLineTitle(v, arrivalTitleAlpha(v, true), h * 0.14);
 }
 

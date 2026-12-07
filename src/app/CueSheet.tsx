@@ -38,8 +38,8 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['SPACE ×5', '“See the dark dots? Sunspots! Let’s count.” One… two… three… four… five! (ring + number each press)'],
       ['SPACE', '“Where is our Earth? That tiny dot! Earth is smaller than sunspot number one.”'],
       ['SPACE', 'Real Sun photo: “My telescope + a special filter. Can we count the sunspots?”'],
-      ['SPACE ×4', 'One trip around the Sun: “Spring… summer… fall… winter!” One whole year — happy birthday, Earth!'],
-      ['1–9', '“How many trips have YOU taken?” Press their age; count the laps as candles light. Space: “Next stop: an icy space rock!”'],
+      ['SPACE ×4', 'One trip around the Sun: “Winter (now!)… spring… summer… fall!” One whole year — happy birthday, Earth!'],
+      ['1–9', '“How many times have YOU gone around the Sun?” Press their age; count the laps as candles light. Space: “Next stop: an icy space rock!”'],
     ],
   },
 ];

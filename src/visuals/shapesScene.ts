@@ -56,6 +56,7 @@ export function drawShapesScene(v: View) {
   const im = img(item);
   const aspect = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.5;
   const p = a.progress();
+  const rp = a.phase === 2 ? a.revealProgress() : p;
   const cardsT = a.phase === 0 ? 0 : a.phase === 1 ? easeInOut(p) : 1;
   const box = gamePhotoBox(w, h, aspect, cardsT);
 
@@ -109,7 +110,7 @@ export function drawShapesScene(v: View) {
         if (e < 1) rot = Math.sin(e * Math.PI * 4) * 0.09 * (1 - e);
         alpha = lerp(1, 0.45, clamp(e));
       }
-      if (a.phase === 2 && i !== ans) alpha = Math.min(alpha, lerp(1, 0.35, smooth(0, 0.4, p)));
+      if (a.phase === 2 && i !== ans) alpha = Math.min(alpha, lerp(1, 0.35, smooth(0, 0.4, rp)));
       ctx.save();
       ctx.globalAlpha *= alpha;
       ctx.translate(c.x + c.w / 2, c.y + c.h / 2);
@@ -129,7 +130,7 @@ export function drawShapesScene(v: View) {
       ctx.stroke();
       ctx.shadowBlur = 0;
       // the answer's own picture has flown onto the photo; leave a faint ghost
-      const ghost = right ? 1 - 0.75 * smooth(0, 0.25, p) : away ? 0.25 : 1;
+      const ghost = right ? 1 - 0.75 * smooth(0, 0.25, rp) : away ? 0.25 : 1;
       ctx.globalAlpha *= ghost;
       fillShape(ctx, g.choices[i], { x: c.w / 2, y: c.h * 0.54, size: c.icon }, '#F4E8D0', '#1B2338');
       ctx.globalAlpha /= ghost;
@@ -203,7 +204,7 @@ export function drawShapesScene(v: View) {
     const c = cards[ans];
     const from: ShapePose = { x: c.x + c.w / 2, y: c.y + c.h * 0.54, size: c.icon, rot: 0, flip: false };
     const to = poseOnPhoto(item, box);
-    const f = easeInOut(smooth(0, 0.6, p));
+    const f = easeInOut(smooth(0, 0.6, rp));
     const pose: ShapePose = {
       x: lerp(from.x, to.x, f),
       y: lerp(from.y, to.y, f) - Math.sin(f * Math.PI) * S * 0.06,
@@ -211,21 +212,53 @@ export function drawShapesScene(v: View) {
       rot: lerp(0, to.rot ?? 0, f),
       flip: to.flip && f > 0.5,
     };
-    const solid = 1 - smooth(0.45, 0.75, p);
+    const solid = 1 - smooth(0.45, 0.75, rp);
     if (solid > 0.01) {
       ctx.save();
       ctx.globalAlpha *= solid;
       fillShape(ctx, g.answer, pose, '#F4E8D0', '#1B2338');
       ctx.restore();
     }
-    const line = smooth(0.35, 0.7, p);
+    const line = smooth(0.35, 0.7, rp);
     if (line > 0.01) {
       ctx.save();
       ctx.globalAlpha *= line;
       outlineShape(ctx, g.answer, pose, Math.max(3, S * 0.005));
       ctx.restore();
     }
-    const nameA = smooth(0.62, 0.9, p);
+    // a copy flips and shrinks onto the second, smaller match (the tree's little upside-down Cone)
+    const ep = a.echoProgress();
+    if (g.echo && ep > 0) {
+      const e = g.echo;
+      const end: ShapePose = { x: box.x + e.x * box.w, y: box.y + e.y * box.h, size: e.h * box.h, rot: e.rot ?? 0, flip: !!e.flip };
+      const f2 = easeInOut(smooth(0, 0.75, ep));
+      const ePose: ShapePose = {
+        x: lerp(to.x, end.x, f2),
+        y: lerp(to.y, end.y, f2),
+        size: lerp(to.size, end.size, f2),
+        rot: lerp(to.rot ?? 0, end.rot ?? 0, f2),
+        flip: end.flip && f2 > 0.5,
+      };
+      ctx.save();
+      ctx.globalAlpha *= smooth(0, 0.1, ep);
+      outlineShape(ctx, g.answer, ePose, Math.max(2.5, S * 0.004), f2 > 0.5);
+      ctx.restore();
+      // once it lands, a gentle ring points it out so the back row can find it
+      const ring = smooth(0.75, 0.9, ep);
+      if (ring > 0.01) {
+        const pulse = 1 + 0.08 * Math.sin(v.now / 220);
+        ctx.save();
+        ctx.globalAlpha *= ring;
+        ctx.strokeStyle = '#FFD37A';
+        ctx.lineWidth = Math.max(2, S * 0.003);
+        ctx.setLineDash([S * 0.008, S * 0.008]);
+        ctx.beginPath();
+        ctx.arc(end.x, end.y, end.size * 0.85 * pulse, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    const nameA = smooth(0.62, 0.9, rp);
     if (nameA > 0.01) {
       const ty = box.y + Math.max(S * 0.06, box.h * 0.09);
       const px = Math.round(clamp(S * 0.062 * 0.85, 30, 92));

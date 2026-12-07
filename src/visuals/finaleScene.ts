@@ -32,7 +32,7 @@ const smooth = (e0: number, e1: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-function bigText(v: View, text: string, x: number, y: number, px: number, alpha: number, color: string, scale = 1) {
+export function bigText(v: View, text: string, x: number, y: number, px: number, alpha: number, color: string, scale = 1) {
   const { ctx } = v;
   if (alpha <= 0.01) return;
   ctx.save();

@@ -56,11 +56,11 @@ export const BEATS: Beat[] = [
     scene: 'welcome',
     music: true,
     title: 'MKA Junior K Blue Space Explorers',
-    primaryLabel: 'Blast off (rocket lifts off from school, then the telescope search)',
+    primaryLabel: 'Countdown 3 → 2 → 1 (one press each), then Space = blast off (rocket lifts off from school, then the telescope search)',
     notes: {
-      say: '“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then: “Let’s climb aboard. Hands up. Three, two, one, blast off!”',
-      key: 'B / B for the telescope demo · Space on “blast off”',
-      response: 'Rocket lifts off past the school into the night sky (~3.4 s), then the telescope search waits.',
+      say: '“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then: “Let’s climb aboard! Count down with me!” (Space) “THREE!” (Space) “TWO!” (Space) “ONE!” (Space) “BLAST OFF!”',
+      key: 'B / B for the telescope demo · Space ×3 = 3, 2, 1 · Space = blast off · R = start the countdown again',
+      response: 'Each countdown press: a big 3 / 2 / 1 pops up, the rocket engine glows and rumbles a bit more, puffs on the pad. Then the rocket lifts off past the school into the night sky (~3.4 s), and the telescope search waits.',
     },
   },
   {
@@ -148,11 +148,11 @@ export const BEATS: Beat[] = [
     scene: 'year',
     music: true,
     title: 'One trip around the Sun',
-    primaryLabel: 'Earth goes a quarter of the way round (4 times: spring, summer, fall, winter); then 1–9 = a child’s age; Space = fly to the comet',
+    primaryLabel: 'Earth goes a quarter of the way round (4 times: winter, spring, summer, fall); then 1–9 = a child’s age; Space = fly to the comet',
     notes: {
-      say: '“Our Earth is always moving around the Sun. Let’s go for a ride!” (Space) “Spring — flowers!” (Space) “Summer — hot and sunny!” (Space) “Fall — leaves!” (Space) “Winter — snow! We went all the way around. One trip around the Sun takes one whole YEAR. Happy birthday, Earth!” Then: “How old are you? Every birthday, you have been around the Sun one more time! How many trips have YOU taken?” Press the number the children shout (4, 5…) and count the laps together. Optional: one child is the Sun in the middle, everyone walks one circle. Then: “The Sun warms things in space. Next stop: an icy space rock!”',
+      say: '“Our Earth is always moving around the Sun. Let’s go for a ride!” (Space) “Right now it’s winter — snow!” (Space) “Spring — flowers!” (Space) “Summer — hot and sunny!” (Space) “Fall — leaves! … and we’re back to winter. We went all the way around. One trip around the Sun takes one whole YEAR. Happy birthday, Earth!” Then: “How old are you? Every birthday, you have been around the Sun one more time! How many times have YOU gone around the Sun?” Press the number the children shout (4, 5…) and count the laps together. Optional: one child is the Sun in the middle, everyone walks one circle. Then: “The Sun warms things in space. Next stop: an icy space rock!”',
       key: 'Space ×4 for the seasons · 1–9 = trips (a child’s age) · Space = fly to the comet · R = start the year again',
-      response: 'Earth travels a quarter of a plain circle per press (1.5 s), a season picture pops up beside that stretch. After winter: a birthday cake with one candle, “One trip around the Sun = 1 year”. A number: Earth zooms round that many times (1 s each), a candle lights and the count goes up each lap; ends “5 trips — you are 5!”. Seasons are shown for where we live (northern half of Earth); the circle is deliberately plain — seasons come from Earth’s tilt, not from being nearer the Sun.',
+      response: 'Earth travels a quarter of a plain circle per press (1.5 s), a season picture pops up beside that stretch. After fall (back to the start): a birthday cake with one candle, “One trip around the Sun = 1 year”. A number: Earth zooms round that many times (1 s each), a candle lights and the count goes up each lap; ends “5 trips — you are 5!”. Seasons are shown for where we live (northern half of Earth); the circle is deliberately plain — seasons come from Earth’s tilt, not from being nearer the Sun.',
     },
   },
   {

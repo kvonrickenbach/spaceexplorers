@@ -62,6 +62,8 @@ export class Controller {
   camera = new CameraActivity(this.clock);
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
+  /** W01: shout 3, 2, 1 together before the launch */
+  liftoff = new StagedActivity(this.clock, 3, () => 650, (s) => audio.play('camera-complete', { rate: 0.9 + s * 0.1 }));
   finale = new StagedActivity(this.clock, FINALE_STAGES, finaleStepMs, (s) =>
     s <= FUEL_CELLS
       ? audio.play('finale-chime', { rate: 0.9 + s * 0.08 })
@@ -117,7 +119,7 @@ export class Controller {
   }
 
   private staged(scene: string): StagedActivity | null {
-    return scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : null;
+    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : null;
   }
 
   private resetActivity(scene: string) {
@@ -201,7 +203,7 @@ export class Controller {
     this.camera.cancel();
     this.shapes.settle();
     this.year.settle();
-    for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -382,7 +384,7 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
-    for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
     this.camera.reset();
     this.shapes.reset();
     this.year.reset();
@@ -457,6 +459,7 @@ export class Controller {
         throwing: !!this.moon.throwing,
         launches: this.moon.launches,
       },
+      liftoff: { stage: this.liftoff.stage, busy: this.liftoff.isBusy() },
       sun: { stage: this.sun.stage, busy: this.sun.isBusy() },
       comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
       nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },
