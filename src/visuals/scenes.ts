@@ -1,5 +1,7 @@
 import { drawCalloutsScene } from './calloutsScene';
 import { drawTailScene } from './tailScene';
+import { drawNebulaWhat } from './nebulaWhatScene';
+import { drawTownScene } from './townScene';
 import { drawSunScene } from './sun';
 import { drawShapesScene } from './shapesScene';
 import { drawYearScene } from './yearScene';
@@ -452,8 +454,10 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   comet: drawComet,
   tails: drawTailScene,
   nebula: drawNebula,
+  nebulaWhat: drawNebulaWhat,
   shapes: drawShapesScene,
   galaxy: drawGalaxy,
+  town: drawTownScene,
   camera: drawCamera,
   finale: drawFinaleHome,
   collage: drawCollageBackdrop,

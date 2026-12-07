@@ -2,6 +2,8 @@ import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { CameraActivity, StagedActivity } from '../chapters/staged';
 import { TailGameActivity } from '../chapters/tailGame';
+import { NEBULA_WHAT_MS, NEBULA_WHAT_STAGES } from '../visuals/nebulaWhatScene';
+import { TOWN_MS, TOWN_STAGES } from '../visuals/townScene';
 import { CALLOUTS, calloutStepMs, type CalloutSetId } from '../content/callouts';
 import { ShapeGameActivity } from '../chapters/shapesGame';
 import { YearActivity } from '../chapters/year';
@@ -65,6 +67,10 @@ export class Controller {
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
   tails = new TailGameActivity(this.clock);
+  town = new StagedActivity(this.clock, TOWN_STAGES, (s) => TOWN_MS[s] ?? 2000, (s) => audio.play('galaxy-expand', { rate: 0.85 + s * 0.1 }));
+  nebulaWhat = new StagedActivity(this.clock, NEBULA_WHAT_STAGES, (s) => NEBULA_WHAT_MS[s] ?? 1500, (s) =>
+    audio.play(s === 3 ? 'star-birth' : s === 4 ? 'comet-shimmer' : 'discovery-chime', { rate: 0.9 + s * 0.08 }),
+  );
   /** Press-by-press labels on a real photo (M02 Moon, N05 Rosette, G06 Andromeda). */
   callouts = new StagedActivity(this.clock, 1, (s) => calloutStepMs(this.calloutSet, s), (s) =>
     audio.play(CALLOUTS[this.calloutSet].steps[s - 1]?.ms ? 'cloud-gather' : 'discovery-chime', { rate: 0.9 + s * 0.08 }),
@@ -127,7 +133,7 @@ export class Controller {
   }
 
   private staged(scene: string): StagedActivity | null {
-    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : null;
+    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : scene === 'nebulaWhat' ? this.nebulaWhat : scene === 'town' ? this.town : null;
   }
 
   private resetActivity(scene: string) {
@@ -213,7 +219,7 @@ export class Controller {
     this.shapes.settle();
     this.year.settle();
     this.tails.settle();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts]) a.settle();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -249,7 +255,7 @@ export class Controller {
       this.callouts.reset();
     }
     // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
-    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year' || beat.scene === 'tails') && beat.scene !== 'moon' && beat.scene !== 'search') {
+    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year' || beat.scene === 'tails' || beat.scene === 'nebulaWhat' || beat.scene === 'town') && beat.scene !== 'moon' && beat.scene !== 'search') {
       this.resetActivity(beat.scene);
     }
     if ((beat.scene === 'photo' || beat.scene === 'callouts') && beat.photoId) {
@@ -406,7 +412,7 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts]) a.reset();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town]) a.reset();
     this.camera.reset();
     this.shapes.reset();
     this.year.reset();
@@ -489,6 +495,8 @@ export class Controller {
       galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },
       camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
+      town: { stage: this.town.stage, busy: this.town.isBusy() },
+      nebulaWhat: { stage: this.nebulaWhat.stage, busy: this.nebulaWhat.isBusy() },
       callouts: { set: this.beat.scene === 'callouts' ? this.calloutSet : null, stage: this.callouts.stage, max: this.callouts.maxStage, busy: this.callouts.isBusy() },
       tails: { round: this.tails.round, phase: this.tails.phase, busy: this.tails.isBusy(), count: this.tails.count, wrong: [...this.tails.wrong], guessed: this.tails.guessed },
       year: { quarter: this.year.quarter, trips: this.year.trips, laps: Math.floor(this.year.lapsDone() + 1e-6), busy: this.year.isBusy() },

@@ -13,8 +13,10 @@ export type SceneKind =
   | 'comet'
   | 'tails'
   | 'nebula'
+  | 'nebulaWhat'
   | 'shapes'
   | 'galaxy'
+  | 'town'
   | 'camera'
   | 'finale'
   | 'collage';
@@ -243,6 +245,19 @@ export const BEATS: Beat[] = [
     },
   },
   {
+    id: 'N06',
+    chapter: 'nebula',
+    scene: 'nebulaWhat',
+    music: true,
+    title: 'What is a nebula?',
+    primaryLabel: 'Nebula = cloud → GIANT → why it glows → two kinds (4 steps), then the naming game',
+    notes: {
+      say: '“Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!” — “A nebula is a giant CLOUD in space, made of gas and dust — like the clouds in our sky, but in space.” (Space) — “And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.” (Space) — “Why does it glow? Hot stars inside light it up — like a flashlight in fog!” (Space) — “Some nebulas are star nurseries where new stars are born. Some are leftovers from a big star that went BOOM!” (Space) — “Some nebulas look like things, so people named them. Let’s guess!” (Space)',
+      key: 'Space ×4 for the explainer · Space = naming game · R = back to the word',
+      response: 'Stage 0: the word NEBULA over a soft colourful cloud. Then: a sky cloud “=” the nebula (1.3 s) · the nebula grows huge with a tiny ringed dot (1.7 s) · the cloud goes dark, three stars switch on inside and it glows (2.2 s) · nursery with twinkling baby stars on the left and a BOOM shell on the right (1.5 s).',
+    },
+  },
+  {
     id: 'N07',
     chapter: 'nebula',
     scene: 'shapes',
@@ -267,6 +282,19 @@ export const BEATS: Beat[] = [
       say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — “Look, a big round cloud of stars. Gravity pulls them together and makes them spin. Everybody stir with your hands — round and round! STIR!” (Space) — “Keep stirring!” (Space) — “One more big STIR!” (Space) — “We made a spiral galaxy!” Then Space for the real one.',
       key: 'Space ×7 for the activity · Space = Andromeda photo · R = back to one star',
       response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a round cloud of stars. Each STIR (~1.9 s): gold swirl arrows and “STIR!”, the cloud turns and the spiral arms wind in a bit more; after the third, “A GALAXY!”. Counts are pretend, not real populations.',
+    },
+  },
+  {
+    id: 'G05',
+    chapter: 'galaxy',
+    scene: 'town',
+    music: true,
+    title: 'A galaxy is like a town',
+    primaryLabel: 'House → street → town → a far-away town’s glow (3 steps), then the Andromeda photo',
+    notes: {
+      say: '“How big is a galaxy? Let’s pretend! Earth is like our HOUSE.” — “The Sun and its planets are like our STREET.” (Space) — “And our whole galaxy, the Milky Way, is like our whole TOWN — so many houses! Every light is like a star.” (Space) — “Have you ever seen the lights of another town far away at night? It just looks like a fuzzy glow. Andromeda is ANOTHER town of stars, far, far away!” (Space) — “Let’s look at that fuzzy glow up close. I took a picture of it!” (Space)',
+      key: 'Space ×3 for the zoom-outs · Space = Andromeda photo · R = back to our house',
+      response: 'Night-time side view. Stage 0: our house, close up, gold ring and a little Earth. Each press zooms out (1.8–2.6 s) and adds a row to the list top-left: street (gold bracket) · whole town, windows twinkle (bracket) · pans across dark hills to another town’s soft oval glow on the horizon, with a line to it. Small note bottom-right: “A pretend picture — real space is MUCH bigger”.',
     },
   },
   {
