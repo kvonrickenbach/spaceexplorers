@@ -531,7 +531,7 @@ try {
     const s0 = await st(page);
     await wait(page, 6000); // nothing moves by itself
     const idle = await st(page);
-    let ok = s0.beat === 'N07' && idle.shapes.phase === 0 && idle.shapes.index === 0 && idle.shapes.count === 3;
+    let ok = s0.beat === 'N07' && idle.shapes.phase === 0 && idle.shapes.index === 0 && idle.shapes.count === 4;
     await key(page, 'Space');
     await repeatKey(page, ' ', 'Space', 8);
     await wait(page, 700);
@@ -584,14 +584,14 @@ try {
     }
     await wait(page, 300);
     const out = await st(page);
-    ok &&= presses === 9 && (out.beat === 'G01' || out.transition !== null);
+    ok &&= presses === 12 && (out.beat === 'G01' || out.transition !== null);
     // Left from the galaxy comes back to the last revealed cloud; arriving again from N05 restarts
     await key(page, 'ArrowRight');
     await wait(page, 300);
     await key(page, 'ArrowLeft');
     await wait(page, 300);
     const back = await st(page);
-    ok &&= back.beat === 'N07' && back.shapes.index === 2 && back.shapes.phase === 2;
+    ok &&= back.beat === 'N07' && back.shapes.index === 3 && back.shapes.phase === 2;
     await key(page, 'ArrowLeft');
     await wait(page, 300);
     await key(page, 'ArrowRight');
@@ -843,7 +843,7 @@ try {
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Naming game: 3 clouds × 3 presses. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Naming game: 4 clouds × 3 presses. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

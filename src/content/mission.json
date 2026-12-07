@@ -90,6 +90,13 @@
       "game": { "choices": ["flower", "fish", "flame"], "answer": "flame", "pose": { "x": 0.5, "y": 0.52, "h": 0.66 },
         "say": "It's the Flaming Star! It looks like fire, but it isn't fire: a very bright star makes the gas glow." }
     },
+    {
+      "id": "game-christmas-tree", "chapterId": "nebula", "file": "christmas-tree.jpg", "role": "game",
+      "title": "Christmas Tree Cluster", "objectName": "Christmas Tree Cluster and Cone Nebula (NGC 2264)", "verified": false, "credit": "",
+      "alt": "A triangle of young blue stars in glowing red gas, like a Christmas tree",
+      "game": { "choices": ["cat", "tree", "bird"], "answer": "tree", "pose": { "x": 0.5, "y": 0.5, "h": 0.7 },
+        "say": "It's the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone." }
+    },
     { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
     { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },
     { "id": "exposure-single", "chapterId": "camera", "file": "exposure-single.jpg", "role": "exposure", "stage": 1, "title": "One picture", "credit": "", "alt": "A single short exposure" },

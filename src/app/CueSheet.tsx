@@ -64,10 +64,10 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     ],
   },
   {
-    heading: 'Cloud names · What is it named after? (3 clouds)',
+    heading: 'Cloud names · What is it named after? (4 clouds)',
     rows: [
       ['SPACE', '“What do you see?” → three picture cards. 1 2 3 = a child’s guess (wrong only wiggles).'],
-      ['SPACE', 'Answer flies onto the cloud + name (a right guess does this too). Horsehead: dark dust · Elephant’s Trunk: “make a trunk!” · Flaming Star: not fire, a bright star.'],
+      ['SPACE', 'Answer flies onto the cloud + name (a right guess does this too). Horsehead: dark dust · Elephant’s Trunk: “make a trunk!” · Flaming Star: not fire · Christmas Tree: young stars are the lights.'],
       ['SPACE', 'Next cloud. After the last: “Let’s find a whole family of stars!”'],
     ],
   },

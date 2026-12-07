@@ -27,7 +27,7 @@ The teacher's laptop needs **none** of this: unzip the release and double-click
    (`moon.jpg`, `sun.jpg` — taken through a solar filter; also used as the Sun in the comet
    scene — `comet.jpg`, `nebula-1.jpg`, `galaxy-1.jpg`, optional extras
    `galaxy-2.jpg`; for the cloud-names game `horsehead.jpg`, `elephant-trunk.jpg`,
-   `flaming-star.jpg` — after adding them, the outline's position on each photo is set by
+   `flaming-star.jpg`, `christmas-tree.jpg` — after adding them, the outline's position on each photo is set by
    `game.pose` in `mission.json`; and for the Space Camera the matched set
    `exposure-single.jpg`, `exposure-stack.jpg`, `exposure-final.jpg` of the same target and crop). Optimised copies
    ~2000–4000 px long edge; keep the originals elsewhere.

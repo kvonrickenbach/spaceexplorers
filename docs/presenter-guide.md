@@ -1,6 +1,6 @@
 # Presenter guide — MKA Junior K Blue Space Explorers
 
-Matches build 0.7.0 (complete route with the Sun and the cloud-names game). Printable two-page version: `docs/presenter-cue-sheet.pdf`
+Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
 ## Before the children arrive
@@ -68,12 +68,12 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” | Space-cloud photo (suggested: your Rosette). |
 | Space | “Some space clouds have names because of what they look like. Let’s play a guessing game!” | Into the cloud-names game. |
 
-### Cloud names · What is it named after? (3 clouds)
+### Cloud names · What is it named after? (4 clouds)
 For each cloud: photo → choices → answer. Nothing moves by itself.
 
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Astronomers named this cloud after something it looks like. What do you see?” | Your nebula photo, large. Three small dots top-right show which cloud of three. |
+| — | “Astronomers named this cloud after something it looks like. What do you see?” | Your nebula photo, large. Small dots top-right show which cloud of four. |
 | Space | “Is it named after a … a … or a …? Point to your guess!” | Three picture cards slide up under the photo, numbered 1 2 3. |
 | 1 / 2 / 3 (optional) | Press the number a child chose. | Wrong: that card gives a little wiggle and dims, and you keep guessing (no buzzer). Right: same as Space below. |
 | Space | Say the answer line (below). | The right picture flies from its card onto the cloud, becomes a glowing outline, and the name appears in big letters. |
@@ -83,6 +83,7 @@ Answer lines:
 - **Horsehead:** “It’s called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.” (choices: rabbit, horse, fish)
 - **Elephant’s Trunk:** “It’s the Elephant’s Trunk! Can you make a trunk with your arm? New stars are being born inside it.” (choices: elephant, bird, cat)
 - **Flaming Star:** “It’s the Flaming Star! It looks like fire, but it isn’t fire — a very bright star makes the gas glow.” (choices: flower, fish, fire)
+- **Christmas Tree:** “It’s the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone.” (choices: cat, tree, bird)
 
 Then: “Let’s find a whole family of stars!” R starts the game again from the first cloud; → skips to the galaxy.
 

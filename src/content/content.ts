@@ -28,7 +28,7 @@ export interface PhotoEntry {
   game?: GameSpec;
 }
 
-export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
+export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'tree' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
 
 export interface GameSpec {
   /** Three pictures shown as choices; `answer` is one of them. */

@@ -29,6 +29,11 @@ const PARTS: Record<ShapeKind, Part[]> = {
   flame: [
     svg('M50 2 C58 22 78 32 78 60 C78 82 66 98 50 98 C34 98 22 82 22 62 C22 48 30 40 34 28 C38 40 42 44 47 46 C45 32 45 18 50 2 Z'),
   ],
+  tree: [
+    svg('M50 8 L70 36 L60 36 L78 60 L64 60 L86 86 L14 86 L36 60 L22 60 L40 36 L30 36 Z'),
+    svg('M44 84 L56 84 L56 98 L44 98 Z'),
+    svg('M50 0 L53 6 L59 6 L54 10 L56 16 L50 12 L44 16 L46 10 L41 6 L47 6 Z'),
+  ],
   fish: [ell(44, 50, 34, 20), svg('M74 50 L98 30 L98 70 Z')],
   cat: [ell(50, 58, 32, 30), svg('M22 44 L26 8 L46 30 Z'), svg('M78 44 L74 8 L54 30 Z')],
   rabbit: [ell(50, 70, 26, 24), ell(38, 28, 8, 26, -0.15), ell(62, 28, 8, 26, 0.15)],
@@ -50,6 +55,7 @@ export const SHAPE_WORD: Record<ShapeKind, string> = {
   horse: 'horse',
   elephant: 'elephant',
   flame: 'fire',
+  tree: 'Christmas tree',
   fish: 'fish',
   cat: 'cat',
   rabbit: 'rabbit',
@@ -182,7 +188,7 @@ export function gamePlaceholder(photo: ResolvedPhoto): HTMLCanvasElement {
   ctx.fillRect(0, 0, W, H);
   const g = photo.game!;
   const rnd = mulberry32(photo.id.length * 977 + 13);
-  const glowRGB = g.answer === 'flame' ? ['214,70,60', '120,150,230', '235,120,90'] : ['200,50,70', '230,90,110', '160,40,90'];
+  const glowRGB = g.answer === 'flame' || g.answer === 'tree' ? ['214,70,60', '120,150,230', '235,120,90'] : ['200,50,70', '230,90,110', '160,40,90'];
   for (let i = 0; i < 70; i++) {
     const x = W * (0.15 + rnd() * 0.7);
     const y = H * (0.1 + rnd() * 0.8);
@@ -203,7 +209,22 @@ export function gamePlaceholder(photo: ResolvedPhoto): HTMLCanvasElement {
   const pose = poseOnPhoto(photo, { x: 0, y: 0, w: W, h: H });
   ctx.save();
   ctx.filter = 'blur(10px)';
-  if (g.answer === 'flame') {
+  if (g.answer === 'tree') {
+    // a faint triangle of young blue-white stars in a red glow
+    fillShape(ctx, 'tree', pose, 'rgba(230,90,90,0.35)');
+    ctx.filter = 'none';
+    const pr = mulberry32(31);
+    for (let i = 0; i < 46; i++) {
+      const t = pr();
+      const y = pose.y - pose.size * 0.4 + t * pose.size * 0.8;
+      const half = pose.size * 0.34 * t;
+      const x = pose.x + (pr() * 2 - 1) * half;
+      ctx.fillStyle = `rgba(210,225,255,${0.6 + pr() * 0.4})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 2 + pr() * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (g.answer === 'flame') {
     fillShape(ctx, 'flame', pose, 'rgba(240,110,80,0.55)');
     fillShape(ctx, 'flame', { ...pose, size: pose.size * 0.6, y: pose.y + pose.size * 0.12 }, 'rgba(255,200,150,0.5)');
   } else {
