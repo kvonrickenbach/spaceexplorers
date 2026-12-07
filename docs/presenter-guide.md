@@ -75,14 +75,14 @@ For each cloud: photo → choices → answer. Nothing moves by itself.
 |---|---|---|
 | — | “Astronomers named this cloud after something it looks like. What do you see?” | Your nebula photo, large. Small dots top-right show which cloud of four. |
 | Space | “Is it named after a … a … or a …? Point to your guess!” | Three picture cards slide up under the photo, numbered 1 2 3. |
-| 1 / 2 / 3 (optional) | Press the number a child chose. | Wrong: that card gives a little wiggle and dims, and you keep guessing (no buzzer). Right: same as Space below. |
+| 1 / 2 / 3 (optional) | Press the number a child chose. | Wrong: that picture flies onto the cloud as a gold outline so everyone can see it doesn’t fit, “Try again!” shows, then it flies back and its card dims (no buzzer). Keys wait about 2 seconds until it is back. Right: same as Space below. |
 | Space | Say the answer line (below). | The right picture flies from its card onto the cloud, becomes a glowing outline, and the name appears in big letters. |
 | Space | “Here’s another cloud!” | Next photo. After the last cloud, Space flies to the galaxy. |
 
 Answer lines:
 - **Horsehead:** “It’s called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.” (choices: rabbit, horse, fish)
-- **Elephant’s Trunk:** “It’s the Elephant’s Trunk! Can you make a trunk with your arm? New stars are being born inside it.” (choices: elephant, bird, cat)
-- **Flaming Star:** “It’s the Flaming Star! It looks like fire, but it isn’t fire — a very bright star makes the gas glow.” (choices: flower, fish, fire)
+- **Jellyfish:** “It’s the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind.” (choices: flower, cat, jellyfish)
+- **Eagle:** “It’s the Eagle! Spread your wings! The tall dark towers in the middle are called the Pillars of Creation. New stars are being born inside them.” (choices: eagle, fish, rabbit)
 - **Christmas Tree:** “It’s the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone.” (choices: cat, tree, bird)
 
 Then: “Let’s find a whole family of stars!” R starts the game again from the first cloud; → skips to the galaxy.
@@ -148,7 +148,7 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
   Only call the photo a place where stars are born once the object is verified. Colours may
   come from special filters.
 - Cloud names: the names describe what people thought the shapes looked like; the outline
-  is our drawing laid over the photo, not something in space. The Flaming Star is not on fire.
+  is our drawing laid over the photo, not something in space.
 - Galaxy: the numbers of stars on screen are pretend, not real counts. The photo is another
   galaxy, not the Milky Way seen from outside.
 - Camera: the in-between frames are pretend unless your real exposures are supplied; stacking

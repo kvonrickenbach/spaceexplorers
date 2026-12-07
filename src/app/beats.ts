@@ -204,8 +204,8 @@ export const BEATS: Beat[] = [
     primaryLabel: 'Photo → 3 choices → answer, for each cloud; then fly to the galaxy',
     notes: {
       say: '“Astronomers give some space clouds names because of what they look like. Look at this cloud — what do you see?” (Space) — “Is it named after a … a … or a …? Point to your guess!” (press 1, 2 or 3 for a child’s guess, or Space to show the answer) — then read the answer line. Next Space: the next cloud.',
-      key: 'Space = choices / answer / next cloud · 1 2 3 = a guess (wrong only wiggles) · R = back to the first cloud · → = skip to the galaxy',
-      response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Elephant’s Trunk: “Make a trunk with your arm! New stars are being born inside it.” Flaming Star: “It looks like fire, but it isn’t fire — a very bright star makes the gas glow.”',
+      key: 'Space = choices / answer / next cloud · 1 2 3 = a guess (wrong: tried on the cloud, “Try again!”) · R = back to the first cloud · → = skip to the galaxy',
+      response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. A wrong guess: that picture flies onto the cloud as a gold outline, “Try again!”, and flies back. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Jellyfish: “Wiggle like a jellyfish! A giant star went BOOM long ago.” Eagle: “Spread your wings! The tall towers are the Pillars of Creation.” Christmas Tree: “Young stars are the lights; the pointy tip is the Cone.”',
     },
   },
   {

@@ -7,8 +7,8 @@
       "file": "moon.jpg",
       "role": "hero",
       "title": "The Moon",
-      "objectName": "",
-      "verified": false,
+      "objectName": "The Moon",
+      "verified": true,
       "credit": "",
       "prompt": "Can you find a big crater? A little crater?",
       "notes": "Ask children to point. Don't name craters unless verified.",
@@ -22,7 +22,7 @@
       "role": "hero",
       "title": "Our Sun",
       "objectName": "The Sun (photographed through a solar filter)",
-      "verified": false,
+      "verified": true,
       "credit": "",
       "prompt": "Can you count the sunspots?",
       "notes": "Only ever photographed through a proper solar filter. Never look at the Sun.",
@@ -38,8 +38,8 @@
       "objectName": "",
       "verified": false,
       "credit": "",
-      "prompt": "Can you see its tail?",
-      "alt": "A photograph of a comet with a tail",
+      "prompt": "Can you see its fuzzy green glow?",
+      "alt": "A photograph of a fuzzy green comet among the stars",
       "hotspots": []
     },
     {
@@ -48,8 +48,8 @@
       "file": "nebula-1.jpg",
       "role": "hero",
       "title": "A Space Cloud",
-      "objectName": "",
-      "verified": false,
+      "objectName": "Rosette Nebula (NGC 2237)",
+      "verified": true,
       "credit": "",
       "prompt": "What colors can you see?",
       "notes": "Must be a verified star-forming region before it is called a place where stars are born.",
@@ -62,8 +62,8 @@
       "file": "galaxy-1.jpg",
       "role": "hero",
       "title": "A Galaxy",
-      "objectName": "",
-      "verified": false,
+      "objectName": "Andromeda Galaxy (M31), with its two small companion galaxies",
+      "verified": true,
       "credit": "",
       "prompt": "Can you trace its shape in the air?",
       "alt": "A photograph of a galaxy",
@@ -71,36 +71,36 @@
     },
     {
       "id": "game-horsehead", "chapterId": "nebula", "file": "horsehead.jpg", "role": "game",
-      "title": "Horsehead Nebula", "objectName": "Horsehead Nebula (Barnard 33)", "verified": false, "credit": "",
+      "title": "Horsehead Nebula", "objectName": "Horsehead Nebula (Barnard 33)", "verified": true, "credit": "",
       "alt": "A dark cloud shaped like a horse's head against glowing red gas",
-      "game": { "choices": ["rabbit", "horse", "fish"], "answer": "horse", "pose": { "x": 0.55, "y": 0.5, "h": 0.55 },
+      "game": { "choices": ["rabbit", "horse", "fish"], "answer": "horse", "pose": { "x": 0.505, "y": 0.465, "h": 0.24, "rot": 0.06 },
         "say": "It's called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it." }
     },
     {
-      "id": "game-elephant", "chapterId": "nebula", "file": "elephant-trunk.jpg", "role": "game",
-      "title": "Elephant's Trunk Nebula", "objectName": "Elephant's Trunk Nebula (in IC 1396)", "verified": false, "credit": "",
-      "alt": "A long dark trunk-shaped cloud with a bright edge",
-      "game": { "choices": ["elephant", "bird", "cat"], "answer": "elephant", "pose": { "x": 0.5, "y": 0.5, "h": 0.62, "rot": 0.15 },
-        "say": "It's the Elephant's Trunk! Can you make a trunk with your arm? New stars are being born inside it." }
+      "id": "game-jellyfish", "chapterId": "nebula", "file": "jellyfish.jpg", "role": "game",
+      "title": "Jellyfish Nebula", "objectName": "Jellyfish Nebula (IC 443)", "verified": true, "credit": "",
+      "alt": "A round orange cloud with wispy strands trailing away, like a jellyfish",
+      "game": { "choices": ["flower", "cat", "jellyfish"], "answer": "jellyfish", "pose": { "x": 0.6, "y": 0.52, "h": 0.6, "rot": -1.0 },
+        "say": "It's the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind." }
     },
     {
-      "id": "game-flaming-star", "chapterId": "nebula", "file": "flaming-star.jpg", "role": "game",
-      "title": "Flaming Star Nebula", "objectName": "Flaming Star Nebula (IC 405)", "verified": false, "credit": "",
-      "alt": "Red and blue glowing wisps that look like flames",
-      "game": { "choices": ["flower", "fish", "flame"], "answer": "flame", "pose": { "x": 0.5, "y": 0.52, "h": 0.66 },
-        "say": "It's the Flaming Star! It looks like fire, but it isn't fire: a very bright star makes the gas glow." }
+      "id": "game-eagle", "chapterId": "nebula", "file": "eagle.jpg", "role": "game",
+      "title": "Eagle Nebula", "objectName": "Eagle Nebula (M16)", "verified": true, "credit": "",
+      "alt": "A glowing blue and gold cloud with tall dark towers, shaped like an eagle",
+      "game": { "choices": ["eagle", "fish", "rabbit"], "answer": "eagle", "pose": { "x": 0.48, "y": 0.6, "h": 0.6 },
+        "say": "It's the Eagle! Spread your wings! The tall dark towers in the middle are called the Pillars of Creation. New stars are being born inside them." }
     },
     {
       "id": "game-christmas-tree", "chapterId": "nebula", "file": "christmas-tree.jpg", "role": "game",
-      "title": "Christmas Tree Cluster", "objectName": "Christmas Tree Cluster and Cone Nebula (NGC 2264)", "verified": false, "credit": "",
-      "alt": "A triangle of young blue stars in glowing red gas, like a Christmas tree",
-      "game": { "choices": ["cat", "tree", "bird"], "answer": "tree", "pose": { "x": 0.5, "y": 0.5, "h": 0.7 },
+      "title": "Christmas Tree Cluster", "objectName": "Christmas Tree Cluster and Cone Nebula (NGC 2264)", "verified": true, "credit": "",
+      "alt": "A triangle of young blue stars in glowing gold gas, like a Christmas tree",
+      "game": { "choices": ["cat", "tree", "bird"], "answer": "tree", "pose": { "x": 0.5, "y": 0.45, "h": 0.6 },
         "say": "It's the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone." }
     },
     { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
     { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },
-    { "id": "exposure-single", "chapterId": "camera", "file": "exposure-single.jpg", "role": "exposure", "stage": 1, "title": "One picture", "credit": "", "alt": "A single short exposure" },
+    { "id": "exposure-single", "chapterId": "camera", "file": "exposure-single.jpg", "role": "exposure", "stage": 1, "title": "One picture", "objectName": "Orion Nebula (M42)", "credit": "", "alt": "A single short exposure" },
     { "id": "exposure-stack", "chapterId": "camera", "file": "exposure-stack.jpg", "role": "exposure", "stage": 2, "title": "Many pictures together", "credit": "", "alt": "A stack of exposures" },
-    { "id": "exposure-final", "chapterId": "camera", "file": "exposure-final.jpg", "role": "exposure", "stage": 3, "title": "Finished picture", "credit": "", "alt": "The finished processed photograph" }
+    { "id": "exposure-final", "chapterId": "camera", "file": "exposure-final.jpg", "role": "exposure", "stage": 3, "title": "Finished picture", "objectName": "Orion Nebula (M42)", "credit": "", "alt": "The finished processed photograph" }
   ]
 }

@@ -28,7 +28,7 @@ export interface PhotoEntry {
   game?: GameSpec;
 }
 
-export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'tree' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
+export type ShapeKind = 'horse' | 'elephant' | 'flame' | 'tree' | 'jellyfish' | 'eagle' | 'fish' | 'cat' | 'rabbit' | 'bird' | 'flower';
 
 export interface GameSpec {
   /** Three pictures shown as choices; `answer` is one of them. */
@@ -92,13 +92,16 @@ export function heroFor(chapter: ChapterId): ResolvedPhoto | undefined {
 
 /**
  * Space Camera assets. 'matched' only when single, stack and final exposures of the
- * same field are all supplied; otherwise the pretend fallback is used (visibly
+ * same field are all supplied. 'partial' when the single and final are real but the
+ * middle (stacked) frame is missing: that one frame is a visibly labelled illustration
+ * (the finished photo dimmed). Otherwise the pretend fallback is used (visibly
  * labelled) and the finished photo is the first available of exposure-final,
  * galaxy hero, nebula hero — shown unchanged.
  */
-export function cameraMode(): 'matched' | 'pretend' {
-  const ids = ['exposure-single', 'exposure-stack', 'exposure-final'];
-  return ids.every((id) => photoById(id)?.src) ? 'matched' : 'pretend';
+export function cameraMode(): 'matched' | 'partial' | 'pretend' {
+  const has = (id: string) => !!photoById(id)?.src;
+  if (has('exposure-single') && has('exposure-final')) return has('exposure-stack') ? 'matched' : 'partial';
+  return 'pretend';
 }
 
 export function cameraFinalPhoto(): ResolvedPhoto | undefined {

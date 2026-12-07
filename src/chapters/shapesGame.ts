@@ -6,14 +6,18 @@ export const GAME_CHOICES_MS = 500;
 export const GAME_REVEAL_MS = 1800;
 export const GAME_NEXT_MS = 600;
 export const GAME_WIGGLE_MS = 450;
+/** a wrong guess: its picture flies onto the cloud, doesn't fit, "Try again!", flies home */
+export const GAME_TRY_MS = 2400;
 
 /**
  * "What is this cloud named after?" For each nebula photo:
  *   phase 0  the photo alone ("What do you see?")
  *   phase 1  three picture choices appear (keys 1/2/3 = a child's guess)
  *   phase 2  the answer flies from its card onto the photo and its name appears
- * Space always moves on (photo → choices → reveal → next photo); a wrong 1/2/3 only
- * wiggles that card. Nothing advances by itself. After the last reveal Space leaves.
+ * Space always moves on (photo → choices → reveal → next photo). A wrong 1/2/3 flies
+ * that picture onto the cloud too, shows "Try again!", then sends it home and dims its
+ * card; input waits until it is back. Nothing advances by itself. After the last reveal
+ * Space leaves.
  */
 export class ShapeGameActivity {
   index = 0;
@@ -23,6 +27,8 @@ export class ShapeGameActivity {
   wrong = new Map<number, number>();
   /** whether the reveal came from a correct guess (true) or from Space (false) */
   guessed = false;
+  /** the wrong guess currently being tried on the cloud */
+  trying: { slot: number; at: number } | null = null;
   private clock: SceneClock;
 
   constructor(clock: SceneClock) {
@@ -48,10 +54,19 @@ export class ShapeGameActivity {
     this.phaseStart = -1e9;
     this.wrong.clear();
     this.guessed = false;
+    this.trying = null;
   }
 
   settle() {
     this.phaseStart = -1e9;
+    this.trying = null;
+  }
+
+  /** 0..1 through the current wrong-guess try, or -1 when none is running */
+  tryProgress() {
+    if (!this.trying) return -1;
+    const t = (this.clock.now - this.trying.at) / GAME_TRY_MS;
+    return t < 0 ? 0 : t >= 1 ? -1 : t;
   }
 
   duration() {
@@ -64,6 +79,7 @@ export class ShapeGameActivity {
   }
 
   isBusy() {
+    if (this.trying && this.clock.now < this.trying.at + GAME_TRY_MS) return true;
     return this.clock.now < this.phaseStart + this.duration();
   }
 
@@ -93,6 +109,7 @@ export class ShapeGameActivity {
       this.index++;
       this.wrong.clear();
       this.guessed = false;
+      this.trying = null;
       this.go(0);
       return true;
     }
@@ -103,6 +120,9 @@ export class ShapeGameActivity {
   guess(slot: number) {
     if (this.phase !== 1 || this.isBusy() || slot < 0 || slot > 2) return;
     if (slot === this.answerSlot()) this.reveal(true);
-    else this.wrong.set(slot, this.clock.now);
+    else if (!this.wrong.has(slot)) {
+      this.wrong.set(slot, this.clock.now);
+      this.trying = { slot, at: this.clock.now };
+    }
   }
 }

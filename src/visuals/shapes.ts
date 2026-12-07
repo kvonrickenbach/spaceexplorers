@@ -34,6 +34,16 @@ const PARTS: Record<ShapeKind, Part[]> = {
     svg('M44 84 L56 84 L56 98 L44 98 Z'),
     svg('M50 0 L53 6 L59 6 L54 10 L56 16 L50 12 L44 16 L46 10 L41 6 L47 6 Z'),
   ],
+  jellyfish: [
+    svg('M12 52 C12 22 30 6 50 6 C70 6 88 22 88 52 C82 57 76 50 70 56 C64 50 56 57 50 52 C44 57 36 50 30 56 C24 50 18 57 12 52 Z'),
+    ...[22, 39, 56, 72].map((x) => svg(`M${x} 50 C${x - 7} 64 ${x + 7} 78 ${x} 98 L${x + 6} 98 C${x + 13} 78 ${x - 1} 64 ${x + 6} 50 Z`)),
+  ],
+  eagle: [
+    svg(
+      'M50 8 C56 8 59 13 58 19 C66 22 72 26 80 22 C88 18 94 12 99 10 C96 22 92 30 84 36 C90 36 94 34 97 33 C92 42 84 46 74 47 C80 48 84 48 87 47 C80 55 70 56 62 54 C62 66 64 76 70 88 L58 84 L50 96 L42 84 L30 88 C36 76 38 66 38 54 C30 56 20 55 13 47 C16 48 20 48 26 47 C16 46 8 42 3 33 C6 34 10 36 16 36 C8 30 4 22 1 10 C6 12 12 18 20 22 C28 26 34 22 42 19 C41 13 44 8 50 8 Z',
+    ),
+    svg('M56 13 L66 17 L57 21 Z'),
+  ],
   fish: [ell(44, 50, 34, 20), svg('M74 50 L98 30 L98 70 Z')],
   cat: [ell(50, 58, 32, 30), svg('M22 44 L26 8 L46 30 Z'), svg('M78 44 L74 8 L54 30 Z')],
   rabbit: [ell(50, 70, 26, 24), ell(38, 28, 8, 26, -0.15), ell(62, 28, 8, 26, 0.15)],
@@ -56,6 +66,8 @@ export const SHAPE_WORD: Record<ShapeKind, string> = {
   elephant: 'elephant',
   flame: 'fire',
   tree: 'Christmas tree',
+  jellyfish: 'jellyfish',
+  eagle: 'eagle',
   fish: 'fish',
   cat: 'cat',
   rabbit: 'rabbit',
@@ -142,15 +154,16 @@ export function fillShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pose: 
 }
 
 /** Glowing outline of the whole silhouette, laid over the real photo. `lineWidth` in screen pixels. */
-export function outlineShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pose: ShapePose, lineWidth: number) {
+export function outlineShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pose: ShapePose, lineWidth: number, warm = false) {
+  const ink = warm ? 'rgba(255,226,170,1)' : 'rgba(214,248,255,1)';
   ctx.save();
-  ctx.shadowColor = 'rgba(120,220,255,0.9)';
+  ctx.shadowColor = warm ? 'rgba(233,160,80,0.9)' : 'rgba(120,220,255,0.9)';
   ctx.shadowBlur = lineWidth * 3;
   viaLayer(ctx, pose, lineWidth * 2, (c, k) => {
     const all = paths(kind);
     c.lineJoin = 'round';
     c.lineCap = 'round';
-    c.strokeStyle = 'rgba(214,248,255,1)';
+    c.strokeStyle = ink;
     c.lineWidth = (lineWidth * 2) / k;
     for (const p of all) c.stroke(p);
     // keep only the outer half of the stroke: the union's interior is cut away
@@ -159,7 +172,7 @@ export function outlineShape(ctx: CanvasRenderingContext2D, kind: ShapeKind, pos
     const e = EYE[kind];
     if (e) {
       c.globalCompositeOperation = 'source-over';
-      c.fillStyle = 'rgba(214,248,255,1)';
+      c.fillStyle = ink;
       c.beginPath();
       c.arc(e[0], e[1], Math.max(e[2], (lineWidth * 0.9) / k), 0, Math.PI * 2);
       c.fill();

@@ -670,7 +670,12 @@ function drawCameraFrame(v: View, k: number, box: { x: number; y: number; w: num
   let src: string | null = null;
   let bright = 1;
   let gr = 0;
-  if (mode === 'matched') {
+  if (mode === 'partial') {
+    if (k === 1) src = srcOf(photoById('exposure-single'));
+    else if (k >= 2) src = srcOf(photoById('exposure-final'));
+    if (k === 2) bright = PRETEND[2].bright;
+    gr = k === 0 || k === 2 ? PRETEND[k].grain : 0;
+  } else if (mode === 'matched') {
     if (k === 1) src = srcOf(photoById('exposure-single'));
     else if (k === 2) src = srcOf(photoById('exposure-stack'));
     else if (k >= 3) src = srcOf(photoById('exposure-final'));
@@ -751,7 +756,7 @@ export function drawCamera(v: View) {
   }
   // honest labelling
   const mode = cameraMode();
-  if (mode === 'pretend') smallLabel(v, 'Pretend exposure — illustration', box.x + box.w, box.y - S * 0.04, 'right');
+  if (mode === 'pretend' || (mode === 'partial' && k === 2)) smallLabel(v, mode === 'partial' ? 'Many pictures together — illustration' : 'Pretend exposure — illustration', box.x + box.w, box.y - S * 0.04, 'right');
   else if (k > 0) {
     const p = photoById(k === 1 ? 'exposure-single' : k === 2 ? 'exposure-stack' : 'exposure-final');
     if (p?.title) smallLabel(v, p.title, box.x + box.w, box.y - S * 0.04, 'right');

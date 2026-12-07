@@ -393,7 +393,11 @@ try {
       tech: /src\/assets|mission\.json|rebuild|Missing hero/i.test(document.body.innerText),
       broken: [...document.images].some((i) => i.complete && i.naturalWidth === 0),
     }));
-    record('A08', 'Missing photos/audio: actionable setup warning, labelled fallback, no audience errors', /Missing hero photo/.test(pre) && /placeholder synth or silence/.test(pre) && aud.label?.startsWith('Placeholder') && !aud.tech && !aud.broken, `setup lists missing heroes with file paths; audience shows "${aud.label}"; technical text on audience screen=${aud.tech}; broken images=${aud.broken}. Corrupt-file case: see tests/corrupt-assets note in STATUS.`);
+    // With the presenter's photos supplied, the comet hero is present, so the audience must see the real photo;
+    // without them it must see a labelled placeholder. Audio is still placeholder either way.
+    const heroMissing = /Missing hero photo/.test(pre);
+    const labelOk = heroMissing ? aud.label?.startsWith('Placeholder') : aud.label?.startsWith('Real photograph');
+    record('A08', 'Missing photos/audio: actionable setup warning, labelled fallback, no audience errors', /placeholder synth or silence/.test(pre) && labelOk && !aud.tech && !aud.broken, `missing hero photos listed=${heroMissing}; audio warning shown; comet photo label "${aud.label}"; technical text on audience screen=${aud.tech}; broken images=${aud.broken}. Placeholder-photo path is only exercised when photos are absent. Corrupt-file case: see tests/corrupt-assets note in STATUS.`);
     await ctx.close();
   }
 
@@ -537,11 +541,19 @@ try {
     await wait(page, 700);
     const ch = await st(page);
     ok &&= ch.shapes.phase === 1;
-    // wrong guesses only wiggle; the right number reveals
+    // a wrong guess flies onto the cloud ("Try again!") and back; other keys wait; the right number reveals
     await key(page, '1');
     await wait(page, 100);
+    await key(page, '3'); // ignored while the wrong picture is away
+    await key(page, 'Space'); // also ignored
+    await wait(page, 900);
+    const tr = await st(page);
+    await page.screenshot({ path: join(OUT, 'c08-try-again.png') });
+    ok &&= tr.shapes.phase === 1 && tr.shapes.busy && tr.shapes.wrong.length === 1;
+    await page.waitForFunction(() => !window.__lse.state().shapes.busy, null, { timeout: 5000 });
     await key(page, '3');
     await wait(page, 100);
+    await page.waitForFunction(() => !window.__lse.state().shapes.busy, null, { timeout: 5000 });
     const wr = await st(page);
     ok &&= wr.shapes.phase === 1 && wr.shapes.wrong.length === 2;
     await key(page, '2');
@@ -598,7 +610,7 @@ try {
     await wait(page, 900);
     const again = await st(page);
     ok &&= again.beat === 'N07' && again.shapes.index === 0 && again.shapes.phase === 0;
-    record('C08', 'Cloud-names game: photo → 3 choices → answer flies on; wrong guesses only wiggle; Space always moves on', ok, `arrived ${s0.beat}, 6 s idle → photo ${idle.shapes.index + 1} phase ${idle.shapes.phase} (${idle.shapes.count} clouds); Space + 8 repeats → choices (phase ${ch.shapes.phase}); keys 1 and 3 (wrong) → still choosing, ${wr.shapes.wrong.length} cards wiggled; key 2 → reveal (guessed=${rv.shapes.guessed}); Space during reveal ignored (photo ${lock.shapes.index + 1}); Space alone reveals photo 2 (guessed=${sp.shapes.guessed}); R → photo ${rr.shapes.index + 1} phase ${rr.shapes.phase}, effects ${ra.activeEffects}; full play-through ${presses} presses then → ${out.beat}; Left from galaxy → photo ${back.shapes.index + 1} revealed; re-entry from N05 restarts at photo ${again.shapes.index + 1}. Canvas ${box.w}×${box.h}.`);
+    record('C08', 'Cloud-names game: photo → 3 choices → answer flies on; a wrong guess is tried on the cloud ("Try again!") and returns; Space moves on', ok, `arrived ${s0.beat}, 6 s idle → photo ${idle.shapes.index + 1} phase ${idle.shapes.phase} (${idle.shapes.count} clouds); Space + 8 repeats → choices (phase ${ch.shapes.phase}); key 1 (wrong) → tried on the cloud, keys ignored meanwhile (busy=${tr.shapes.busy}, wrong=${tr.shapes.wrong.length}); then key 3 (wrong) → still choosing, ${wr.shapes.wrong.length} cards dimmed; key 2 → reveal (guessed=${rv.shapes.guessed}); Space during reveal ignored (photo ${lock.shapes.index + 1}); Space alone reveals photo 2 (guessed=${sp.shapes.guessed}); R → photo ${rr.shapes.index + 1} phase ${rr.shapes.phase}, effects ${ra.activeEffects}; full play-through ${presses} presses then → ${out.beat}; Left from galaxy → photo ${back.shapes.index + 1} revealed; re-entry from N05 restarts at photo ${again.shapes.index + 1}. Canvas ${box.w}×${box.h}.`);
     await ctx.close();
   }
 
@@ -756,7 +768,7 @@ try {
     const skipP = await st(page);
     const timing = at47.camera.exposing && at47.camera.stage === 0 && !at53.camera.exposing && at53.camera.stage === 1;
     const ok = timing && a1.lastEffect === 'camera-complete' && fin.beat === 'E04' && (filt === 'none' || filt === '') && skipR.beat === 'E04' && skipP.beat === 'E04' && skipR.pendingTasks === 0;
-    record('C04', 'Camera: 5 s exposure from the press, click at end, labelled pretend fallback, final unchanged, skip works', ok, `mode=${mode} (no matched frames supplied → "Pretend exposure — illustration" label on screen); at 4.7 s exposing=${at47.camera.exposing}, at 5.3 s stage=${at53.camera.stage} with ${a1.lastEffect}; after 3 exposures → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; Right mid-exposure → ${skipR.beat} (pending timers ${skipR.pendingTasks}); P → ${skipP.beat}. Matched-frame crop check needs real exposure files (not supplied).`);
+    record('C04', 'Camera: 5 s exposure from the press, click at end, labelled pretend fallback, final unchanged, skip works', ok, `mode=${mode} (partial = real single + finished frames, middle frame labelled "Many pictures together — illustration"; pretend = all frames illustrated); at 4.7 s exposing=${at47.camera.exposing}, at 5.3 s stage=${at53.camera.stage} with ${a1.lastEffect}; after 3 exposures → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; Right mid-exposure → ${skipR.beat} (pending timers ${skipR.pendingTasks}); P → ${skipP.beat}. Middle stacked frame not supplied.`);
     await ctx.close();
   }
 

@@ -1,4 +1,4 @@
-import { GAME_WIGGLE_MS } from '../chapters/shapesGame';
+import { GAME_TRY_MS, GAME_WIGGLE_MS } from '../chapters/shapesGame';
 import type { ResolvedPhoto } from '../content/content';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, lerp } from './rng';
@@ -101,10 +101,13 @@ export function drawShapesScene(v: View) {
       const wrongAt = a.wrong.get(i);
       let alpha = 1;
       let rot = 0;
-      if (wrongAt !== undefined) {
-        const e = (now - wrongAt) / GAME_WIGGLE_MS;
+      // the wrong picture is away on the cloud until ~88 % of the try; then the card wiggles and dims
+      const home = wrongAt === undefined ? 0 : wrongAt + GAME_TRY_MS * 0.88;
+      const away = wrongAt !== undefined && now < home;
+      if (wrongAt !== undefined && !away) {
+        const e = (now - home) / GAME_WIGGLE_MS;
         if (e < 1) rot = Math.sin(e * Math.PI * 4) * 0.09 * (1 - e);
-        alpha = 0.45;
+        alpha = lerp(1, 0.45, clamp(e));
       }
       if (a.phase === 2 && i !== ans) alpha = Math.min(alpha, lerp(1, 0.35, smooth(0, 0.4, p)));
       ctx.save();
@@ -126,7 +129,7 @@ export function drawShapesScene(v: View) {
       ctx.stroke();
       ctx.shadowBlur = 0;
       // the answer's own picture has flown onto the photo; leave a faint ghost
-      const ghost = right ? 1 - 0.75 * smooth(0, 0.25, p) : 1;
+      const ghost = right ? 1 - 0.75 * smooth(0, 0.25, p) : away ? 0.25 : 1;
       ctx.globalAlpha *= ghost;
       fillShape(ctx, g.choices[i], { x: c.w / 2, y: c.h * 0.54, size: c.icon }, '#F4E8D0', '#1B2338');
       ctx.globalAlpha /= ghost;
@@ -143,6 +146,56 @@ export function drawShapesScene(v: View) {
       ctx.fillText(String(i + 1), r * 1.3, r * 1.36);
       ctx.restore();
     });
+  }
+
+  // a wrong guess: its picture flies to where the real shape is, glows warm, "Try again!", flies home
+  const tp = a.tryProgress();
+  if (a.phase === 1 && a.trying && tp >= 0) {
+    const kind = g.choices[a.trying.slot];
+    const c = cards[a.trying.slot];
+    const from: ShapePose = { x: c.x + c.w / 2, y: c.y + c.h * 0.54, size: c.icon, rot: 0, flip: false };
+    const target = poseOnPhoto(item, box);
+    const to: ShapePose = { x: target.x, y: target.y, size: Math.max(target.size, box.h * 0.4), rot: 0, flip: false };
+    const out = easeInOut(smooth(0, 0.25, tp));
+    const back = easeInOut(smooth(0.72, 0.88, tp));
+    const f = out * (1 - back);
+    const pose: ShapePose = {
+      x: lerp(from.x, to.x, f),
+      y: lerp(from.y, to.y, f) - Math.sin(f * Math.PI) * S * 0.06,
+      size: lerp(from.size, to.size, f),
+      rot: 0,
+      flip: false,
+    };
+    const onCloud = smooth(0.2, 0.32, tp) * (1 - smooth(0.66, 0.74, tp));
+    const solid = 1 - onCloud;
+    if (tp < 0.88 && solid > 0.01) {
+      ctx.save();
+      ctx.globalAlpha *= solid;
+      fillShape(ctx, kind, pose, '#F4E8D0', '#1B2338');
+      ctx.restore();
+    }
+    if (onCloud > 0.01) {
+      ctx.save();
+      ctx.globalAlpha *= onCloud;
+      outlineShape(ctx, kind, { ...pose, x: pose.x + Math.sin(tp * 60) * S * 0.004 * onCloud }, Math.max(3, S * 0.005), true);
+      ctx.restore();
+    }
+    const msgA = smooth(0.3, 0.4, tp) * (1 - smooth(0.7, 0.8, tp));
+    if (msgA > 0.01) {
+      const text = 'Try again!';
+      const ty = box.y + Math.max(S * 0.06, box.h * 0.09);
+      const px = Math.round(clamp(S * 0.062 * 0.85, 30, 92));
+      ctx.save();
+      ctx.globalAlpha *= msgA;
+      ctx.font = `800 ${px}px ${FONT}`;
+      const tw = ctx.measureText(text).width * 1.06;
+      ctx.fillStyle = 'rgba(6,9,18,0.72)';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - tw / 2 - px * 0.6, ty - px * 0.8, tw + px * 1.2, px * 1.6, px * 0.8);
+      ctx.fill();
+      ctx.restore();
+      title(v, text, w / 2, ty, 'center', 0.85, msgA);
+    }
   }
 
   // the answer flies from its card onto the cloud and becomes an outline
