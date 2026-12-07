@@ -399,7 +399,7 @@ try {
     const pre = await page.evaluate(() => document.querySelector('[data-testid=preflight]').innerText);
     await start(page);
     await key(page, 'm');
-    await page.locator('.menu-card').nth(3).click();
+    await page.locator('.menu-card').nth(1).click(); // the Moon: its photo beat is a plain photo viewer
     await wait(page, 800);
     await key(page, 'p');
     await wait(page, 900);
@@ -408,11 +408,11 @@ try {
       tech: /src\/assets|mission\.json|rebuild|Missing hero/i.test(document.body.innerText),
       broken: [...document.images].some((i) => i.complete && i.naturalWidth === 0),
     }));
-    // With the presenter's photos supplied, the comet hero is present, so the audience must see the real photo;
+    // With the presenter's photos supplied, the Moon hero is present, so the audience must see the real photo;
     // without them it must see a labelled placeholder. Audio is still placeholder either way.
     const heroMissing = /Missing hero photo/.test(pre);
     const labelOk = heroMissing ? aud.label?.startsWith('Placeholder') : aud.label?.startsWith('Real photograph');
-    record('A08', 'Missing photos/audio: actionable setup warning, labelled fallback, no audience errors', /placeholder synth or silence/.test(pre) && labelOk && !aud.tech && !aud.broken, `missing hero photos listed=${heroMissing}; audio warning shown; comet photo label "${aud.label}"; technical text on audience screen=${aud.tech}; broken images=${aud.broken}. Placeholder-photo path is only exercised when photos are absent. Corrupt-file case: see tests/corrupt-assets note in STATUS.`);
+    record('A08', 'Missing photos/audio: actionable setup warning, labelled fallback, no audience errors', /placeholder synth or silence/.test(pre) && labelOk && !aud.tech && !aud.broken, `missing hero photos listed=${heroMissing}; audio warning shown; Moon photo label "${aud.label}"; technical text on audience screen=${aud.tech}; broken images=${aud.broken}. Placeholder-photo path is only exercised when photos are absent. Corrupt-file case: see tests/corrupt-assets note in STATUS.`);
     await ctx.close();
   }
 
@@ -659,7 +659,7 @@ try {
       if (s.transition) await key(page, 'ArrowRight');
       await wait(page, 700);
     };
-    for (const [id, set, n, next] of [['M02', 'moon', 4, 'M01'], ['N05', 'rosette', 4, 'N07'], ['G06', 'andromeda', 5, 'E01']]) {
+    for (const [id, set, n, next] of [['M02', 'moon', 4, 'M01'], ['N05', 'rosette', 4, 'N06'], ['G06', 'andromeda', 5, 'E00']]) {
       await goBeat(id);
       await wait(page, 3000);
       const idle = await st(page);
@@ -707,9 +707,9 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 4); // space cloud
-    // 3 cloud steps, Space to the Rosette, 4 callouts, Space to the game
-    for (let i = 0; i < 9; i++) {
-      await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().callouts.busy && !window.__lse.state().transition, null, { timeout: 8000 });
+    // 3 cloud steps, Space to the Rosette, 4 callouts, Space to "what is a nebula?", 4 steps, Space to the game
+    for (let i = 0; i < 14; i++) {
+      await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().callouts.busy && !window.__lse.state().nebulaWhat.busy && !window.__lse.state().transition, null, { timeout: 8000 });
       await key(page, 'Space');
       await wait(page, 200);
     }
@@ -779,7 +779,7 @@ try {
     await wait(page, 300);
     const out = await st(page);
     ok &&= presses === 12 && (out.beat === 'G01' || out.transition !== null);
-    // Left from the galaxy comes back to the last revealed cloud; arriving again from N05 restarts
+    // Left from the galaxy comes back to the last revealed cloud; arriving again from N06 restarts
     await key(page, 'ArrowRight');
     await wait(page, 300);
     await key(page, 'ArrowLeft');
@@ -792,7 +792,7 @@ try {
     await wait(page, 900);
     const again = await st(page);
     ok &&= again.beat === 'N07' && again.shapes.index === 0 && again.shapes.phase === 0;
-    record('C08', 'Cloud-names game: photo → 3 choices → answer flies on; a wrong guess is tried on the cloud ("Try again!") and returns; Space moves on', ok, `arrived ${s0.beat}, 6 s idle → photo ${idle.shapes.index + 1} phase ${idle.shapes.phase} (${idle.shapes.count} clouds); Space + 8 repeats → choices (phase ${ch.shapes.phase}); key 1 (wrong) → tried on the cloud, keys ignored meanwhile (busy=${tr.shapes.busy}, wrong=${tr.shapes.wrong.length}); then key 3 (wrong) → still choosing, ${wr.shapes.wrong.length} cards dimmed; key 2 → reveal (guessed=${rv.shapes.guessed}); Space during reveal ignored (photo ${lock.shapes.index + 1}); Space alone reveals photo 2 (guessed=${sp.shapes.guessed}); R → photo ${rr.shapes.index + 1} phase ${rr.shapes.phase}, effects ${ra.activeEffects}; full play-through ${presses} presses then → ${out.beat}; Left from galaxy → photo ${back.shapes.index + 1} revealed; re-entry from N05 restarts at photo ${again.shapes.index + 1}. Canvas ${box.w}×${box.h}.`);
+    record('C08', 'Cloud-names game: photo → 3 choices → answer flies on; a wrong guess is tried on the cloud ("Try again!") and returns; Space moves on', ok, `arrived ${s0.beat}, 6 s idle → photo ${idle.shapes.index + 1} phase ${idle.shapes.phase} (${idle.shapes.count} clouds); Space + 8 repeats → choices (phase ${ch.shapes.phase}); key 1 (wrong) → tried on the cloud, keys ignored meanwhile (busy=${tr.shapes.busy}, wrong=${tr.shapes.wrong.length}); then key 3 (wrong) → still choosing, ${wr.shapes.wrong.length} cards dimmed; key 2 → reveal (guessed=${rv.shapes.guessed}); Space during reveal ignored (photo ${lock.shapes.index + 1}); Space alone reveals photo 2 (guessed=${sp.shapes.guessed}); R → photo ${rr.shapes.index + 1} phase ${rr.shapes.phase}, effects ${ra.activeEffects}; full play-through ${presses} presses then → ${out.beat}; Left from galaxy → photo ${back.shapes.index + 1} revealed; re-entry from N06 restarts at photo ${again.shapes.index + 1}. Canvas ${box.w}×${box.h}.`);
     await ctx.close();
   }
 
@@ -806,14 +806,15 @@ try {
     const ev = [];
     let ok = idle.beat === 'C01' && idle.comet.stage === 0;
     let locked = true;
-    for (const sIdx of [0, 1, 2]) {
+    for (const sIdx of [0, 1, 2, 3]) {
       if (sIdx > 0) {
         await key(page, 'Space');
         await wait(page, 250);
         await key(page, 'Space'); // mid-step: must be ignored
         const mid = await st(page);
         locked &&= mid.comet.stage === sIdx;
-        await wait(page, 1300);
+        await page.waitForFunction(() => !window.__lse.state().comet.busy, null, { timeout: 5000 });
+        await wait(page, 200);
       }
       const pose = await page.evaluate((s) => window.__lse.cometPose(s), sIdx);
       const { p, away, len, sun, nucleusR } = pose;
@@ -824,7 +825,8 @@ try {
       ]);
       const gap = Math.hypot(p.x - sun.x, p.y - sun.y) - sun.r - nucleusR;
       const sep = gap >= nucleusR * 2;
-      const pointsAway = sIdx === 0 ? true : tail > front + 15;
+      // tails appear on the last step (nucleus → green coma → why green → tails)
+      const pointsAway = sIdx < 3 ? true : tail > front + 15;
       ok &&= sep && pointsAway;
       ev.push(`stage ${sIdx}: tail-side lum ${tail.toFixed(0)} vs Sun-side ${front.toFixed(0)}, tail len ${(len / 7.2).toFixed(0)}% of short edge, gap to Sun ${(gap / nucleusR).toFixed(1)} nucleus radii`);
     }
@@ -832,8 +834,8 @@ try {
     await key(page, 'Space');
     await wait(page, 800);
     const ph = await st(page);
-    ok &&= locked && ph.beat === 'C04' && ph.discovered.includes('comet');
-    record('C01', 'Comet: staged, no auto progression; tail grows and points away from the Sun at every position', ok, `8 s idle → stage ${idle.comet.stage}; Space during a step ignored=${locked}; ${ev.join('; ')}; Space at the last stage → ${ph.beat} (comet discovered=${ph.discovered.includes('comet')})`);
+    ok &&= locked && ph.beat === 'C02';
+    record('C01', 'Comet parts tour: staged, no auto progression; 4 steps (nucleus, green coma, why green, tails); tails point away from the Sun', ok, `8 s idle → stage ${idle.comet.stage}; Space during a step ignored=${locked}; ${ev.join('; ')}; Space at the last stage → ${ph.beat} (the tail game)`);
     await ctx.close();
   }
 
@@ -918,42 +920,174 @@ try {
     await wait(page, 800);
     const ph = await st(page);
     const stays = stats[7].innerShare > 0.85 && stats[7].bright > stats[4].bright * 0.6;
-    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact star cloud, 3 STIR presses wind it into a spiral', escalates && silhouette && oneStep && stirred && stays && ph.beat === 'G06', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → cloud ${(stats[4].innerShare * 100).toFixed(0)}% → spiral ${(stats[7].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; 7 stages reached=${stirred}; then Space → ${ph.beat}. Spiral shape checked by screenshot (c03-galaxy-cloud / c03-galaxy), not by pixels. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
+    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact star cloud, 3 STIR presses wind it into a spiral', escalates && silhouette && oneStep && stirred && stays && ph.beat === 'G05', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → cloud ${(stats[4].innerShare * 100).toFixed(0)}% → spiral ${(stats[7].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; 7 stages reached=${stirred}; then Space → ${ph.beat}. Spiral shape checked by screenshot (c03-galaxy-cloud / c03-galaxy), not by pixels. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
     await ctx.close();
   }
 
-  /* ---------------- C04 camera ---------------- */
+  /* ---------------- C04 camera: mount explainer + tap-the-sky game ---------------- */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 6);
     const mode = await page.evaluate(() => window.__lse.cameraMode());
+    await wait(page, 4000); // nothing moves on by itself
+    const m0 = await st(page);
+    let ok = m0.beat === 'E00' && m0.mount.stage === 0;
+    const mStages = [];
+    for (let i = 0; i < 3; i++) {
+      await key(page, 'Space');
+      await wait(page, 150);
+      await key(page, 'Space'); // mid-step: ignored
+      await page.waitForFunction(() => !window.__lse.state().mount.busy, null, { timeout: 5000 });
+      mStages.push((await st(page)).mount.stage);
+      await wait(page, 900);
+      await page.screenshot({ path: join(OUT, `c04-mount-${i + 1}.png`) });
+    }
+    ok &&= mStages.join() === '1,2,3';
     await key(page, 'Space');
-    await wait(page, 4700);
-    const at47 = await st(page);
+    await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
     await wait(page, 600);
-    const at53 = await st(page);
-    const a1 = await au(page);
+    const c0 = await st(page);
+    ok &&= c0.beat === 'E01' && c0.camera.stage === 0 && !c0.camera.picked;
+    await page.screenshot({ path: join(OUT, 'c04-sky-pick.png') });
+    // a tap on the sky points the camera there
+    await page.mouse.click(1280 * 0.3, 720 * 0.4);
+    await wait(page, 150);
+    await page.mouse.click(1280 * 0.8, 720 * 0.7); // second tap: ignored
+    await key(page, 'Space'); // mid-step: ignored
+    const c1 = await st(page);
+    ok &&= c1.camera.stage === 1 && c1.camera.picked && Math.abs(c1.camera.spot.x - 0.3) < 0.02 && Math.abs(c1.camera.spot.y - 0.4) < 0.02;
+    await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
+    await page.screenshot({ path: join(OUT, 'c04-sky-one-picture.png') });
+    for (let i = 0; i < 2; i++) {
+      await key(page, 'Space');
+      await wait(page, 150);
+      await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
+    }
+    await wait(page, 300);
+    await page.screenshot({ path: join(OUT, 'c04-sky-all-pictures.png') });
+    const c3 = await st(page);
+    ok &&= c3.camera.stage === 3;
+    // R starts the game again; Space alone uses the default spot
+    await key(page, 'r');
+    await wait(page, 200);
+    const rr = await st(page);
     await key(page, 'Space');
-    await wait(page, 5300);
+    await wait(page, 150);
+    const dflt = await st(page);
+    ok &&= rr.camera.stage === 0 && !rr.camera.picked && dflt.camera.stage === 1 && !dflt.camera.picked;
+    for (let i = 0; i < 2; i++) {
+      await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
+      await key(page, 'Space');
+    }
+    await page.waitForFunction(() => !window.__lse.state().camera.busy, null, { timeout: 6000 });
     await key(page, 'Space');
-    await wait(page, 5800);
+    await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
+    await wait(page, 600);
     const fin = await st(page);
     const filt = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=photo-viewer] img')).filter);
-    // Skip paths
-    await toChapter(page, 6);
-    await key(page, 'Space');
-    await wait(page, 1000);
-    await key(page, 'ArrowRight');
-    await wait(page, 700);
-    const skipR = await st(page);
+    // P jumps straight to the finished photo
     await toChapter(page, 6);
     await key(page, 'p');
     await wait(page, 700);
     const skipP = await st(page);
-    const timing = at47.camera.exposing && at47.camera.stage === 0 && !at53.camera.exposing && at53.camera.stage === 1;
-    const ok = timing && a1.lastEffect === 'camera-complete' && fin.beat === 'E04' && (filt === 'none' || filt === '') && skipR.beat === 'E04' && skipP.beat === 'E04' && skipR.pendingTasks === 0;
-    record('C04', 'Camera: 5 s exposure from the press, click at end, labelled pretend fallback, final unchanged, skip works', ok, `mode=${mode} (partial = real single + finished frames, middle frame labelled "Many pictures together — illustration"; pretend = all frames illustrated); at 4.7 s exposing=${at47.camera.exposing}, at 5.3 s stage=${at53.camera.stage} with ${a1.lastEffect}; after 3 exposures → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; Right mid-exposure → ${skipR.beat} (pending timers ${skipR.pendingTasks}); P → ${skipP.beat}. Middle stacked frame not supplied.`);
+    ok &&= fin.beat === 'E04' && (filt === 'none' || filt === '') && skipP.beat === 'E04';
+    record('C04', 'Camera: Earth-spin / motor / light-bucket explainer (3 steps), then tap a dark spot → one picture → many (illustration) → finished photo', ok, `mode=${mode} (partial = real single + finished frames; middle frame labelled "Many pictures together — illustration"); E00 idle 4 s stage ${m0.mount.stage}, Space ×3 with repeats → ${mStages.join(' → ')}; E01 tap at (0.30, 0.40) → stage ${c1.camera.stage}, spot (${c1.camera.spot.x.toFixed(2)}, ${c1.camera.spot.y.toFixed(2)}), second tap and Space mid-step ignored; Space ×2 → stage ${c3.camera.stage}; R → stage ${rr.camera.stage}; Space alone → stage ${dflt.camera.stage} at the default spot; end → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; P → ${skipP.beat}.`);
+    await ctx.close();
+  }
+
+  /* ---------------- C12 tail-direction game ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 3);
+    for (let i = 0; i < 4; i++) {
+      await page.waitForFunction(() => !window.__lse.state().comet.busy, null, { timeout: 5000 });
+      await key(page, 'Space');
+    }
+    await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
+    await wait(page, 5000); // nothing moves on by itself
+    const t0 = await st(page);
+    let ok = t0.beat === 'C02' && t0.tails.round === 0 && t0.tails.phase === 0 && t0.tails.count === 3;
+    // round 1: arrow 1 is wrong ("Try again!"), arrow 3 is right
+    await key(page, '1');
+    await wait(page, 300);
+    await page.screenshot({ path: join(OUT, 'c12-tails-try-again.png') });
+    await page.waitForFunction(() => !window.__lse.state().tails.busy, null, { timeout: 5000 });
+    const w1 = await st(page);
+    await key(page, '3');
+    await page.waitForFunction(() => !window.__lse.state().tails.busy, null, { timeout: 5000 });
+    const r1 = await st(page);
+    await page.screenshot({ path: join(OUT, 'c12-tails-reveal.png') });
+    ok &&= w1.tails.phase === 0 && w1.tails.wrong.length === 1 && r1.tails.phase === 1 && r1.tails.guessed;
+    // R restarts at round 1
+    await key(page, 'r');
+    await wait(page, 200);
+    const rr = await st(page);
+    ok &&= rr.tails.round === 0 && rr.tails.phase === 0 && rr.tails.wrong.length === 0;
+    // Space alone plays every round through, then moves on
+    let presses = 0;
+    for (let guard = 0; guard < 12; guard++) {
+      await page.waitForFunction(() => !window.__lse.state().tails.busy && !window.__lse.state().transition, null, { timeout: 6000 });
+      if ((await st(page)).beat !== 'C02') break;
+      await key(page, 'Space');
+      presses++;
+      await wait(page, 150);
+    }
+    const out = await st(page);
+    ok &&= presses === 6 && out.beat === 'C04';
+    record('C12', 'Comet tail game: 3 rounds; a wrong arrow says "Try again!", the right one grows the tail AWAY from the Sun; R restarts; Space plays it through', ok, `arrived ${t0.beat}, 5 s idle → round ${t0.tails.round + 1} phase ${t0.tails.phase}; key 1 → wrong (${w1.tails.wrong.length} dimmed); key 3 → reveal (guessed=${r1.tails.guessed}); R → round ${rr.tails.round + 1}; Space alone: ${presses} presses (reveal + next × 3) → ${out.beat}.`);
+    await ctx.close();
+  }
+
+  /* ---------------- C13 picture explainers ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    const goBeat = async (id) => {
+      for (let i = 0; i < 80 && (await st(page)).beat !== id; i++) {
+        await key(page, 'ArrowRight');
+        await wait(page, 60);
+      }
+      const s = await st(page);
+      if (s.transition) await key(page, 'ArrowRight');
+      await wait(page, 700);
+    };
+    const ev = [];
+    let ok = true;
+    for (const [id, name, n, next] of [['N06', 'nebulaWhat', 4, 'N07'], ['G05', 'town', 3, 'G06'], ['E00', 'mount', 3, 'E01']]) {
+      await goBeat(id);
+      await wait(page, 3000);
+      const idle = await st(page);
+      let pass = idle.beat === id && idle[name].stage === 0;
+      for (let i = 0; i < n; i++) {
+        await page.waitForFunction((nm) => !window.__lse.state()[nm].busy, name, { timeout: 6000 });
+        await key(page, 'Space');
+        await wait(page, 100);
+        await key(page, 'Space'); // mid-step: ignored
+      }
+      await page.waitForFunction((nm) => !window.__lse.state()[nm].busy, name, { timeout: 6000 });
+      await wait(page, 400);
+      await page.screenshot({ path: join(OUT, `c13-${name}.png`) });
+      const full = await st(page);
+      pass &&= full[name].stage === n;
+      await key(page, 'r');
+      await wait(page, 200);
+      const rr = await st(page);
+      pass &&= rr[name].stage === 0;
+      for (let i = 0; i < n; i++) {
+        await page.waitForFunction((nm) => !window.__lse.state()[nm].busy, name, { timeout: 6000 });
+        await key(page, 'Space');
+      }
+      await page.waitForFunction((nm) => !window.__lse.state()[nm].busy, name, { timeout: 6000 });
+      await key(page, 'Space');
+      await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
+      const out = await st(page);
+      pass &&= out.beat === next;
+      ok &&= pass;
+      ev.push(`${id}: idle stage ${idle[name].stage}; Space with repeats → ${full[name].stage}/${n}; R → ${rr[name].stage}; then → ${out.beat}`);
+    }
+    record('C13', 'Picture explainers (what is a nebula, galaxy = our town, why the telescope moves): one step per Space, R restarts, Space at the end moves on', ok, ev.join('; '));
     await ctx.close();
   }
 
@@ -969,8 +1103,8 @@ try {
       [3, 'ArrowRight', 'comet'],
       [4, 'ArrowLeft', 'nebula'],
       [5, 'jump', 'galaxy'],
-      [6, 'r', 'camera'],
-      [6, 'ArrowLeft', 'camera'],
+      [6, 'r', 'mount'],
+      [6, 'ArrowLeft', 'mount'],
       [7, 'jump', 'finale'],
     ];
     for (const [ch, how, name] of cases) {
@@ -1015,10 +1149,10 @@ try {
       const visited = [];
       let presses = 0;
       let throws = 0;
-      for (let guard = 0; guard < 200; guard++) {
+      for (let guard = 0; guard < 260; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.busy && !s.mount.busy && !s.tails.busy && !s.nebulaWhat.busy && !s.town.busy && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);

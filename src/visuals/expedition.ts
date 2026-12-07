@@ -65,17 +65,6 @@ export function cometLayout(w: number, h: number) {
 }
 
 /** Comet pose at continuous stage s (0..2): nucleus, direction away from the Sun, tail length. */
-export function cometPose(w: number, h: number, s: number) {
-  const L = cometLayout(w, h);
-  const t = s / 2;
-  const p = L.at(t);
-  const dx = p.x - L.sun.x;
-  const dy = p.y - L.sun.y;
-  const dl = Math.hypot(dx, dy) || 1;
-  const len = L.S * (s <= 1 ? lerp(0.01, 0.2, s) : lerp(0.2, 0.5, s - 1));
-  return { L, t, p, away: { x: dx / dl, y: dy / dl }, len, tan: L.tangent(t) };
-}
-
 let nucleusShape: { a: number; r: number }[] | null = null;
 export function drawNucleus(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, heat: number) {
   if (!nucleusShape) {
@@ -266,7 +255,7 @@ export function drawCometBody(
 
 /** Comet path position per stage: far → nearer (coma) → same (why green) → nearest (tails). */
 const COMET_T = [0, 0.45, 0.45, 1];
-export const COMET_STAGES = 4;
+export const COMET_STAGES = 3;
 export const COMET_MS = [0, 1500, 1200, 1700];
 
 export function cometState(w: number, h: number, stage: number, prevStage: number, prog: number) {

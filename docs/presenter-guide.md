@@ -62,13 +62,31 @@ The control bar also shows “3 trips … 7 trips” buttons after winter.
 
 R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in the comet scene is also drawn from your photo.
 
-### Comet · Grow a Tail
+### Comet · What is a comet? (parts tour)
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “A comet is a lump of ice and dust. Hug yourself like a cold little snowball!” | Icy comet far from the Sun, almost no tail. |
-| Space | “Let’s go closer to the warm Sun.” | Comet glides ~1.2 s along the dotted path; short tail appears. |
-| Space | “Look, it’s growing a tail! Stretch your hands out like a tail.” | Nearer; long tail pointing away from the Sun. |
-| Space | “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” | Comet photo. |
+| — | “This is a comet! The middle is called the NUCLEUS — a giant dirty snowball made of ice, dust and rock. Hug yourself like a cold little snowball!” | Icy nucleus far from the Sun, labelled “NUCLEUS”. |
+| Space | “Let’s fly it closer to the warm Sun. The Sun melts some of the ice into gas and makes a fuzzy head — the COMA. Make a big fuzzy head with your hands!” | Comet glides closer (~1.5 s); a green fuzzy head grows, labelled “COMA”. |
+| Space | “Why is it GREEN? There’s a gas in it with carbon, and sunlight makes it glow green — like a glow stick!” | Green sparkles around the head; “Why GREEN?” label. |
+| Space | “Closer still… it grew TAILS! A curvy dust tail, and a gas tail that always points AWAY from the Sun. Stretch your arms out like a tail!” | Comet sweeps near the Sun (~1.7 s); two tails grow, labelled “DUST TAIL” and “GAS TAIL”. |
+| Space | “Let’s play a game!” | Into the tail game. R starts the tour again. |
+
+### Comet · Which way does the tail point? (3 rounds)
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “The comet is here. Which way will its tail point? Arrow 1, 2 or 3? Point!” | Sun in the middle, a comet with faded copies showing where it came from, three numbered arrows. |
+| 1 / 2 / 3 | Press the number a child chose. | Wrong: the arrow wiggles, “Try again!”, it dims. Right: the tail grows along it and it turns gold. |
+| Space | (instead of a number) Show the answer: “AWAY from the Sun!” | The tail grows away from the Sun (~1.7 s). |
+| Space | “Here’s another comet!” | Next round. Round 3 is the tricky one: the comet is flying AWAY from the Sun — “Most people think the tail goes behind… but it points away from the Sun, so now it’s out in front!” |
+| Space | After round 3: “Here’s a real comet I photographed!” | Comet photo. R restarts at round 1. |
+
+### Comet photo · labels
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Here’s a real comet I photographed! Its name is Comet ZTF.” | Your comet photo. |
+| Space | “See its glowing GREEN head? That’s the coma!” | Ring on the green head. |
+| Space | “Can you find its tail? It’s very faint — just a little fuzzy smudge.” | A short line along the faint smudge. |
+| Space | “All these dots are stars, far, far behind the comet.” | Rings on two stars. |
 | Space | “Next stop: a great big cloud in space.” | Travel. |
 
 ### Space cloud · Make a Baby Star
@@ -83,7 +101,17 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and… BLOW!” (press on BLOW) | “BLOW!”, puffs and arrows ripple out to the edge of the dark hole (~2.8 s); a dashed ring stays. “That’s how the hole in the middle got there!” |
 | Space | “See these dark lumps? New stars might grow inside them.” | Gold rings on three dark lumps. |
 | Space | “Rosette means little rose. Does it look like a flower?” | Pink petal outline around the cloud. |
-| Space | “Some space clouds have names because of what they look like. Let’s play a guessing game!” | Into the cloud-names game. R on the Rosette clears the labels. |
+| Space | “Space clouds have a special name…” | Into “What is a nebula?”. R on the Rosette clears the labels. |
+
+### What is a nebula? (before the guessing game)
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!” | The word NEBULA over a soft cloud. |
+| Space | “A nebula is a giant CLOUD in space, made of gas and dust — like the clouds in our sky, but in space.” | A sky cloud beside the space cloud, labelled. |
+| Space | “And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.” | The cloud grows huge; a tiny ringed dot. |
+| Space | “Why does it glow? Hot stars inside light it up — like a flashlight in fog!” | The cloud starts dark; three stars switch on and it lights up. |
+| Space | “Some nebulas are star nurseries where new stars are born. Some are leftovers from a big star that went BOOM!” | Two pictures side by side: nursery and leftovers (an expanding shell). |
+| Space | “Some nebulas look like things, so people named them. Let’s guess!” | Into the cloud-names game. R starts the explainer again. |
 
 ### Cloud names · What is it named after? (4 clouds)
 For each cloud: photo → choices → answer. Nothing moves by itself.
@@ -115,7 +143,11 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a big round cloud of stars. |
 | Space | “Gravity pulls all the stars together and makes them spin. Everybody stir with your hands — round and round! STIR!” | “STIR!” with gold swirl arrows (~1.9 s); the cloud turns and spiral arms start to wind in. |
 | Space ×2 | “Keep stirring!” · “One more big STIR!” | More turning; after the third stir a clear two-armed spiral and “A GALAXY!” |
-| Space | “A galaxy is a huge family of stars. We live in one called the Milky Way. This is a different galaxy — Andromeda. I took this picture!” | Your Andromeda photo, with room for labels. |
+| Space | “How big is a galaxy? Let’s pretend! Earth is like our HOUSE.” | A street at night; our house ringed in gold with a little Earth. |
+| Space | “The Sun and its planets are like our STREET.” | Zooms out to the whole street. |
+| Space | “And our whole galaxy, the Milky Way, is like our whole TOWN — so many houses! Every light is like a star.” | Zooms out to the whole town of lights. |
+| Space | “Have you ever seen the lights of another town far away at night? It just looks like a fuzzy glow. Andromeda is ANOTHER town of stars, far, far away!” | Pans to a soft glow on the far horizon. A small note says it is a pretend picture, not to scale. |
+| Space | “Let’s look at that fuzzy glow up close. I took a picture of it! This is Andromeda.” | Your Andromeda photo, with room for labels. |
 | Space | “Right in the middle hides a GIANT black hole. We can’t see it — it’s too dark and too small from here.” | Dashed ring and a small cartoon black hole on the bright centre; the label says it can’t be seen. |
 | Space | “The blue parts of the arms have baby stars and space clouds — nebulae, like the ones we saw!” | Rings on the blue arm ends. |
 | Space | “The dark lines are dust.” | Dotted line along the dust lane. |
@@ -124,18 +156,30 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | Space | (Optional second galaxy, only if supplied) “Do these two galaxies look the same?” | Skipped automatically when absent. |
 | Space | “Let’s see how my camera makes a picture.” | Travel. |
 
-### Space Camera · Collect the Light
+### Space Camera · Why does my telescope move?
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “The camera has to catch lots of tiny bits of light. Can you hold still like my telescope?” | Dark picture frame. |
-| Space on “One” | “Let’s count to five. One… two… three… four… five!” | Bar fills over exactly 5 s, picture gets clearer, soft click. |
-| Space on “One” ×2 | Count again (“Can we collect even more light?”). | Clearer each time. After the third, the finished photo appears. |
-| — | “My real camera takes much longer. I put pictures together and work on them to make the details easier to see.” | Finished photo, unchanged. |
+| — | “Did you know the Earth is spinning? Like a merry-go-round! So the stars slowly slide across the sky. This is super sped up — really it takes all night.” | A telescope under a turning sky; the ground stays still. |
+| Space | “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” | Dashed circle = what the camera sees; the target slides out of it; the camera picture shows streaks. |
+| Space | “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” | The telescope follows the target, the motor gear spins, the camera picture shows sharp dots. |
+| Space | “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.” | Drops of light fall from a faint cloud: the camera bucket slowly fills; the “your eyes” cup keeps starting over (“blink!”). |
+| Space | “Let’s try it!” | Into the camera game. R starts again. |
+
+### Space Camera · Find what’s hiding in the dark
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?” | A dark starry sky; a dashed square pulses at the default spot. |
+| Tap / click (or Space) | A child taps a dark spot (or you press Space for the default spot). | A frame flies from that spot to the middle. |
+| — | “Here’s ONE picture — something is hiding there!” | The real single picture of the Orion Nebula fades in. A card “1 picture” appears on the left. |
+| Space | “Let’s add more and more pictures…” | The picture gets clearer; the pile of cards grows. Labelled “Many pictures together — illustration”. |
+| Space | “ALL the pictures together — WOW! The Orion Nebula!” | Your finished photo. “Photo by our presenter”. |
+| Space | “My real camera takes lots of long pictures, then I put them together and bring out the colours.” | Finished photo, held. |
 | Space | “Let’s fly back home to school.” | Travel home. |
 
-**Until your matched exposures (single / stack / final of the same target) are in the build, the
-in-between frames are pretend** — the screen says “Pretend exposure — illustration”. Say
-“We’re pretending to collect light.” → or P jumps straight to the finished photo.
+**Be honest about the spot:** the photo is the Orion Nebula wherever they tap. Say “When I
+pointed my camera at a spot that looked almost empty, this is what came out.” The middle
+step is an illustration until a real stacked frame is supplied. P jumps straight to the
+finished photo; R starts the game again.
 
 ### Back to school · Official Space Explorers
 | Key | Say / do | Screen |
@@ -163,7 +207,10 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
 - Moon: rock size is one factor in crater size; speed matters too. The thump is part of our
   pretend exhibit — space has no air to carry sound.
 - Comet: the Sun warms it; it does not catch fire. The tail points away from the Sun, not
-  simply behind the comet. Say its name once, only if known.
+  simply behind the comet. The green glow is from a carbon gas (C₂) that glows when sunlight
+  hits it — “like a glow stick” is a comparison, not the same chemistry. The gas (ion) tail
+  points straight away from the Sun; the dust tail curves a little. Comet ZTF’s tail is faint
+  in the photo; the line marks a faint smudge picked by eye — say “very faint”.
 - Sun: always pair the photo with “never look at the Sun”. The photo was taken through a
   solar filter; its orange colour comes from the filter and camera, the Sun is not really
   orange. Sunspots are cooler, darker patches (still extremely hot) — not holes. The
@@ -191,8 +238,19 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
 - Rosette: the cluster of young stars in the middle (NGC 2244) blew out the central hole
   with their light and winds over a few million years; dark lumps (globules) are places
   where more stars may form. Say "may", not "will".
-- Camera: the in-between frames are pretend unless your real exposures are supplied; stacking
-  and processing bring out detail, not just brightness.
+- Nebula explainer: “flashlight in fog” is a simplification. Some nebulae glow on their own
+  because hot stars energise the gas (emission nebulae); others reflect starlight like fog
+  does (reflection nebulae). The “smaller than this dot” comparison is safe for big nebulae
+  (they are light-years across; the solar system’s planets fit inside a few light-hours).
+- Galaxy as a town: a pretend picture, not to scale — in real space the distances are far
+  bigger, and stars are much farther apart than houses. Andromeda is about 2.5 million
+  light-years away and actually a bit bigger than the Milky Way.
+- Telescope motor: the sky seems to turn because the Earth spins once a day; the scene is
+  hugely sped up. A tracking mount turns at the same speed, the other way, so the picture
+  stays sharp. Long exposures collect more light; stacking many pictures reduces the grainy
+  noise. Our eyes can't add up light over minutes the way a camera can.
+- Camera: the in-between frame is an illustration unless a real stacked frame is supplied;
+  stacking and processing bring out detail, not just brightness.
 
 ## Assisting teacher
 Wait for the presenter’s cue, press the named key once, never advance on your own.

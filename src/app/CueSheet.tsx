@@ -45,58 +45,48 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
 
 const PAGE2: { heading: string; rows: Row[] }[] = [
   {
-    heading: 'Comet · Grow a Tail',
+    heading: 'Comet · parts, tail game, my photo',
     rows: [
-      ['—', '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!”'],
-      ['SPACE ×2', '“Let’s go closer to the warm Sun.” · “Look, it’s growing a tail! Stretch your hands out like a tail.”'],
-      ['SPACE', '“The Sun warms it; gas and dust escape. Find its tail?” Photo. SPACE: “Next: a big cloud in space.”'],
+      ['— · SPACE ×3', '“NUCLEUS: a giant dirty snowball — hug yourself!” · closer: “the COMA, a fuzzy head” · “Why GREEN? A carbon gas glows in sunlight, like a glow stick!” · “It grew TAILS — they point AWAY from the Sun!”'],
+      ['1 2 3 / SPACE', 'Tail game ×3: “Which way will the tail point?” Press a child’s arrow (wrong: “Try again!”) or SPACE shows. SPACE: next comet. Round 3: flying away — the tail is out in front!'],
+      ['SPACE ×4', 'My comet photo (Comet ZTF): green head = coma · very faint tail · dots are far stars · “Next: a big cloud in space.”'],
     ],
   },
   {
-    heading: 'Space cloud · Make a Baby Star',
+    heading: 'Space cloud · Baby star, Rosette, what is a nebula?',
     rows: [
-      ['—', '“Space has enormous clouds of gas and tiny bits of dust. Show me a big cloud with your arms.”'],
-      ['SPACE ×3', '“Bring your hands closer…” · “Squeeze into a little ball.” · “Open your hands. A new STAR!” (soft bloom + chime)'],
-      ['SPACE + ×4', 'My Rosette: “A REAL cloud where stars are born!” · “Find the baby stars — twinkle!” · “Their light pushes the gas away — BLOW!” · “Dark lumps: new stars may grow” · “Rosette = little rose.” SPACE: names game.'],
+      ['SPACE ×3', '“Show me a big cloud!” · “Hands closer…” · “Little ball.” · “Open your hands — a new STAR!”'],
+      ['SPACE + ×4', 'My Rosette: baby stars — twinkle! · light pushes the gas — BLOW! · dark lumps: new stars may grow · Rosette = little rose.'],
+      ['SPACE ×5', '“NEBULA — say it: NEB-yuh-luh!” · a CLOUD in space · GIANT (Sun + planets < a dot) · stars inside light it up, like a flashlight in fog · star nurseries + leftovers of a star that went BOOM · “Let’s guess!”'],
     ],
   },
   {
-    heading: 'Cloud names · What is it named after? (4 clouds)',
+    heading: 'Cloud names (4 clouds)',
     rows: [
-      ['SPACE', '“What do you see?” → three picture cards. 1 2 3 = a child’s guess (wrong: tried on the cloud, “Try again!”).'],
-      ['SPACE', 'Answer flies onto the cloud + name (a right guess does this too). Horsehead: dark dust · Jellyfish: “wiggle!”, a star went BOOM · Eagle: “spread your wings!” · Christmas Tree: young stars are the lights.'],
-      ['SPACE', 'Next cloud. After the last: “Let’s find a whole family of stars!”'],
+      ['SPACE · 1 2 3', '“What do you see?” → three cards; a child’s guess (wrong: tried on the cloud, “Try again!”). SPACE: answer flies on + name. Horsehead · Jellyfish “wiggle!” · Eagle “wings!” · Christmas Tree. SPACE: next.'],
     ],
   },
   {
-    heading: 'Galaxy · MORE STARS!',
+    heading: 'Galaxy · MORE STARS!, our town, Andromeda',
     rows: [
-      ['SPACE ×3', '“Here’s one star — our Sun is a star. Want more?” “MORE!” · “Even more?” · “MORE STARS!”'],
-      ['SPACE', '“So many we can’t count them. Let’s zoom out!” → a round cloud of stars.'],
-      ['SPACE ×3', '“Gravity makes it spin. Stir with your hands — STIR!” Each stir winds the spiral arms in. “We made a galaxy!”'],
-      ['SPACE ×5', 'My Andromeda photo: black hole hides in the middle (can’t see it) · blue arms: baby stars + nebulae · dark dust · two little neighbor galaxies · bright dots = stars in OUR galaxy. SPACE: camera.'],
+      ['SPACE ×7', '“One star — want more?” MORE! · even more · MORE STARS! · zoom out to a cloud · STIR! ×3 — “We made a galaxy!”'],
+      ['SPACE ×4', 'Pretend: Earth = our HOUSE · Sun + planets = our STREET · our galaxy = our whole TOWN (every light a star) · Andromeda = another town far away — just a fuzzy glow.'],
+      ['SPACE ×6', 'My Andromeda photo: hidden black hole · blue arms: baby stars · dark dust · two neighbor galaxies · bright dots = stars in OUR galaxy. SPACE: camera.'],
     ],
   },
   {
-    heading: 'Space Camera · Collect the Light',
+    heading: 'Space Camera · why the telescope moves, find what’s hiding',
     rows: [
-      ['SPACE ×3', 'On “One”: “Let’s count to five!” Bar fills 5 s, click. If labelled pretend: “We’re pretending to collect light.” → / P = finished photo.'],
-      ['SPACE', '“My real camera takes much longer…” then “Let’s fly back home to school.”'],
+      ['— · SPACE ×3', '“The Earth spins like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
+      ['TAP / SPACE ×3', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! · more pictures (illustration) · ALL together — the Orion Nebula! “When I pointed my camera at a dark-looking spot…”'],
+      ['SPACE ×2', '“I take lots of long pictures and bring out the colours.” · “Let’s fly back home to school.”'],
     ],
   },
   {
     heading: 'Back to school',
     rows: [
       ['SPACE ×5', 'Fuel the rocket: Moon STOMP! · Sun RUB HANDS! · Comet WHOOSH! · Cloud TWINKLE! · Galaxy SPIN!'],
-      ['SPACE ×5', 'Countdown together: 5… 4… 3… 2… 1… then SPACE: BLAST OFF! Rocket lands at school (8 s): “Welcome home!”'],
-      ['SPACE', 'Photo collage. “Which was your favorite?” Two questions. “You are official Space Explorers!” Holds.'],
-    ],
-  },
-  {
-    heading: 'Recovery keys',
-    rows: [
-      ['B S A · R', 'Blackout (same moment) · all sound · music only · replay activity.'],
-      ['← → P M F', 'Back / skip · photo (again returns) · mission menu · fullscreen. H, N show on screen.'],
+      ['SPACE ×6', 'Countdown: 5… 4… 3… 2… 1… BLAST OFF! Lands at school: “Welcome home!” SPACE: photo collage — “Which was your favorite?” Holds.'],
     ],
   },
 ];
@@ -124,6 +114,8 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           Moon: Space repeats the throw; P or → leaves. No real throwing; telescope never aimed at the Sun. Helper: press the named key once, on cue only.
           <br />
           20 min: Moon tiny + giant only; skip extras with →; M jumps. App fails? Backup photo folder (01 Moon … 05 galaxy).
+          <br />
+          Keys: B blackout · S sound · A music · R replay · ← → back / skip · P photo · M menu · F fullscreen · H, N help.
         </p>
 
       </section>

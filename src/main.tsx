@@ -4,7 +4,7 @@ import nunito700 from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?ur
 import { App } from './app/App';
 import { controller } from './app/controller';
 import { audio } from './audio/audio';
-import { cometPose } from './visuals/expedition';
+import { cometState } from './visuals/expedition';
 import { EARTH_R, sunEarthPx, sunSpotPx } from './visuals/sun';
 import { gameCards } from './visuals/shapesScene';
 import { cameraMode } from './content/content';
@@ -26,7 +26,7 @@ async function loadFonts() {
   audio: () => audio.debug(),
   log: () => controller.log.slice(),
   cometPose: (s: number) => {
-    const { p, away, len, L } = cometPose(window.innerWidth, window.innerHeight, s);
+    const { p, away, len, L } = cometState(window.innerWidth, window.innerHeight, s, s, 1);
     return { p, away, len, sun: L.sun, nucleusR: L.nucleusR };
   },
   cameraMode: () => cameraMode(),
