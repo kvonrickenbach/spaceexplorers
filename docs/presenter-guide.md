@@ -44,7 +44,10 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | Space | “Let’s go closer to the warm Sun.” | Comet glides ~1.2 s along the dotted path; short tail appears. |
 | Space | “Look, it’s growing a tail! Stretch your hands out like a tail.” | Nearer; long tail pointing away from the Sun. |
 | Space | “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” | Comet photo. |
+| Space *(only if `sun.jpg` is supplied)* | “This is the Sun that warmed our comet. I took this with my telescope and a special Sun filter. **Never look at the Sun** — not with your eyes, not with binoculars.” — “See the little dark dots? Sunspots! Let’s count them.” | Your Sun photo. Skipped automatically if there is no `sun.jpg`. |
 | Space | “Next stop: a great big cloud in space.” | Travel. |
+
+If `sun.jpg` is supplied, the Sun in the comet scene is also drawn from your photo (sunspots and all).
 
 ### Space cloud · Make a Baby Star
 | Key | Say / do | Screen |
@@ -107,6 +110,9 @@ extras with →. Keep all four photo reveals. M jumps to any destination if runn
   pretend exhibit — space has no air to carry sound.
 - Comet: the Sun warms it; it does not catch fire. The tail points away from the Sun, not
   simply behind the comet. Say its name once, only if known.
+- Sun: always pair the photo with “never look at the Sun”. The photo was taken through a
+  solar filter; its orange colour comes from the filter and camera, the Sun is not really
+  orange. Sunspots are cooler, darker patches (still extremely hot) — not holes.
 - Space cloud: gravity slowly pulls gas together over a very, very long time; we sped it up.
   Only call the photo a place where stars are born once the object is verified. Colours may
   come from special filters.

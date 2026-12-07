@@ -141,6 +141,50 @@ function drawSun(v: View, sun: { x: number; y: number; r: number }) {
   ctx.beginPath();
   ctx.arc(sun.x, sun.y, sun.r, 0, TAU);
   ctx.fill();
+  // The presenter's own Sun photo (sun.jpg), when supplied, replaces the drawn disc.
+  const disc = sunDisc();
+  if (disc) {
+    const k = sun.r / disc.r;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sun.x, sun.y, sun.r, 0, TAU);
+    ctx.clip();
+    ctx.drawImage(disc.img, sun.x - disc.cx * k, sun.y - disc.cy * k, disc.img.naturalWidth * k, disc.img.naturalHeight * k);
+    ctx.restore();
+  }
+}
+
+/** Finds the bright solar disc in sun.jpg (centre + radius in image pixels); null until loaded or if absent. */
+let sunDiscCache: { img: HTMLImageElement; cx: number; cy: number; r: number } | null | undefined;
+function sunDisc() {
+  if (sunDiscCache !== undefined) return sunDiscCache;
+  const src = photoById('sun-extra')?.src;
+  if (!src) return (sunDiscCache = null);
+  const img = loadImg(src);
+  if (!img.complete || !img.naturalWidth) return null; // try again next frame
+  const n = 256;
+  const sc = n / Math.max(img.naturalWidth, img.naturalHeight);
+  const cw = Math.max(1, Math.round(img.naturalWidth * sc));
+  const ch = Math.max(1, Math.round(img.naturalHeight * sc));
+  const c = makeCanvas(cw, ch);
+  const g = c.getContext('2d')!;
+  g.drawImage(img, 0, 0, cw, ch);
+  const px = g.getImageData(0, 0, cw, ch).data;
+  let x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+  for (let y = 0; y < ch; y++)
+    for (let x = 0; x < cw; x++) {
+      const i = (y * cw + x) * 4;
+      if (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] > 60) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  if (x1 < 0 || x1 - x0 < cw * 0.1) return (sunDiscCache = null); // no usable disc: keep the drawn Sun
+  // Slightly inset so the black sky edge never shows inside the clip.
+  const r = (Math.max(x1 - x0, y1 - y0) / 2 / sc) * 0.97;
+  return (sunDiscCache = { img, cx: ((x0 + x1 + 1) / 2) / sc, cy: ((y0 + y1 + 1) / 2) / sc, r });
 }
 
 export function drawComet(v: View) {

@@ -40,6 +40,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
       ['SPACE', '“Let’s go closer to the warm Sun.” Short tail appears.'],
       ['SPACE', '“Look, it’s growing a tail! Stretch your hands out like a tail.”'],
       ['SPACE', '“The Sun warms the comet and some gas and dust escape. Can you find its tail?” Photo.'],
+      ['(SPACE)', 'Sun photo, if supplied: “NEVER look at the Sun.” Count the sunspots.'],
       ['SPACE', '“Next stop: a great big cloud in space.”'],
     ],
   },

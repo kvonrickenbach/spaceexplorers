@@ -55,6 +55,7 @@
       "alt": "A photograph of a galaxy",
       "hotspots": []
     },
+    { "id": "sun-extra", "chapterId": "comet", "file": "sun.jpg", "role": "extra", "title": "Our Sun", "objectName": "The Sun (taken through a solar filter)", "verified": false, "credit": "", "alt": "A telescope photograph of the Sun with small dark sunspots" },
     { "id": "nebula-extra", "chapterId": "nebula", "file": "nebula-2.jpg", "role": "extra", "title": "Another Space Cloud", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second nebula" },
     { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
     { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },
