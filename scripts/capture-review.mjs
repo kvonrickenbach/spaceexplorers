@@ -1,0 +1,107 @@
+// Captures review evidence from the built file: Moon slice screenshots, a short screen
+// recording of the full Moon sequence, and the printable cue sheet as PDF.
+//   node scripts/capture-review.mjs   (after npm run build)
+import { createRequire } from 'node:module';
+import { mkdirSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const OUT = resolve('docs/review');
+const VID = resolve('test-output/video');
+mkdirSync(OUT, { recursive: true });
+rmSync(VID, { recursive: true, force: true });
+const URL = 'file://' + resolve('dist/index.html');
+const browser = await chromium.launch();
+const wait = (p, ms) => p.waitForTimeout(ms);
+
+// Screenshots at 1920×1080 (ready, small impact, small crater, large impact, comparison).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, offline: true });
+  const p = await ctx.newPage();
+  await p.goto(URL);
+  await p.click('[data-testid=start]');
+  await wait(p, 400);
+  const shot = (n) => p.screenshot({ path: join(OUT, n.replace('.png', '.jpg')), type: 'jpeg', quality: 88 });
+  await shot('01-welcome.png');
+  await p.keyboard.press('Space');
+  await wait(p, 2800);
+  await shot('02-telescope-search.png');
+  await p.keyboard.press('Space');
+  await wait(p, 1200);
+  await shot('03-telescope-found.png');
+  await p.keyboard.press('Space');
+  await wait(p, 1100);
+  await shot('04-telescope-zoom.png');
+  await wait(p, 1800);
+  await p.keyboard.press('Space');
+  await wait(p, 1200);
+  await p.keyboard.press('1');
+  await wait(p, 600);
+  await shot('05-moon-ready-small.png');
+  await p.keyboard.press('Space');
+  await wait(p, 830);
+  await shot('06-moon-small-impact.png');
+  await wait(p, 900);
+  await shot('07-moon-small-crater.png');
+  await p.keyboard.press('3');
+  await wait(p, 500);
+  await shot('08-moon-ready-large.png');
+  await p.keyboard.press('Space');
+  await wait(p, 900);
+  await shot('09-moon-large-impact.png');
+  await wait(p, 1200);
+  await shot('10-moon-small-vs-large.png');
+  await p.keyboard.press('p');
+  await wait(p, 1000);
+  await shot('11-moon-photo-placeholder.png');
+  await ctx.close();
+}
+
+// Screen recording of the Moon sequence at 1280×720.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, offline: true, recordVideo: { dir: VID, size: { width: 1280, height: 720 } } });
+  const p = await ctx.newPage();
+  await p.goto(URL);
+  await p.click('[data-testid=start]');
+  await p.keyboard.press('m');
+  await wait(p, 200);
+  await p.locator('.menu-card').nth(1).click();
+  await wait(p, 2200);
+  await p.keyboard.press('1');
+  await wait(p, 1500);
+  await p.keyboard.press('Space');
+  await wait(p, 2200);
+  await p.keyboard.press('3');
+  await wait(p, 1500);
+  await p.keyboard.press('Space');
+  await wait(p, 2200);
+  await p.keyboard.press('2');
+  await wait(p, 1200);
+  await p.keyboard.press('Space');
+  await wait(p, 2400);
+  await p.keyboard.press('p');
+  await wait(p, 2500);
+  await ctx.close();
+  const f = readdirSync(VID).find((x) => x.endsWith('.webm'));
+  renameSync(join(VID, f), join(OUT, 'moon-sequence.webm'));
+  try {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(OUT, 'moon-sequence.webm'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', '-movflags', '+faststart', join(OUT, 'moon-sequence.mp4')]);
+    rmSync(join(OUT, 'moon-sequence.webm'));
+  } catch {
+    console.log('ffmpeg unavailable — kept .webm');
+  }
+}
+
+// Cue sheet PDF from the app's print stylesheet.
+{
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  await p.goto(URL);
+  await wait(p, 500);
+  await p.emulateMedia({ media: 'print' });
+  await p.pdf({ path: join(OUT, '..', 'presenter-cue-sheet.pdf'), format: 'A4', printBackground: true });
+  await ctx.close();
+}
+await browser.close();
+console.log('review evidence written to docs/review and docs/presenter-cue-sheet.pdf');

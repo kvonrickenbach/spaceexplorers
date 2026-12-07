@@ -1,0 +1,26 @@
+{
+  "_readme": "Approved local audio exports go in src/assets/audio/ with these file names (mp3, wav or ogg; the stem must match). Missing files use the built-in placeholder synth (or silence if that is switched off in setup). Record provenance for each approved file.",
+  "music": {
+    "id": "exploration-loop",
+    "stem": "exploration-loop",
+    "gain": 1.0,
+    "source": "Suno (manual generation by presenter)",
+    "prompt": "See 03-asset-production.md — Suno P0 single loop",
+    "license": "",
+    "generated": "",
+    "approved": false
+  },
+  "effects": [
+    { "id": "rocket-whoosh", "stem": "rocket-whoosh", "cue": "Travel starts", "gain": 0.9, "priority": "P0", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "discovery-chime", "stem": "discovery-chime", "cue": "Telescope target latched", "gain": 0.8, "priority": "P0", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "rock-launch", "stem": "rock-launch", "cue": "Moon throw keydown", "gain": 0.8, "priority": "P0", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "moon-impact", "stem": "moon-impact", "cue": "Rock contact (not keypress)", "gain": 1.0, "priority": "P0", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "star-birth", "stem": "star-birth", "cue": "Visible star ignition (Task C)", "gain": 0.8, "priority": "P0", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "telescope-focus", "stem": "telescope-focus", "cue": "Zoom starts", "gain": 0.6, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "comet-shimmer", "stem": "comet-shimmer", "cue": "Tail expands (Task C)", "gain": 0.7, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "cloud-gather", "stem": "cloud-gather", "cue": "Gather (Task C)", "gain": 0.7, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "galaxy-expand", "stem": "galaxy-expand", "cue": "Star count increases (Task C)", "gain": 0.7, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "camera-complete", "stem": "camera-complete", "cue": "Exposure ends (Task C)", "gain": 0.7, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false },
+    { "id": "finale-chime", "stem": "finale-chime", "cue": "Finale reveal", "gain": 0.7, "priority": "P1", "source": "ElevenLabs (manual)", "license": "", "generated": "", "approved": false }
+  ]
+}

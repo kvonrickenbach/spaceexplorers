@@ -1,0 +1,152 @@
+import mission from './mission.json';
+import audioManifest from './audio-manifest.json';
+
+export type ChapterId = 'welcome' | 'moon' | 'comet' | 'nebula' | 'galaxy' | 'camera' | 'finale';
+
+export interface Hotspot {
+  x: number;
+  y: number;
+  r: number;
+  label?: string;
+}
+
+export interface PhotoEntry {
+  id: string;
+  chapterId: ChapterId;
+  file: string;
+  role: 'hero' | 'extra' | 'exposure';
+  title?: string;
+  objectName?: string;
+  verified?: boolean;
+  credit?: string;
+  prompt?: string;
+  notes?: string;
+  alt?: string;
+  stage?: number;
+  hotspots?: Hotspot[];
+}
+
+export interface ResolvedPhoto extends PhotoEntry {
+  /** Inlined data URL when the file exists, otherwise null (placeholder is drawn instead). */
+  src: string | null;
+}
+
+// Every file under src/assets is inlined at build time (data: URLs), so the release is a
+// single HTML file that works from file:// without fetch.
+const photoFiles = import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+const audioFiles = import.meta.glob('../assets/audio/*.{mp3,wav,ogg,m4a}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+const baseName = (p: string) => p.split('/').pop() ?? p;
+
+const photoByName = new Map<string, string>();
+for (const [path, url] of Object.entries(photoFiles)) photoByName.set(baseName(path).toLowerCase(), url);
+
+const audioByStem = new Map<string, string>();
+for (const [path, url] of Object.entries(audioFiles)) {
+  const stem = baseName(path).replace(/\.[^.]+$/, '').toLowerCase();
+  audioByStem.set(stem, url);
+}
+
+export const photos: ResolvedPhoto[] = (mission.photos as PhotoEntry[]).map((p) => ({
+  ...p,
+  hotspots: p.hotspots ?? [],
+  src: photoByName.get((p.file ?? '').toLowerCase()) ?? null,
+}));
+
+export function photoById(id: string): ResolvedPhoto | undefined {
+  return photos.find((p) => p.id === id);
+}
+
+export function heroFor(chapter: ChapterId): ResolvedPhoto | undefined {
+  return photos.find((p) => p.chapterId === chapter && p.role === 'hero');
+}
+
+export interface AudioEntry {
+  id: string;
+  stem: string;
+  gain: number;
+  cue?: string;
+  priority?: string;
+  url: string | null;
+}
+
+export const musicEntry: AudioEntry = {
+  ...audioManifest.music,
+  url: audioByStem.get(audioManifest.music.stem.toLowerCase()) ?? null,
+};
+
+export const effectEntries: AudioEntry[] = audioManifest.effects.map((e) => ({
+  ...e,
+  url: audioByStem.get(e.stem.toLowerCase()) ?? null,
+}));
+
+/** Preflight report for the setup screen only (never shown in audience mode). */
+export interface PreflightItem {
+  label: string;
+  status: 'ok' | 'missing' | 'warn';
+  detail: string;
+  required: boolean;
+}
+
+export function preflight(): { items: PreflightItem[]; productionReady: boolean } {
+  const items: PreflightItem[] = [];
+  for (const p of photos) {
+    const required = p.role === 'hero';
+    if (!p.src) {
+      items.push({
+        label: `Photo · ${p.title ?? p.id}`,
+        status: required ? 'missing' : 'warn',
+        detail: required
+          ? `Missing hero photo. Add src/assets/photos/${p.file} and rebuild. A labelled placeholder is shown until then.`
+          : `Optional — add src/assets/photos/${p.file} to include it.`,
+        required,
+      });
+    } else if (required && !p.verified) {
+      items.push({
+        label: `Photo · ${p.title ?? p.id}`,
+        status: 'warn',
+        detail: `Present (${p.file}) but object identity not marked verified in mission.json.`,
+        required,
+      });
+    } else {
+      items.push({ label: `Photo · ${p.title ?? p.id}`, status: 'ok', detail: p.file, required });
+    }
+  }
+  const allAudio = [musicEntry, ...effectEntries];
+  for (const a of allAudio) {
+    items.push({
+      label: `Audio · ${a.id}`,
+      status: a.url ? 'ok' : 'warn',
+      detail: a.url ? 'Approved local file bundled' : 'No file — placeholder synth or silence',
+      required: false,
+    });
+  }
+  const productionReady = photos.filter((p) => p.role === 'hero').every((p) => p.src && p.verified);
+  return { items, productionReady };
+}
+
+/** Setup-only: try to decode every bundled photo; returns ids that fail. */
+export function checkPhotoDecoding(): Promise<string[]> {
+  return Promise.all(
+    photos
+      .filter((p) => p.src)
+      .map(
+        (p) =>
+          new Promise<string | null>((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(img.naturalWidth > 0 ? null : p.id);
+            img.onerror = () => resolve(p.id);
+            img.src = p.src!;
+          }),
+      ),
+  ).then((r) => r.filter((x): x is string => !!x));
+}

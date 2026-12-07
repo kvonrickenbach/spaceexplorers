@@ -1,0 +1,65 @@
+{
+  "_readme": "Editable content manifest. Put photo files in src/assets/photos/ using the 'file' names below, then run `npm run release`. Missing files fall back to a clearly labelled placeholder. Do not credit a placeholder to the presenter. 'verified' must be set true only after the object identity has been checked.",
+  "photos": [
+    {
+      "id": "moon-hero",
+      "chapterId": "moon",
+      "file": "moon.jpg",
+      "role": "hero",
+      "title": "The Moon",
+      "objectName": "",
+      "verified": false,
+      "credit": "",
+      "prompt": "Can you find a big crater? A little crater?",
+      "notes": "Ask children to point. Don't name craters unless verified.",
+      "alt": "A photograph of the Moon showing many craters",
+      "hotspots": []
+    },
+    {
+      "id": "comet-hero",
+      "chapterId": "comet",
+      "file": "comet.jpg",
+      "role": "hero",
+      "title": "A Comet",
+      "objectName": "",
+      "verified": false,
+      "credit": "",
+      "prompt": "Can you see its tail?",
+      "alt": "A photograph of a comet with a tail",
+      "hotspots": []
+    },
+    {
+      "id": "nebula-hero",
+      "chapterId": "nebula",
+      "file": "nebula-1.jpg",
+      "role": "hero",
+      "title": "A Space Cloud",
+      "objectName": "",
+      "verified": false,
+      "credit": "",
+      "prompt": "What colors can you see?",
+      "notes": "Must be a verified star-forming region before it is called a place where stars are born.",
+      "alt": "A photograph of a colorful nebula",
+      "hotspots": []
+    },
+    {
+      "id": "galaxy-hero",
+      "chapterId": "galaxy",
+      "file": "galaxy-1.jpg",
+      "role": "hero",
+      "title": "A Galaxy",
+      "objectName": "",
+      "verified": false,
+      "credit": "",
+      "prompt": "Can you trace its shape in the air?",
+      "alt": "A photograph of a galaxy",
+      "hotspots": []
+    },
+    { "id": "nebula-extra", "chapterId": "nebula", "file": "nebula-2.jpg", "role": "extra", "title": "Another Space Cloud", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second nebula" },
+    { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
+    { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },
+    { "id": "exposure-single", "chapterId": "camera", "file": "exposure-single.jpg", "role": "exposure", "stage": 1, "title": "One picture", "credit": "", "alt": "A single short exposure" },
+    { "id": "exposure-stack", "chapterId": "camera", "file": "exposure-stack.jpg", "role": "exposure", "stage": 2, "title": "Many pictures together", "credit": "", "alt": "A stack of exposures" },
+    { "id": "exposure-final", "chapterId": "camera", "file": "exposure-final.jpg", "role": "exposure", "stage": 3, "title": "Finished picture", "credit": "", "alt": "The finished processed photograph" }
+  ]
+}

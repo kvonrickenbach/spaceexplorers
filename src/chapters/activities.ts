@@ -1,0 +1,271 @@
+import type { SceneClock } from '../app/clock';
+import { audio } from '../audio/audio';
+import { mulberry32 } from '../visuals/rng';
+
+/* ------------------------------------------------------------------ */
+/* Telescope Detective                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Fixed, seeded target location (fraction of the viewport), per the visual bible. */
+export const TELESCOPE_TARGET = { x: 0.68, y: 0.37 };
+export const RETICLE_START = { x: 0.42, y: 0.56 };
+export const ASSIST_MS = 850;
+export const HOVER_LATCH_MS = 300;
+
+export type TelescopeStatus = 'searching' | 'assisting' | 'latched';
+
+export class TelescopeActivity {
+  status: TelescopeStatus = 'searching';
+  /** Reticle centre, viewport fractions. */
+  x = RETICLE_START.x;
+  y = RETICLE_START.y;
+  assistFrom = { x: 0, y: 0 };
+  assistStart = 0;
+  latchedAt = -1e9;
+  hoverSince: number | null = null;
+  pointerTarget: { x: number; y: number } | null = null;
+  /** Reticle radius in viewport-short-edge fraction (set by the renderer for hit-testing). */
+  reticleR = 0.12;
+  aspect = 16 / 9;
+  latchCount = 0;
+  private clock: SceneClock;
+
+  constructor(clock: SceneClock) {
+    this.clock = clock;
+  }
+
+  reset() {
+    this.status = 'searching';
+    this.x = RETICLE_START.x;
+    this.y = RETICLE_START.y;
+    this.hoverSince = null;
+    this.pointerTarget = null;
+    this.latchedAt = -1e9;
+  }
+
+  /** Returns true if Space was consumed by the activity. */
+  primary(): boolean {
+    if (this.status === 'searching') {
+      this.status = 'assisting';
+      this.assistFrom = { x: this.x, y: this.y };
+      this.assistStart = this.clock.now;
+      this.pointerTarget = null;
+      this.clock.after(ASSIST_MS, () => {
+        if (this.status === 'assisting') this.latch();
+      });
+      return true;
+    }
+    if (this.status === 'assisting') return true; // locked until latch
+    return false; // latched → Space advances to the zoom
+  }
+
+  isBusy() {
+    return this.status === 'assisting';
+  }
+
+  pointerMove(x: number, y: number) {
+    if (this.status !== 'searching') return;
+    this.pointerTarget = { x, y };
+  }
+
+  private latch() {
+    if (this.status === 'latched') return;
+    this.status = 'latched';
+    this.x = TELESCOPE_TARGET.x;
+    this.y = TELESCOPE_TARGET.y;
+    this.latchedAt = this.clock.now;
+    this.latchCount++;
+    audio.play('discovery-chime');
+  }
+
+  /** Called every frame with the frame delta. */
+  update(dtMs: number) {
+    if (this.status === 'assisting') {
+      const t = Math.min(1, (this.clock.now - this.assistStart) / ASSIST_MS);
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.x = this.assistFrom.x + (TELESCOPE_TARGET.x - this.assistFrom.x) * e;
+      this.y = this.assistFrom.y + (TELESCOPE_TARGET.y - this.assistFrom.y) * e;
+      return;
+    }
+    if (this.status !== 'searching') return;
+    if (this.pointerTarget) {
+      const k = 1 - Math.pow(0.0005, dtMs / 1000); // smooth follow
+      this.x += (this.pointerTarget.x - this.x) * k;
+      this.y += (this.pointerTarget.y - this.y) * k;
+    }
+    // Hover latch: reticle centre near target for ~300 ms (measured in short-edge units).
+    const dx = (this.x - TELESCOPE_TARGET.x) * this.aspect;
+    const dy = this.y - TELESCOPE_TARGET.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < this.reticleR * 0.55) {
+      if (this.hoverSince === null) this.hoverSince = this.clock.now;
+      else if (this.clock.now - this.hoverSince >= HOVER_LATCH_MS) this.latch();
+    } else {
+      this.hoverSince = null;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Telescope zoom                                                      */
+/* ------------------------------------------------------------------ */
+
+export const ZOOM_MS = 1800;
+export const ZOOM_DISSOLVE_MS = 700;
+
+export class ZoomActivity {
+  start = -1e9;
+  private clock: SceneClock;
+  constructor(clock: SceneClock) {
+    this.clock = clock;
+  }
+  play() {
+    this.start = this.clock.now;
+    audio.play('telescope-focus');
+  }
+  finish() {
+    this.start = -1e9;
+  }
+  isBusy() {
+    return this.clock.now - this.start < ZOOM_MS + ZOOM_DISSOLVE_MS;
+  }
+  /** 0..1 zoom progress, 0..1 photo dissolve progress. */
+  progress() {
+    const e = this.clock.now - this.start;
+    return {
+      zoom: Math.min(1, Math.max(0, e / ZOOM_MS)),
+      photo: Math.min(1, Math.max(0, (e - ZOOM_MS) / ZOOM_DISSOLVE_MS)),
+    };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Moon — Crater Makers                                                */
+/* ------------------------------------------------------------------ */
+
+export type RockSize = 1 | 2 | 3;
+
+/** Crater radius as a fraction of the Moon's radius (≈1 : 2 : 3.5). */
+export const CRATER_R: Record<RockSize, number> = { 1: 0.065, 2: 0.13, 3: 0.225 };
+/** Ready-rock diameter as a fraction of the viewport short edge (visual bible: 5 / 8 / 12 %). */
+export const ROCK_D: Record<RockSize, number> = { 1: 0.058, 2: 0.088, 3: 0.125 };
+
+export const FLIGHT_MS = 800;
+export const READY_MS = 1500;
+
+/**
+ * Deterministic impact sites in Moon-disk units (radius = 1, +y down).
+ * The first three never overlap even if all three throws are LARGE.
+ */
+export const IMPACT_SITES: { x: number; y: number }[] = [
+  { x: -0.28, y: 0.02 },
+  { x: 0.3, y: -0.3 },
+  { x: 0.16, y: 0.4 },
+  { x: -0.42, y: -0.44 },
+  { x: 0.55, y: 0.18 },
+  { x: -0.06, y: -0.62 },
+  { x: -0.5, y: 0.46 },
+  { x: 0.02, y: -0.1 },
+];
+
+export interface Crater {
+  x: number;
+  y: number;
+  /** radius, fraction of moon radius */
+  r: number;
+  size: RockSize;
+  seed: number;
+  /** scene-clock time of impact (for the emerge animation) */
+  born: number;
+}
+
+export interface Throw {
+  size: RockSize;
+  start: number;
+  site: { x: number; y: number };
+  seed: number;
+  impacted: boolean;
+}
+
+export class MoonActivity {
+  selected: RockSize = 2;
+  selectedAt = -1e9;
+  craters: Crater[] = [];
+  throwing: Throw | null = null;
+  readyAt = -1e9;
+  impactCount = 0;
+  launches = 0;
+  private clock: SceneClock;
+
+  constructor(clock: SceneClock) {
+    this.clock = clock;
+  }
+
+  reset() {
+    this.cancel();
+    this.craters = [];
+    this.impactCount = 0;
+    this.selected = 2;
+    this.selectedAt = -1e9;
+    this.readyAt = this.clock.now;
+  }
+
+  /** Drop any in-flight throw (navigation away / blackout-safe). Committed craters stay. */
+  cancel() {
+    this.throwing = null;
+  }
+
+  select(size: RockSize) {
+    if (this.selected === size) return;
+    this.selected = size;
+    this.selectedAt = this.clock.now;
+  }
+
+  isBusy() {
+    return this.throwing !== null;
+  }
+
+  nextSite(n: number) {
+    const base = IMPACT_SITES[n % IMPACT_SITES.length];
+    if (n < IMPACT_SITES.length) return base;
+    // After 8 impacts reuse the sequence with small deterministic offsets (overlap allowed).
+    const rnd = mulberry32(1000 + n);
+    return { x: base.x + (rnd() - 0.5) * 0.18, y: base.y + (rnd() - 0.5) * 0.18 };
+  }
+
+  /** Space: always throws while in the Moon beat (locked during a throw). */
+  primary(): boolean {
+    if (this.throwing) return true;
+    const n = this.impactCount + (this.throwing ? 1 : 0);
+    const th: Throw = {
+      size: this.selected,
+      start: this.clock.now,
+      site: this.nextSite(n),
+      seed: 77 + n * 13,
+      impacted: false,
+    };
+    this.throwing = th;
+    this.launches++;
+    audio.play('rock-launch', { rate: th.size === 1 ? 1.15 : th.size === 3 ? 0.85 : 1 });
+    this.clock.after(FLIGHT_MS, () => {
+      if (this.throwing !== th) return;
+      th.impacted = true;
+      this.craters.push({
+        x: th.site.x,
+        y: th.site.y,
+        r: CRATER_R[th.size],
+        size: th.size,
+        seed: th.seed,
+        born: this.clock.now,
+      });
+      this.impactCount++;
+      audio.play('moon-impact', { gain: th.size === 1 ? 0.7 : th.size === 3 ? 1 : 0.85, rate: th.size === 3 ? 0.85 : th.size === 1 ? 1.2 : 1 });
+    });
+    this.clock.after(READY_MS, () => {
+      if (this.throwing !== th) return;
+      this.throwing = null;
+      this.readyAt = this.clock.now;
+    });
+    return true;
+  }
+}
