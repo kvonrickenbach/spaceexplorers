@@ -6,10 +6,11 @@ type Row = [key: string, cue: string];
 
 const PAGE1: { heading: string; rows: Row[] }[] = [
   {
-    heading: '0–5 min · Meet the telescope',
+    heading: '0–5 min · Our school, our rocket, the telescope',
     rows: [
-      ['B … B', 'Show the lens: “It catches light from far away.” Show the camera: “It takes the picture.” B again returns to the welcome screen.'],
-      ['SPACE', '“Hands up! Three, two, one, blast off!” — gentle star travel.'],
+      ['—', '“Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?”'],
+      ['B … B', 'Show the lens: “It catches light from far away.” Show the camera: “It takes the picture.” B again returns to the school.'],
+      ['SPACE', '“Let’s climb aboard. Hands up! Three, two, one, blast off!” — rocket lifts off past the school into the sky.'],
       ['SPACE', '“Where is the Moon? Point!” — circle glides to the Moon, chime. (Or move the circle with the trackpad.)'],
       ['SPACE', '“Make a telescope with your hands!” — zoom to the Moon. “Can you see all those circles?”'],
       ['SPACE', 'Into the crater activity (no travel).'],
@@ -38,8 +39,8 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     ],
   },
   {
-    heading: 'Home',
-    rows: [['—', '“We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” “You are official Space Explorers!” Holds.']],
+    heading: 'Back to school',
+    rows: [['SPACE', '“Let’s fly back home to school.” Rocket lands beside the school. “We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” “You are official Space Explorers!” Holds.']],
   },
   {
     heading: 'Recovery keys',
@@ -58,7 +59,7 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
     <div className={`cue-sheet ${printOnly ? 'print-only' : 'on-screen'}`} aria-hidden={printOnly}>
       <section className="cs-page">
         <div className="cs-head">
-          <strong>LITTLE SPACE EXPLORERS · PRESENTER CUE SHEET</strong>
+          <strong>MKA JUNIOR K BLUE SPACE EXPLORERS · PRESENTER CUE SHEET</strong>
           <span>Draft for the Moon vertical slice · teacher laptop + projector · press each key once, on the cue</span>
         </div>
         {PAGE1.map((g) => (

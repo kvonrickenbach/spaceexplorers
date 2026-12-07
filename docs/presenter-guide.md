@@ -1,10 +1,10 @@
 # Presenter guide — draft for the Moon vertical slice
 
-Matches build 0.2.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
+Matches build 0.3.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
 ## Before the children arrive
-1. Unzip the release; double-click **Little Space Explorers.html** (Chrome or Edge).
+1. Unzip the release; double-click **MKA Junior K Blue Space Explorers.html** (Chrome or Edge).
 2. Setup screen: *Test music* and *Test effects* at room volume; adjust levels. Untick
    *Sound on at start* for a silent show. Adjust photo brightness/contrast only if photos look
    dark on the projector (affects display only, never the files).
@@ -16,8 +16,9 @@ Matches build 0.2.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 
 | Key | Say / do | Screen |
 |---|---|---|
+| — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | School at dusk, rocket on its launch pad. |
 | B … B | Show the lens (“catches light from far away”) and the camera (“takes the picture”). | Calm dark screen; B again returns to the same moment. |
-| Space | “Hands up! Three, two, one, blast off!” | 2.5 s gentle star travel, then search. |
+| Space | “Let’s climb aboard. Hands up! Three, two, one, blast off!” | ~3.4 s lift-off past the school into the night sky, then search. |
 | Space (or trackpad) | “Where is the Moon? Point!” | Circle glides to the Moon; one chime. |
 | Space | “Make a telescope with your hands!” | ~2 s zoom to the Moon picture. |
 | Space | “Can you see all those circles?” | Into the crater activity (no travel). |
@@ -30,7 +31,7 @@ Matches build 0.2.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 | Space | “Next stop: an icy space rock. Ready to fly?” | Travel. |
 
 Comet, space cloud, galaxy and camera are **placeholders** in this build (scene → labelled
-placeholder photo → travel). Home shows Earth and the discovered destinations.
+placeholder photo → travel; the rocket rides along during every trip). The last trip lands the rocket back beside the school, where the discovered destinations light up.
 
 ## Recovery keys
 - **B** blackout on/off (pauses everything; returns to the exact moment). Only B, S, F work while dark.

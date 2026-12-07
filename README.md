@@ -1,4 +1,4 @@
-# Little Space Explorers
+# MKA Junior K Blue Space Explorers
 
 Presenter-led, 30-minute space expedition for a Pre-K classroom: a teacher laptop mirrored
 to a projector, keyboard-first, fully offline. Spec: PRD v0.3 + pre-production supplement 1.0
@@ -13,13 +13,13 @@ See [`docs/STATUS.md`](docs/STATUS.md) before doing anything else.
 npm ci              # install exact locked dependencies
 npm run dev         # live dev server (http://localhost:5173)
 npm run build       # typecheck + single-file offline build → dist/index.html
-npm run release     # build + portable ZIP → release/little-space-explorers-<version>-draft.zip
+npm run release     # build + portable ZIP → release/mka-junior-k-blue-space-explorers-<version>-draft.zip
 npm run test:e2e    # automated A/B acceptance checks against the build (needs Playwright + Chromium installed)
 node scripts/capture-review.mjs   # regenerate docs/review screenshots, Moon clip and cue-sheet PDF
 ```
 
 The teacher's laptop needs **none** of this: unzip the release and double-click
-`Little Space Explorers.html`. Everything (code, font, photos, audio) is inlined in that one file.
+`MKA Junior K Blue Space Explorers.html`. Everything (code, font, photos, audio) is inlined in that one file.
 
 ## Adding the real photos and sounds
 

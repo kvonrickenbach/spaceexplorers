@@ -27,6 +27,8 @@ export interface Beat {
   music: boolean;
   /** Arrive via the shared star-travel transition when advancing forward. */
   travelIn?: boolean;
+  /** Arrive via the rocket lift-off from the school (first leg only). */
+  launchIn?: boolean;
   /** Photo shown on this beat (photo scenes and the telescope zoom). */
   photoId?: string;
   /** Short title that briefly appears on arrival. */
@@ -47,12 +49,12 @@ export const BEATS: Beat[] = [
     chapter: 'welcome',
     scene: 'welcome',
     music: true,
-    title: 'Little Space Explorers',
-    primaryLabel: 'Blast off (travel to the telescope search)',
+    title: 'MKA Junior K Blue Space Explorers',
+    primaryLabel: 'Blast off (rocket lifts off from school, then the telescope search)',
     notes: {
-      say: '“Hi! I take pictures of things in space. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then: “Hands up. Three, two, one, blast off!”',
+      say: '“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?” Show the real lens and camera (press B for a calm dark screen while you do). Then: “Let’s climb aboard. Hands up. Three, two, one, blast off!”',
       key: 'B / B for the telescope demo · Space on “blast off”',
-      response: 'Gentle 2–3 s star travel, then the telescope search waits.',
+      response: 'Rocket lifts off past the school into the night sky (~3.4 s), then the telescope search waits.',
     },
   },
   {
@@ -60,7 +62,7 @@ export const BEATS: Beat[] = [
     chapter: 'welcome',
     scene: 'search',
     music: true,
-    travelIn: true,
+    launchIn: true,
     primaryLabel: 'Assisted find (reticle glides to the Moon)',
     notes: {
       say: '“The Moon is hiding in the sky. Can you point to it?” If no response: “Let’s look over here.”',
@@ -187,9 +189,9 @@ export const BEATS: Beat[] = [
     title: 'Official Space Explorers!',
     primaryLabel: 'Hold (end of show)',
     notes: {
-      say: '“We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” End with “You are official Space Explorers!”',
+      say: '“Let’s fly back home to school.” … “We’re back! We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” End with “You are official Space Explorers!”',
       key: 'Nothing — hold for questions',
-      response: 'Earth and discovered destinations hold.',
+      response: 'Rocket parked back beside the school; discovered destinations light up.',
     },
   },
 ];
@@ -197,13 +199,13 @@ export const BEATS: Beat[] = [
 export const CHAPTER_ORDER: ChapterId[] = ['welcome', 'moon', 'comet', 'nebula', 'galaxy', 'camera', 'finale'];
 
 export const CHAPTER_LABEL: Record<ChapterId, string> = {
-  welcome: 'Telescope',
+  welcome: 'School',
   moon: 'Moon',
   comet: 'Comet',
   nebula: 'Space Cloud',
   galaxy: 'Galaxy',
   camera: 'Camera',
-  finale: 'Home',
+  finale: 'Back to School',
 };
 
 export function firstBeatOf(chapter: ChapterId): number {

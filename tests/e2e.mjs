@@ -25,7 +25,7 @@ if (!existsSync(src)) {
 // With an explicit path, test that file in place; otherwise copy the build into a folder with spaces.
 let target = src;
 if (!process.argv[2]) {
-  const dir = join(OUT, 'Folder With Spaces', 'Little Space Explorers');
+  const dir = join(OUT, 'Folder With Spaces', 'MKA Junior K Blue Space Explorers');
   mkdirSync(dir, { recursive: true });
   target = join(dir, 'index.html');
   cpSync(src, target);
@@ -94,7 +94,7 @@ try {
     /* ---------------- A07 audio ---------------- */
     const a0 = await page.evaluate(() => window.__lse.audio());
     // Before Start the context was never created; after Start it is unlocked.
-    await key(page, 'Space'); // welcome → travel (whoosh)
+    await key(page, 'Space'); // welcome → launch (whoosh)
     await wait(page, 120);
     const a1 = await au(page);
     await key(page, 's');
@@ -118,7 +118,7 @@ try {
   {
     const { ctx, page } = await newPage();
     await start(page);
-    await key(page, 'Space'); // travel to T01
+    await key(page, 'Space'); // school lift-off to T01
     await wait(page, 900);
     const before = await st(page);
     await key(page, 'b');
@@ -133,20 +133,20 @@ try {
     await key(page, 'b');
     await wait(page, 100);
     const resumed = await st(page);
-    await wait(page, 2200);
+    await wait(page, 3000);
     const after = await st(page);
     const pass =
-      before.transition === 'travel' &&
+      before.transition === 'launch' &&
       bOn.blackout &&
       aOn.blackoutGain < 0.6 &&
       during.beat === before.beat &&
-      during.transition === 'travel' &&
+      during.transition === 'launch' &&
       during.overlay === null &&
       Math.abs(during.clock - bOn.clock) < 50 &&
-      resumed.transition === 'travel' &&
+      resumed.transition === 'launch' &&
       after.transition === null &&
       after.beat === 'T01';
-    record('A06', 'B during travel freezes and restores the same beat; other keys ignored', pass, `audio blackout gain=${aOn.blackoutGain.toFixed(3)}; travel frozen for 3 s (clock ${bOn.clock}→${during.clock}); Space/Right/M ignored while blank (beat ${during.beat}, overlay ${during.overlay}); after B travel resumed and landed on ${after.beat}`);
+    record('A06', 'B during lift-off freezes and restores the same beat; other keys ignored', pass, `audio blackout gain=${aOn.blackoutGain.toFixed(3)}; lift-off frozen for 3 s (clock ${bOn.clock}→${during.clock}); Space/Right/M ignored while blank (beat ${during.beat}, overlay ${during.overlay}); after B lift-off resumed and landed on ${after.beat}`);
     await ctx.close();
   }
 
@@ -155,7 +155,7 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await key(page, 'Space');
-    await wait(page, 2700);
+    await wait(page, 3600);
     const s1 = await st(page);
     const e0 = (await au(page)).effectsPlayed;
     // Trackpad path: move pointer to the target and rest > 300 ms.
@@ -302,7 +302,7 @@ try {
     await wait(page, 400);
     const fs1 = await page.evaluate(() => !!document.fullscreenElement);
     await key(page, 'Space');
-    await wait(page, 2700);
+    await wait(page, 3600);
     const s1 = await st(page);
     await key(page, 'f');
     await wait(page, 400);

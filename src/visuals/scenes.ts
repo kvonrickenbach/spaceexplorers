@@ -11,7 +11,6 @@ import {
 import {
   PAL,
   craterTransform,
-  drawEarth,
   drawIcon,
   drawRock,
   drawTwinkles,
@@ -21,7 +20,8 @@ import {
   starfield,
   type IconKind,
 } from './art';
-import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
+import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
+import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 export const FONT = '"Nunito", "Avenir Next Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif';
 
@@ -146,13 +146,20 @@ export function progressStrip(v: View, cx: number, cy: number) {
 /* Welcome                                                              */
 /* ------------------------------------------------------------------ */
 
+function twoLineTitle(v: View, alpha: number, y: number) {
+  title(v, 'MKA Junior K Blue', v.w * 0.5, y, 'center', 0.7, alpha);
+  title(v, 'Space Explorers', v.w * 0.5, y + v.S * 0.085, 'center', 1.15, alpha);
+}
+
 function drawWelcome(v: View) {
-  const { w, h, S } = v;
+  const { ctx, w, h, S, now, still } = v;
   background(v);
-  const R = S * 0.72;
-  drawEarth(v.ctx, w * 0.1, h + R * 0.42, R);
-  title(v, 'Little Space Explorers', w * 0.56, h * 0.34, 'center', 1.15, arrivalTitleAlpha(v, true));
-  progressStrip(v, w * 0.62, h * 0.82);
+  duskSky(ctx, w, h, 1);
+  drawSchoolWorld(ctx, w, h, 0, false);
+  const L = schoolLayout(w, h);
+  const bob = still ? 0 : Math.sin(now / 900) * S * 0.0015;
+  drawRocket(ctx, L.padX, L.rocketRestY + bob, L.rocketH, 0, now);
+  twoLineTitle(v, arrivalTitleAlpha(v, true), h * 0.14);
 }
 
 /* ------------------------------------------------------------------ */
@@ -469,12 +476,15 @@ function drawCameraPlaceholder(v: View) {
 }
 
 function drawFinale(v: View) {
-  const { w, h, S } = v;
+  const { ctx, w, h, S, now } = v;
   background(v);
-  const R = S * 0.62;
-  drawEarth(v.ctx, w * 0.5, h + R * 0.5, R);
-  title(v, 'Official Space Explorers!', w * 0.5, h * 0.2, 'center', 1.1, arrivalTitleAlpha(v, true));
-  progressStrip(v, w * 0.5, h * 0.44);
+  duskSky(ctx, w, h, 1, true);
+  drawSchoolWorld(ctx, w, h, 0, true);
+  const L = schoolLayout(w, h);
+  drawRocket(ctx, L.padX, L.rocketRestY, L.rocketH, 0, now);
+  title(v, 'Official Space Explorers!', w * 0.5, h * 0.13, 'center', 1.1, arrivalTitleAlpha(v, true));
+  progressStrip(v, w * 0.5, h * 0.3);
+  void S;
 }
 
 function drawPhotoMatte(v: View) {
@@ -553,6 +563,43 @@ function drawTravel(v: View, p: number) {
     ctx.stroke();
   }
   ctx.restore();
+  // Our rocket rides along in the lower centre.
+  const ra = clamp(p / 0.15) * (1 - clamp((p - 0.72) / 0.2));
+  if (ra > 0) {
+    ctx.save();
+    ctx.globalAlpha *= ra;
+    const bob = Math.sin(v.now / 300) * S * 0.006;
+    drawRocket(ctx, cx, h * 0.64 + bob, S * 0.24, 0.6 + 0.4 * sp, v.now, -0.08);
+    ctx.restore();
+  }
+}
+
+/**
+ * Lift-off from school (first leg): engine puffs, rocket climbs while the school
+ * and ground slide away below and the dusk sky deepens into space.
+ */
+function drawLaunch(v: View, p: number, toScene: SceneKind) {
+  const { ctx, w, h, S, now } = v;
+  const L = schoolLayout(w, h);
+  const pan = easeIn(clamp((p - 0.12) / 0.6));
+  background(v);
+  duskSky(ctx, w, h, 1 - pan);
+  const dy = pan * h * 1.25;
+  drawSchoolWorld(ctx, w, h, dy, false);
+  drawPuffs(ctx, L.padX, L.groundY - S * 0.035 + dy, S, clamp(p / 0.6));
+  const rise = easeInOut(clamp((p - 0.06) / 0.55));
+  let ry = lerp(L.rocketRestY, h * 0.45, rise);
+  ry -= easeIn(clamp((p - 0.62) / 0.3)) * h * 0.85;
+  const rx = lerp(L.padX, w * 0.6, rise);
+  const flame = clamp(p / 0.06);
+  drawRocket(ctx, rx, ry, L.rocketH * lerp(1, 0.8, rise), flame, now, rise * 0.06);
+  const inA = easeInOut(clamp((p - 0.74) / 0.26));
+  if (inA > 0) {
+    ctx.save();
+    ctx.globalAlpha = inA;
+    SCENES[toScene](v);
+    ctx.restore();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -575,6 +622,10 @@ export function drawFrame(v: View) {
     ctx.globalAlpha = easeInOut(p);
     SCENES[toScene](v);
     ctx.restore();
+    return;
+  }
+  if (tr.kind === 'launch') {
+    drawLaunch(v, p, toScene);
     return;
   }
   // travel

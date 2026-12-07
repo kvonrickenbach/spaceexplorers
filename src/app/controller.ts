@@ -8,7 +8,7 @@ import { loadSettings, saveSettings, type Settings } from './settings';
 export type Overlay = null | 'help' | 'notes' | 'menu';
 
 export interface Transition {
-  kind: 'travel' | 'dissolve';
+  kind: 'travel' | 'launch' | 'dissolve';
   start: number;
   duration: number;
   fromBeat: number;
@@ -17,6 +17,7 @@ export interface Transition {
 
 export const TRAVEL_MS = 2500;
 export const DISSOLVE_MS = 600;
+export const LAUNCH_MS = 3400;
 
 /**
  * Central presentation controller. Every key, button and pointer action is
@@ -136,26 +137,26 @@ export class Controller {
     audio.stopAllEffects();
   }
 
-  private enterBeat(index: number, via: 'travel' | 'dissolve' | 'cut' | 'back' | 'forward') {
+  private enterBeat(index: number, via: 'travel' | 'launch' | 'dissolve' | 'cut' | 'back' | 'forward') {
     const from = this.beatIndex;
     this.cancelInFlight();
     this.beatIndex = index;
     this.beatEnteredAt = this.clock.now;
     const beat = this.beat;
     this.transition = null;
-    if ((via === 'travel' || via === 'dissolve') && from !== index) {
-      const kind = via === 'travel' && !this.reducedMotion ? 'travel' : 'dissolve';
+    if ((via === 'travel' || via === 'launch' || via === 'dissolve') && from !== index) {
+      const kind = via !== 'dissolve' && !this.reducedMotion ? via : 'dissolve';
       this.transition = {
         kind,
         start: this.clock.now,
-        duration: kind === 'travel' ? TRAVEL_MS : DISSOLVE_MS,
+        duration: kind === 'travel' ? TRAVEL_MS : kind === 'launch' ? LAUNCH_MS : DISSOLVE_MS,
         fromBeat: from,
         toBeat: index,
       };
-      if (kind === 'travel') audio.play('rocket-whoosh');
+      if (kind === 'travel' || kind === 'launch') audio.play('rocket-whoosh');
     }
     // Music: travel always has music; holds follow the beat declaration.
-    audio.setBeatMusic(beat.music || this.transition?.kind === 'travel');
+    audio.setBeatMusic(beat.music || this.transition?.kind === 'travel' || this.transition?.kind === 'launch');
     if (beat.scene === 'zoom') {
       if (via === 'forward' && !this.reducedMotion) this.zoom.play();
       else this.zoom.finish();
@@ -188,7 +189,7 @@ export class Controller {
     if (this.beatIndex >= BEATS.length - 1) return;
     const target = this.beatIndex + 1;
     const nb = BEATS[target];
-    this.enterBeat(target, nb.travelIn ? 'travel' : nb.scene === 'zoom' ? 'forward' : 'dissolve');
+    this.enterBeat(target, nb.launchIn ? 'launch' : nb.travelIn ? 'travel' : nb.scene === 'zoom' ? 'forward' : 'dissolve');
   }
 
   /** Left arrow: return one beat (no travel animation). */

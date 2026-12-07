@@ -42,8 +42,8 @@ export function App() {
 /* Icons for DOM menus                                                  */
 /* ------------------------------------------------------------------ */
 
-const CHAPTER_ICON: Record<ChapterId, IconKind | 'telescope' | 'camera' | 'earth'> = {
-  welcome: 'telescope',
+const CHAPTER_ICON: Record<ChapterId, IconKind | 'school' | 'camera' | 'earth'> = {
+  welcome: 'school',
   moon: 'moon',
   comet: 'comet',
   nebula: 'nebula',
@@ -52,7 +52,7 @@ const CHAPTER_ICON: Record<ChapterId, IconKind | 'telescope' | 'camera' | 'earth
   finale: 'earth',
 };
 
-function IconCanvas({ kind, size, lit = true }: { kind: IconKind | 'telescope' | 'camera' | 'earth'; size: number; lit?: boolean }) {
+function IconCanvas({ kind, size, lit = true }: { kind: IconKind | 'school' | 'camera' | 'earth'; size: number; lit?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!;
@@ -63,16 +63,20 @@ function IconCanvas({ kind, size, lit = true }: { kind: IconKind | 'telescope' |
     ctx.scale(d, d);
     ctx.clearRect(0, 0, size, size);
     const m = size / 2;
-    if (kind === 'telescope') {
-      ctx.strokeStyle = PAL.teal;
-      ctx.lineWidth = size * 0.07;
-      ctx.beginPath();
-      ctx.arc(m, m, size * 0.32, 0, Math.PI * 2);
-      ctx.stroke();
+    if (kind === 'school') {
+      ctx.fillStyle = '#C47E63';
+      ctx.fillRect(size * 0.14, size * 0.42, size * 0.72, size * 0.36);
       ctx.fillStyle = PAL.cream;
       ctx.beginPath();
-      ctx.arc(m, m, size * 0.11, 0, Math.PI * 2);
+      ctx.moveTo(size * 0.36, size * 0.42);
+      ctx.lineTo(m, size * 0.24);
+      ctx.lineTo(size * 0.64, size * 0.42);
+      ctx.closePath();
       ctx.fill();
+      ctx.fillStyle = '#F3C77A';
+      for (const x of [0.2, 0.32, 0.6, 0.72]) ctx.fillRect(size * x, size * 0.5, size * 0.07, size * 0.1);
+      ctx.fillStyle = '#2F5E98';
+      ctx.fillRect(size * 0.45, size * 0.6, size * 0.1, size * 0.18);
     } else if (kind === 'camera') {
       ctx.fillStyle = '#C9CFDA';
       ctx.beginPath();
@@ -350,7 +354,7 @@ function SetupScreen() {
     <div className="setup" data-testid="setup">
       <div className="setup-inner">
         <header>
-          <h1>Little Space Explorers</h1>
+          <h1>MKA Junior K Blue Space Explorers</h1>
           <p className="sub">Presenter setup — do this before the projector is showing the class.</p>
           <button className="start" data-testid="start" onClick={() => void c.startShow()} autoFocus>
             Start the show ▶

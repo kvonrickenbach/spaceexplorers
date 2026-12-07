@@ -1,7 +1,7 @@
 {
-  "name": "little-space-explorers",
+  "name": "mka-junior-k-blue-space-explorers",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Presenter-led preschool space expedition (offline browser app)",
   "scripts": {
