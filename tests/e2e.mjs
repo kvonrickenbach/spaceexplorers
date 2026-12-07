@@ -1,4 +1,4 @@
-// Automated acceptance checks for Milestones A/B (A01–A09, B01–B06 where automatable).
+// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C06 where automatable).
 // Runs the BUILT single-file release from a folder whose path contains spaces, under
 // file://, with the browser context forced offline and every request logged.
 //
@@ -414,6 +414,292 @@ try {
     const s3 = await st(page);
     record('A09', 'Reduced motion: dissolves instead of travel/zoom; same key flow', s0.reducedMotion && s1.transition === 'dissolve' && s2.beat === 'T01' && s2.transition === null && s3.beat === 'T02' && !s3.zoomBusy, `system preference honoured=${s0.reducedMotion}; travel→${s1.transition} (0.6 s); zoom skipped to held photo=${!s3.zoomBusy}; setup also offers a manual override`);
     await ctx.close();
+  }
+
+  /* ================= Task C ================= */
+  const toChapter = async (page, i) => {
+    await key(page, 'm');
+    await wait(page, 150);
+    await page.locator('.menu-card').nth(i).click();
+    await wait(page, 900);
+  };
+  // Mean luminance of small squares on the stage canvas (CSS px; tests run at DPR 1).
+  const lum = (page, pts, r = 6) =>
+    page.evaluate(
+      ([pts, r]) => {
+        const c = document.querySelector('canvas.stage');
+        const ctx = c.getContext('2d');
+        return pts.map(([x, y]) => {
+          const d = ctx.getImageData(Math.round(x - r), Math.round(y - r), r * 2, r * 2).data;
+          let t = 0;
+          for (let i = 0; i < d.length; i += 4) t += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          return t / (d.length / 4);
+        });
+      },
+      [pts, r],
+    );
+  // Whole-frame stats: mean luminance, bright-pixel count, share of bright pixels near the centre.
+  const frameStats = (page, thr = 110) =>
+    page.evaluate((thr) => {
+      const c = document.querySelector('canvas.stage');
+      const { width: w, height: h } = c;
+      const d = c.getContext('2d').getImageData(0, 0, w, h).data;
+      let t = 0, n = 0, inner = 0;
+      const R = Math.min(w, h) * 0.5;
+      for (let y = 0; y < h; y += 2)
+        for (let x = 0; x < w; x += 2) {
+          const i = (y * w + x) * 4;
+          const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          t += l;
+          if (l > thr) {
+            n++;
+            if (Math.hypot(x - w / 2, y - h / 2) < R) inner++;
+          }
+        }
+      return { mean: t / ((w * h) / 4), bright: n, innerShare: n ? inner / n : 0 };
+    }, thr);
+
+  /* ---------------- C01 comet ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 2);
+    await wait(page, 8000); // no automatic progression
+    const idle = await st(page);
+    const ev = [];
+    let ok = idle.beat === 'C01' && idle.comet.stage === 0;
+    let locked = true;
+    for (const sIdx of [0, 1, 2]) {
+      if (sIdx > 0) {
+        await key(page, 'Space');
+        await wait(page, 250);
+        await key(page, 'Space'); // mid-step: must be ignored
+        const mid = await st(page);
+        locked &&= mid.comet.stage === sIdx;
+        await wait(page, 1300);
+      }
+      const pose = await page.evaluate((s) => window.__lse.cometPose(s), sIdx);
+      const { p, away, len, sun, nucleusR } = pose;
+      const off = Math.max(len * 0.45, nucleusR * 2.2);
+      const [tail, front] = await lum(page, [
+        [p.x + away.x * off, p.y + away.y * off],
+        [p.x - away.x * off, p.y - away.y * off],
+      ]);
+      const gap = Math.hypot(p.x - sun.x, p.y - sun.y) - sun.r - nucleusR;
+      const sep = gap >= nucleusR * 2;
+      const pointsAway = sIdx === 0 ? true : tail > front + 15;
+      ok &&= sep && pointsAway;
+      ev.push(`stage ${sIdx}: tail-side lum ${tail.toFixed(0)} vs Sun-side ${front.toFixed(0)}, tail len ${(len / 7.2).toFixed(0)}% of short edge, gap to Sun ${(gap / nucleusR).toFixed(1)} nucleus radii`);
+    }
+    await page.screenshot({ path: join(OUT, 'c01-comet-near-720p.png') });
+    await key(page, 'Space');
+    await wait(page, 800);
+    const ph = await st(page);
+    ok &&= locked && ph.beat === 'C04' && ph.discovered.includes('comet');
+    record('C01', 'Comet: staged, no auto progression; tail grows and points away from the Sun at every position', ok, `8 s idle → stage ${idle.comet.stage}; Space during a step ignored=${locked}; ${ev.join('; ')}; Space at the last stage → ${ph.beat} (comet discovered=${ph.discovered.includes('comet')})`);
+    await ctx.close();
+  }
+
+  /* ---------------- C02 nebula ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 3);
+    await wait(page, 4800); // let the arrival title fade
+    const W = 1280, H = 720;
+    const outerPts = [[0.12 * W, 0.45 * H], [0.88 * W, 0.55 * H], [0.3 * W, 0.68 * H], [0.75 * W, 0.32 * H], [0.2 * W, 0.35 * H], [0.82 * W, 0.66 * H]];
+    const centre = [[0.5 * W, 0.5 * H]];
+    const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    const o0 = mean(await lum(page, outerPts, 30));
+    const c0 = (await lum(page, centre, 30))[0];
+    const f0 = await frameStats(page);
+    await key(page, 'Space');
+    await wait(page, 1300);
+    const c1 = (await lum(page, centre, 30))[0];
+    await key(page, 'Space');
+    await wait(page, 1300);
+    const o2 = mean(await lum(page, outerPts, 30));
+    const c2 = (await lum(page, centre, 30))[0];
+    const f2 = await frameStats(page);
+    await key(page, 'Space'); // ignite
+    let maxMean = 0;
+    for (let i = 0; i < 20; i++) {
+      maxMean = Math.max(maxMean, (await frameStats(page)).mean);
+      await wait(page, 90);
+    }
+    const c3 = (await lum(page, centre, 8))[0];
+    const s3 = await st(page);
+    await page.screenshot({ path: join(OUT, 'c02-nebula-star-720p.png') });
+    // Reset during ignition
+    await key(page, 'r');
+    await key(page, 'Space');
+    await wait(page, 1200);
+    await key(page, 'Space');
+    await wait(page, 1200);
+    await key(page, 'Space');
+    await wait(page, 400);
+    const midIgn = await st(page);
+    await key(page, 'r');
+    const afterR = await st(page);
+    await wait(page, 120);
+    const aR = await au(page);
+    await wait(page, 1500);
+    const later = await st(page);
+    const clump = c2 > c0 + 12 && c1 > c0;
+    const cloudStays = o2 > o0 * 0.6;
+    const noFlash = maxMean - f2.mean < 20;
+    const starSeparate = s3.nebula.stage === 3 && c3 > 200;
+    const resetOk = midIgn.nebula.busy && afterR.nebula.stage === 0 && later.nebula.stage === 0 && aR.activeEffects === 0;
+    record('C02', 'Space cloud: clump gathers, cloud stays, separate soft ignition (no flash); R during ignition', clump && cloudStays && noFlash && starSeparate && resetOk, `centre lum ${c0.toFixed(0)}→${c1.toFixed(0)}→${c2.toFixed(0)} (clump); outer cloud lum ${o0.toFixed(0)}→${o2.toFixed(0)} (kept ${((o2 / o0) * 100).toFixed(0)}%); frame mean before ignition ${f2.mean.toFixed(1)}, max during ${maxMean.toFixed(1)} (+${(maxMean - f2.mean).toFixed(1)}, no full-screen flash); star core lum ${c3.toFixed(0)}; R mid-ignition → stage ${afterR.nebula.stage}, effects ${aR.activeEffects}, still ${later.nebula.stage} 1.5 s later. (whole-frame mean at start ${f0.mean.toFixed(1)})`);
+    await ctx.close();
+  }
+
+  /* ---------------- C03 galaxy ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 4);
+    await wait(page, 4800);
+    const stats = [await frameStats(page)];
+    let oneStep = true;
+    for (let sIdx = 1; sIdx <= 4; sIdx++) {
+      await key(page, 'Space');
+      await repeatKey(page, ' ', 'Space', 6);
+      await key(page, 'Space');
+      const m = await st(page);
+      oneStep &&= m.galaxy.stage === sIdx;
+      await wait(page, sIdx === 4 ? 2600 : 1200);
+      stats.push(await frameStats(page));
+    }
+    await page.screenshot({ path: join(OUT, 'c03-galaxy-720p.png') });
+    const b = stats.map((x) => x.bright);
+    const escalates = b[1] > b[0] && b[2] > b[1] * 1.5 && b[3] > b[2] * 1.5;
+    const silhouette = stats[4].innerShare > 0.85 && stats[4].innerShare > stats[3].innerShare + 0.2;
+    await key(page, 'Space');
+    await wait(page, 800);
+    const ph = await st(page);
+    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact galaxy silhouette', escalates && silhouette && oneStep && ph.beat === 'G06', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → final ${(stats[4].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; then Space → ${ph.beat}. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
+    await ctx.close();
+  }
+
+  /* ---------------- C04 camera ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 5);
+    const mode = await page.evaluate(() => window.__lse.cameraMode());
+    await key(page, 'Space');
+    await wait(page, 4700);
+    const at47 = await st(page);
+    await wait(page, 600);
+    const at53 = await st(page);
+    const a1 = await au(page);
+    await key(page, 'Space');
+    await wait(page, 5300);
+    await key(page, 'Space');
+    await wait(page, 5800);
+    const fin = await st(page);
+    const filt = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=photo-viewer] img')).filter);
+    // Skip paths
+    await toChapter(page, 5);
+    await key(page, 'Space');
+    await wait(page, 1000);
+    await key(page, 'ArrowRight');
+    await wait(page, 700);
+    const skipR = await st(page);
+    await toChapter(page, 5);
+    await key(page, 'p');
+    await wait(page, 700);
+    const skipP = await st(page);
+    const timing = at47.camera.exposing && at47.camera.stage === 0 && !at53.camera.exposing && at53.camera.stage === 1;
+    const ok = timing && a1.lastEffect === 'camera-complete' && fin.beat === 'E04' && (filt === 'none' || filt === '') && skipR.beat === 'E04' && skipP.beat === 'E04' && skipR.pendingTasks === 0;
+    record('C04', 'Camera: 5 s exposure from the press, click at end, labelled pretend fallback, final unchanged, skip works', ok, `mode=${mode} (no matched frames supplied → "Pretend exposure — illustration" label on screen); at 4.7 s exposing=${at47.camera.exposing}, at 5.3 s stage=${at53.camera.stage} with ${a1.lastEffect}; after 3 exposures → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; Right mid-exposure → ${skipR.beat} (pending timers ${skipR.pendingTasks}); P → ${skipP.beat}. Matched-frame crop check needs real exposure files (not supplied).`);
+    await ctx.close();
+  }
+
+  /* ---------------- C05 navigation mid-action ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    const errs0 = pageErrors.length;
+    const ev = [];
+    let ok = true;
+    const cases = [
+      [2, 'ArrowRight', 'comet'],
+      [3, 'ArrowLeft', 'nebula'],
+      [4, 'jump', 'galaxy'],
+      [5, 'r', 'camera'],
+      [5, 'ArrowLeft', 'camera'],
+      [6, 'jump', 'finale'],
+    ];
+    for (const [ch, how, name] of cases) {
+      await toChapter(page, ch);
+      await key(page, 'Space');
+      await wait(page, 300);
+      if (how === 'jump') await toChapter(page, 1);
+      else await key(page, how);
+      const a = await au(page);
+      await wait(page, how === 'r' ? 5500 : 300);
+      const s1 = await st(page);
+      // Keys still work afterwards, and a fresh visit starts at stage 0.
+      await toChapter(page, ch);
+      const s2 = await st(page);
+      const stage = s2[name].stage;
+      await key(page, 'Space');
+      await wait(page, 200);
+      const s3 = await st(page);
+      const fresh = stage === 0 && (s3[name].stage === 1 || s3[name].exposing === true);
+      const pass = a.activeEffects === 0 && fresh && (how !== 'r' || (s1[name].stage === 0 && !s1[name].exposing));
+      ok &&= pass;
+      ev.push(`${name}+${how}: effects ${a.activeEffects}, revisit stage ${stage}, Space works=${fresh}`);
+      await key(page, 'r');
+    }
+    // discovery on hero reveal
+    await toChapter(page, 3);
+    await key(page, 'p');
+    await wait(page, 700);
+    const d = await st(page);
+    ok &&= d.discovered.includes('nebula') && pageErrors.length === errs0;
+    record('C05', 'Navigate / jump / reset every new scene mid-action', ok, `${ev.join('; ')}; P on the space cloud → discovered=${JSON.stringify(d.discovered)}; new page errors=${pageErrors.length - errs0}`);
+    await ctx.close();
+  }
+
+  /* ---------------- C06 full route, sound on and off ---------------- */
+  {
+    const runRoute = async (soundOff) => {
+      const { ctx, page } = await newPage({ width: 1280, height: 720 });
+      await start(page);
+      if (soundOff) await key(page, 's');
+      const t0 = Date.now();
+      const visited = [];
+      let presses = 0;
+      let throws = 0;
+      for (let guard = 0; guard < 120; guard++) {
+        await page.waitForFunction(() => {
+          const s = window.__lse.state();
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy;
+        }, null, { timeout: 15000 });
+        const s = await st(page);
+        if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
+        if (s.beat === 'F02') break;
+        if (s.beat === 'M01' && throws >= 2) {
+          await key(page, 'ArrowRight');
+        } else {
+          if (s.beat === 'M01') throws++;
+          await key(page, 'Space');
+          presses++;
+        }
+        await wait(page, 120);
+      }
+      const end = await st(page);
+      const ms = Date.now() - t0;
+      await ctx.close();
+      return { visited, presses, ms, end: end.beat, discovered: end.discovered, sound: end.settings.soundEnabled };
+    };
+    const on = await runRoute(false);
+    const off = await runRoute(true);
+    const same = on.visited.join() === off.visited.join();
+    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 4, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Optional extra photos absent → N06/G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

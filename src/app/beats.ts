@@ -6,11 +6,12 @@ export type SceneKind =
   | 'zoom'
   | 'moon'
   | 'photo'
-  | 'comet-placeholder'
-  | 'nebula-placeholder'
-  | 'galaxy-placeholder'
-  | 'camera-placeholder'
-  | 'finale';
+  | 'comet'
+  | 'nebula'
+  | 'galaxy'
+  | 'camera'
+  | 'finale'
+  | 'collage';
 
 export interface BeatNotes {
   say: string;
@@ -37,10 +38,12 @@ export interface Beat {
   primaryLabel: string;
   notes: BeatNotes;
   placeholder?: boolean;
+  /** Optional extra photo: skipped automatically when its file is not supplied. */
+  optional?: boolean;
 }
 
 /**
- * The linear default route. Comet → finale are Task C placeholders at this checkpoint.
+ * The linear default route.
  * Notes text is the presenter cue from the show script (setup/recovery overlay only).
  */
 export const BEATS: Beat[] = [
@@ -112,13 +115,16 @@ export const BEATS: Beat[] = [
   {
     id: 'C01',
     chapter: 'comet',
-    scene: 'comet-placeholder',
+    scene: 'comet',
     music: true,
     travelIn: true,
     title: 'A Comet',
-    placeholder: true,
-    primaryLabel: 'Show comet photo (activity arrives in Task C)',
-    notes: { say: 'Comet activity is a Task C placeholder.', key: 'Space / Right', response: 'Placeholder scene.' },
+    primaryLabel: 'Move the comet nearer the Sun (2 steps), then the comet photo',
+    notes: {
+      say: '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!” — “Let’s go closer to the warm Sun.” (Space) — “Look, it’s growing a tail! Stretch your hands out like a tail.” (Space) — “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” (Space)',
+      key: 'Space · Space · Space for the photo · R = back to cold and far',
+      response: 'Each press: comet glides ~1.2 s along the dotted path towards the Sun and holds; the tail grows and always points away from the Sun.',
+    },
   },
   {
     id: 'C04',
@@ -127,18 +133,25 @@ export const BEATS: Beat[] = [
     music: false,
     photoId: 'comet-hero',
     primaryLabel: 'Fly to the space cloud',
-    notes: { say: '“Here’s a comet I photographed. Can you find its tail?”', key: 'Space', response: 'Photo holds.' },
+    notes: {
+      say: '“Can you find its tail?” Say the comet’s name once if known. Then: “Next stop: a great big cloud in space.”',
+      key: 'Space on “next stop” · P returns to the comet',
+      response: 'Full real photo holds until you press.',
+    },
   },
   {
     id: 'N01',
     chapter: 'nebula',
-    scene: 'nebula-placeholder',
+    scene: 'nebula',
     music: true,
     travelIn: true,
     title: 'A Space Cloud',
-    placeholder: true,
-    primaryLabel: 'Show nebula photo (activity arrives in Task C)',
-    notes: { say: 'Nebula activity is a Task C placeholder.', key: 'Space / Right', response: 'Placeholder scene.' },
+    primaryLabel: 'Gather → squeeze → new star (3 steps), then the photo',
+    notes: {
+      say: '“Space has enormous clouds made of gas and tiny bits of dust. Show me a big cloud with your arms.” — “Bring your hands a little closer together.” (Space) — “Closer… squeeze your hands into a little ball.” (Space) — “Open your hands. A new STAR!” (Space) — then Space for the photo.',
+      key: 'Space ×3 for the activity · Space = photo · R = spread the cloud again',
+      response: 'The middle of the cloud gathers (~1 s), then a warm dense clump; the third press blooms a soft new star (~1.8 s, chime). The outer cloud stays.',
+    },
   },
   {
     id: 'N05',
@@ -146,19 +159,40 @@ export const BEATS: Beat[] = [
     scene: 'photo',
     music: false,
     photoId: 'nebula-hero',
+    primaryLabel: 'Next (optional cloud photo, or fly to the galaxy)',
+    notes: {
+      say: '“In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” (Only call it a place where stars are born once the object is verified.)',
+      key: 'Space · P returns to the cloud',
+      response: 'Full real photo holds.',
+    },
+  },
+  {
+    id: 'N06',
+    chapter: 'nebula',
+    scene: 'photo',
+    music: false,
+    photoId: 'nebula-extra',
+    optional: true,
     primaryLabel: 'Fly to the galaxy',
-    notes: { say: '“What colors can you see?” (Only call it a star nursery once the object is verified.)', key: 'Space', response: 'Photo holds.' },
+    notes: {
+      say: '“Does this other cloud look like anything to you?” If it isn’t a star nursery, call it a different kind of space cloud. Then: “Let’s find a whole family of stars!”',
+      key: 'Space · skipped automatically if no extra photo',
+      response: 'Optional photo holds.',
+    },
   },
   {
     id: 'G01',
     chapter: 'galaxy',
-    scene: 'galaxy-placeholder',
+    scene: 'galaxy',
     music: true,
     travelIn: true,
     title: 'More Stars!',
-    placeholder: true,
-    primaryLabel: 'Show galaxy photo (activity arrives in Task C)',
-    notes: { say: 'Galaxy activity is a Task C placeholder.', key: 'Space / Right', response: 'Placeholder scene.' },
+    primaryLabel: 'MORE stars (4 steps, last one zooms out to a galaxy), then the photo',
+    notes: {
+      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — then Space for the photo.',
+      key: 'Space ×4 for the activity · Space = photo · R = back to one star',
+      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a spiral-like galaxy. Counts are pretend, not real populations.',
+    },
   },
   {
     id: 'G06',
@@ -166,19 +200,53 @@ export const BEATS: Beat[] = [
     scene: 'photo',
     music: false,
     photoId: 'galaxy-hero',
+    primaryLabel: 'Next (optional galaxy photo, or the space camera)',
+    notes: {
+      say: '“A galaxy is a huge family of stars. We live in a galaxy called the Milky Way. This is another galaxy I photographed.” Trace the arms in the air if it is a spiral.',
+      key: 'Space · P returns to the stars',
+      response: 'Full real photo holds.',
+    },
+  },
+  {
+    id: 'G07',
+    chapter: 'galaxy',
+    scene: 'photo',
+    music: false,
+    photoId: 'galaxy-extra',
+    optional: true,
     primaryLabel: 'Go to the space camera',
-    notes: { say: '“A galaxy is a huge family of stars. We live in a galaxy called the Milky Way.”', key: 'Space', response: 'Photo holds.' },
+    notes: {
+      say: '“Do these two galaxies look the same?” Then: “Let’s see how my camera makes a picture.”',
+      key: 'Space · skipped automatically if no extra photo',
+      response: 'Optional photo holds.',
+    },
   },
   {
     id: 'E01',
     chapter: 'camera',
-    scene: 'camera-placeholder',
-    music: true,
+    scene: 'camera',
+    music: false,
     travelIn: true,
     title: 'Space Camera',
-    placeholder: true,
-    primaryLabel: 'Fly home (camera activity arrives in Task C)',
-    notes: { say: 'Space Camera is a Task C placeholder.', key: 'Space / Right', response: 'Placeholder scene.' },
+    primaryLabel: 'Start a 5-second exposure (3 times), then the finished photo',
+    notes: {
+      say: '“The camera has to catch lots of tiny bits of light. Can you hold still like my telescope?” — “Let’s count to five. One… two… three… four… five!” (Space on “One”) ×3. If the frames are pretend: “We’re pretending to collect light.”',
+      key: 'Space on “One” · → or P = jump to the finished photo · R = start again',
+      response: 'Bar fills over exactly 5 s, the picture gently gets clearer, a click at the end. After the third, the finished photo appears.',
+    },
+  },
+  {
+    id: 'E04',
+    chapter: 'camera',
+    scene: 'photo',
+    music: false,
+    photoId: 'exposure-final',
+    primaryLabel: 'Fly home to school',
+    notes: {
+      say: '“My real camera takes much longer. I put pictures together and work on them to make the details easier to see.” Then: “Let’s fly back home to school.”',
+      key: 'Space on “fly back home”',
+      response: 'Finished photo holds, unchanged.',
+    },
   },
   {
     id: 'F01',
@@ -186,12 +254,24 @@ export const BEATS: Beat[] = [
     scene: 'finale',
     music: true,
     travelIn: true,
+    primaryLabel: 'Show the next place we visited (4 times), then the photo collage',
+    notes: {
+      say: '“We’re back at school! We found the Moon (Space), a comet (Space), a space cloud (Space) and a galaxy (Space).” Then Space for all our pictures.',
+      key: 'Space ×4 to recap · Space = photo collage',
+      response: 'Each press pops in one destination icon (lit if we saw its photo). After the fourth, “Official Space Explorers!” appears.',
+    },
+  },
+  {
+    id: 'F02',
+    chapter: 'finale',
+    scene: 'collage',
+    music: true,
     title: 'Official Space Explorers!',
     primaryLabel: 'Hold (end of show)',
     notes: {
-      say: '“Let’s fly back home to school.” … “We’re back! We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” End with “You are official Space Explorers!”',
+      say: '“Which was your favorite?” Ask two questions. End with “You are official Space Explorers!”',
       key: 'Nothing — hold for questions',
-      response: 'Rocket parked back beside the school; discovered destinations light up.',
+      response: 'All four real photos together, uncropped. Stays on screen.',
     },
   },
 ];
@@ -213,5 +293,5 @@ export function firstBeatOf(chapter: ChapterId): number {
 }
 
 export function heroPhotoBeatOf(chapter: ChapterId): number {
-  return BEATS.findIndex((b) => b.chapter === chapter && b.scene === 'photo');
+  return BEATS.findIndex((b) => b.chapter === chapter && b.scene === 'photo' && !b.optional);
 }

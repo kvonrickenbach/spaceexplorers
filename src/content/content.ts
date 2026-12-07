@@ -70,6 +70,31 @@ export function heroFor(chapter: ChapterId): ResolvedPhoto | undefined {
   return photos.find((p) => p.chapterId === chapter && p.role === 'hero');
 }
 
+/**
+ * Space Camera assets. 'matched' only when single, stack and final exposures of the
+ * same field are all supplied; otherwise the pretend fallback is used (visibly
+ * labelled) and the finished photo is the first available of exposure-final,
+ * galaxy hero, nebula hero — shown unchanged.
+ */
+export function cameraMode(): 'matched' | 'pretend' {
+  const ids = ['exposure-single', 'exposure-stack', 'exposure-final'];
+  return ids.every((id) => photoById(id)?.src) ? 'matched' : 'pretend';
+}
+
+export function cameraFinalPhoto(): ResolvedPhoto | undefined {
+  for (const id of ['exposure-final', 'galaxy-hero', 'nebula-hero']) {
+    const p = photoById(id);
+    if (p?.src) return p;
+  }
+  return photoById('exposure-final');
+}
+
+/** Photo shown on a beat; the camera's finished photo is resolved at run time. */
+export function resolveBeatPhotoId(photoId: string | undefined): string | undefined {
+  if (photoId === 'exposure-final') return cameraFinalPhoto()?.id ?? photoId;
+  return photoId;
+}
+
 export interface AudioEntry {
   id: string;
   stem: string;

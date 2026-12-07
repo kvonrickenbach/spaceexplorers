@@ -67,6 +67,57 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await ctx.close();
 }
 
+// Task C destinations at 1920×1080.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, offline: true });
+  const p = await ctx.newPage();
+  await p.goto(URL);
+  await p.click('[data-testid=start]');
+  await wait(p, 400);
+  const shot = (n) => p.screenshot({ path: join(OUT, n), type: 'jpeg', quality: 88 });
+  const go = async (i) => {
+    await p.keyboard.press('m');
+    await wait(p, 200);
+    await p.locator('.menu-card').nth(i).click();
+    await wait(p, 4800);
+  };
+  const space = async (ms) => {
+    await p.keyboard.press('Space');
+    await wait(p, ms);
+  };
+  await go(2);
+  await shot('13-comet-far.jpg');
+  await space(1500);
+  await space(1500);
+  await shot('14-comet-near.jpg');
+  await go(3);
+  await shot('15-cloud.jpg');
+  await space(1300);
+  await space(1300);
+  await shot('16-cloud-clump.jpg');
+  await space(2200);
+  await shot('17-cloud-new-star.jpg');
+  await go(4);
+  await shot('18-galaxy-one-star.jpg');
+  await space(1200);
+  await shot('19-galaxy-ten.jpg');
+  await space(1200);
+  await space(1200);
+  await shot('20-galaxy-thousand.jpg');
+  await space(2600);
+  await shot('21-galaxy-spiral.jpg');
+  await go(5);
+  await space(2500);
+  await shot('22-camera-exposing-pretend.jpg');
+  await go(6);
+  for (let i = 0; i < 4; i++) await space(800);
+  await wait(p, 500);
+  await shot('23-back-at-school.jpg');
+  await space(1500);
+  await shot('24-collage.jpg');
+  await ctx.close();
+}
+
 // Screen recording of the Moon sequence at 1280×720.
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, offline: true, recordVideo: { dir: VID, size: { width: 1280, height: 720 } } });

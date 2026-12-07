@@ -1,16 +1,23 @@
 # Status note
 
-**Milestone:** Task A/B (shell + Moon vertical slice) — built and self-tested. Presenter reviewed 0.3.0: keep the rocket outside the school; Moon game "looks good", asked for more rocks to stretch it to a couple of minutes (done in 0.4.0). **Task C not started — awaiting the go-ahead.**
+**Milestone:** Task C (complete route) — built and self-tested (0.5.0). Presenter approved the Moon slice (0.4.0) and said "go ahead, just keep going, I'll check in". **Next: presenter look at the new destinations, then Task D (real photos + audio) — blocked on the presenter's files.**
 
-**Build:** 0.4.0-draft ("MKA Junior K Blue Space Explorers") · single self-contained HTML (~340 KB without photos/audio).
+History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0) → real MKA building, five rocks + crater counter (0.4.0) → comet, space cloud, galaxy, camera, finale recap + collage (0.5.0).
+
+**Build:** 0.5.0-draft ("MKA Junior K Blue Space Explorers") · single self-contained HTML (~365 KB without photos/audio).
 
 ## What exists
 - Offline single-file build (`npm run build` → `dist/index.html`), portable ZIP (`npm run release`).
 - Setup screen (pre-projection): Start (audio unlock), music/effects levels, sound tests, placeholder-sound toggle, photo projector adjustment (CSS filter, reset), reduced-motion override, asset preflight (missing + undecodable files), cue-sheet print/preview.
-- Show: linear beats W01 → T01 → T02 → M01 → M06 → (C, N, G, E placeholders) → F01. Full key map from PRD §3.2; hidden auto-hiding control bar; idle cursor hiding; mission menu; help/notes overlays; blackout that freezes the scene clock and silences audio.
+- Show: linear beats W01 → T01 → T02 → M01 → M06 → C01 → C04 → N01 → N05 → (N06) → G01 → G06 → (G07) → E01 → E04 → F01 → F02. Optional extra-photo beats (N06, G07) are skipped automatically when their file is absent. Full key map from PRD §3.2; hidden auto-hiding control bar; idle cursor hiding; mission menu; help/notes overlays; blackout that freezes the scene clock and silences audio.
 - Telescope Detective: seeded target at 68 %/37 %, trackpad reticle with 300 ms hover latch, Space assisted find (0.85 s), one chime, zoom on next Space (1.8 s + 0.7 s dissolve to photo), R reset.
 - Moon Crater Makers (0.4.0): five rocks — tiny, small, medium, big, giant — on keys 1–5 (or click), default medium; crater counter top-right; 24 pre-spread impact sites so a long turn-taking round keeps landing in fresh places (after 24, craters start overlapping old ones); rock waits indefinitely, launch on keydown, contact at 800 ms, crater + dust, ready again at 1500 ms; deterministic sites (first three never overlap, any size order); craters persist until R; Space never leaves; P/Right to photo; P returns with craters intact.
 - **School opening (0.3.0):** welcome is the Montclair Kimberley Academy primary building at dusk (simplified drawing from the presenter's reference photos: grey panelled upper storey, brick + glass under a flat canopy, name above the canopy, two-storey brick wing, coloured bollards, trees behind) with a K-Blue rocket on a launch pad beside it; the first Space plays a 3.4 s lift-off (school and pad sink away, smoke, rocket climbs into the stars, telescope scene fades in). The finale returns to the school at night, rocket parked, with the progress strip. The rocket also flies through every travel transition. All drawn in code; no text on the rocket.
+- **Comet (C01):** icy faceted nucleus, Sun at right; 2 Space steps (1.2 s each) along a visible dotted curve; dust + ion tails built from soft puffs, always computed away from the Sun; drifting specks; ≥9 nucleus radii from the Sun at the nearest stage. Third Space → comet photo. R → far and cold.
+- **Space cloud (N01):** seeded 1,300-particle cloud + haze; Space ×2 gathers the middle (outer cloud stays) into a warm clump; third Space ignites a soft star (1.8 s bloom, chime, no flash). Fourth Space → photo.
+- **Galaxy (G01):** 1 → 10 → 100 → 1,000 stars bloom in (0.9 s each, staggered); fourth Space pulls back (2.2 s) to a ~4,200-star two-armed tilted spiral with a bright core. No numbers drawn. Fifth Space → photo.
+- **Space Camera (E01):** Space starts an exactly 5 s exposure (amber bar, three pips), click at the end; three exposures, then the finished photo beat (E04). Matched frames (exposure-single/stack/final) when all three exist; otherwise the **pretend fallback**: the finished photo shown with display-level brightness + grain only, labelled "Pretend exposure — illustration" on screen. Finished photo = exposure-final, else galaxy hero, else nebula hero, shown unchanged. → or P skip to it; R starts again.
+- **Finale (F01 → F02):** back at MKA at night; Space ×4 pops in the four destination icons (lit if their photo was shown), then "Official Space Explorers!"; Space → collage of the four hero photos, each uncropped. Holds.
 - Shared travel transition (2.5 s, dissolve in reduced motion); photo viewer (object-fit contain, near-black matte, "Real photograph"/"Placeholder" label).
 - Audio: Web Audio music + effects buses, S/A/blackout, ~0.7 s fades on photo holds, no restart per action, cancellation on navigation/reset. **All sounds are local placeholder synth** until approved exports arrive.
 
@@ -26,6 +33,9 @@
 9. No `@vitejs/plugin-react`: Vite 8's built-in JSX transform (no hot module refresh in dev; full reload).
 10. Tests use the Playwright/Chromium already on the dev machine rather than a devDependency.
 11. The school drawing is simplified from three reference photos; the flagpole, signage other than the name, and the car-park are left out.
+13. Activities (comet, cloud, galaxy, camera, finale recap) are one beat each with internal stages rather than one beat per script line; script line IDs map to stages. Arriving at an activity from another chapter starts it fresh; Left back from its photo keeps its state.
+14. The finale is the school (not Earth) — follows the presenter's school/rocket story. Recap icons appear one per Space as the PRD's optional recap.
+15. Camera music is off (quiet for counting); the camera's 'discovery' is not one of the four.
 12. Moon has five rock sizes (PRD had three) and a crater counter, at the presenter's request to stretch the activity.
 
 ## Tests actually run (headless Chromium 1243 on Linux, offline context, file://)

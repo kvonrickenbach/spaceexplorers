@@ -34,24 +34,55 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
 
 const PAGE2: { heading: string; rows: Row[] }[] = [
   {
-    heading: 'Comet · Space cloud · Galaxy · Camera — placeholders in this build',
+    heading: 'Comet · Grow a Tail',
     rows: [
-      ['SPACE', 'Each placeholder scene → its photo (labelled placeholder) → travel on. Full activities arrive in Task C.'],
-      ['M', 'Mission menu: pick any destination (arrows + Space, or click).'],
+      ['—', '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!”'],
+      ['SPACE', '“Let’s go closer to the warm Sun.” Short tail appears.'],
+      ['SPACE', '“Look, it’s growing a tail! Stretch your hands out like a tail.”'],
+      ['SPACE', '“The Sun warms the comet and some gas and dust escape. Can you find its tail?” Photo.'],
+      ['SPACE', '“Next stop: a great big cloud in space.”'],
+    ],
+  },
+  {
+    heading: 'Space cloud · Make a Baby Star',
+    rows: [
+      ['—', '“Space has enormous clouds of gas and tiny bits of dust. Show me a big cloud with your arms.”'],
+      ['SPACE ×2', '“Bring your hands a little closer…” · “Closer… squeeze into a little ball.”'],
+      ['SPACE', '“Open your hands. A new STAR!” (soft bloom + chime)'],
+      ['SPACE', '“It takes a very, very long time — we pretended to speed it up. What colors can you see?” Photo. (Extra photo only if supplied.)'],
+      ['SPACE', '“Let’s find a whole family of stars!”'],
+    ],
+  },
+  {
+    heading: 'Galaxy · MORE STARS!',
+    rows: [
+      ['—', '“Here’s one star. Our Sun is a star. Do you want more?”'],
+      ['SPACE ×3', '“MORE!” · “Even more?” · “MORE STARS!”'],
+      ['SPACE', '“So many we can’t count them. Let’s zoom out!” → spiral galaxy.'],
+      ['SPACE', '“A galaxy is a huge family of stars. We live in the Milky Way. This is another galaxy I photographed.”'],
+      ['SPACE', '“Let’s see how my camera makes a picture.”'],
+    ],
+  },
+  {
+    heading: 'Space Camera · Collect the Light',
+    rows: [
+      ['SPACE ×3', 'On “One”: “Let’s count to five!” Bar fills 5 s, click. If labelled pretend: “We’re pretending to collect light.” → / P = finished photo.'],
+      ['SPACE', '“My real camera takes much longer…” then “Let’s fly back home to school.”'],
     ],
   },
   {
     heading: 'Back to school',
-    rows: [['SPACE', '“Let’s fly back home to school.” Rocket lands beside the school. “We found the Moon, a comet, a space cloud and a galaxy. Which was your favorite?” “You are official Space Explorers!” Holds.']],
+    rows: [
+      ['SPACE ×4', '“We found the Moon… a comet… a space cloud… and a galaxy!” Icons pop in.'],
+      ['SPACE', 'Photo collage. “Which was your favorite?” Two questions. “You are official Space Explorers!” Holds.'],
+    ],
   },
   {
     heading: 'Recovery keys',
     rows: [
-      ['B', 'Blackout on/off — returns to the exact same moment.'],
-      ['S / A', 'All sound on/off · music on/off.'],
-      ['R', 'Reset this activity (clears craters).'],
-      ['← / →', 'Back / skip one beat. P = photo (P again returns).'],
-      ['F', 'Fullscreen (Esc exits). H and N show keys/notes — visible to the class.'],
+      ['B · S / A', 'Blackout (returns to the same moment) · all sound · music only.'],
+      ['R · ← / → · P', 'Replay activity · back / skip a beat · photo (P again returns).'],
+      ['M · F', 'Mission menu (jump anywhere) · fullscreen. H and N are visible to the class.'],
     ],
   },
 ];
@@ -62,7 +93,7 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
       <section className="cs-page">
         <div className="cs-head">
           <strong>MKA JUNIOR K BLUE SPACE EXPLORERS · PRESENTER CUE SHEET</strong>
-          <span>Draft for the Moon vertical slice · teacher laptop + projector · press each key once, on the cue</span>
+          <span>Complete route · teacher laptop + projector · press each key once, on the cue · nothing moves on by itself</span>
         </div>
         {PAGE1.map((g) => (
           <div key={g.heading} className="cs-group">
@@ -80,7 +111,7 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           teacher: wait for the presenter’s cue, press the named key once, never advance on your own.
         </p>
       </section>
-      <section className="cs-page">
+      <section className="cs-page dense">
         {PAGE2.map((g) => (
           <div key={g.heading} className="cs-group">
             <h3>{g.heading}</h3>
@@ -93,9 +124,8 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           </div>
         ))}
         <p className="cs-foot">
-          20-minute route: 3 min telescope (assisted find), ~3 min each destination, finale and questions. Skip extras with →; keep all four
-          real-photo reveals. If the app fails, use the static photo backup folder (01 Moon, 02 comet, 03 nebula, 04 galaxy). DRAFT —
-          reconcile with the final build. No automatic chapter progression.
+          20-minute route: assisted find; Moon tiny + giant only; Space through each activity; skip extras with →; keep all four photo reveals; M jumps if behind.
+          If the app fails, use the static photo backup folder (01 Moon, 02 comet, 03 nebula, 04 galaxy).
         </p>
       </section>
     </div>

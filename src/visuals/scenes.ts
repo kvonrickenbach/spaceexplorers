@@ -22,6 +22,7 @@ import {
   type IconKind,
 } from './art';
 import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
+import { drawCamera, drawCollageBackdrop, drawComet, drawFinaleRecap, drawGalaxy, drawNebula } from './expedition';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
 export const FONT = '"Nunito", "Avenir Next Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif';
@@ -75,7 +76,7 @@ export function hitSelector(w: number, h: number, px: number, py: number): RockS
 /* Shared pieces                                                        */
 /* ------------------------------------------------------------------ */
 
-function background(v: View, alpha = 1) {
+export function background(v: View, alpha = 1) {
   const { ctx, w, h } = v;
   const sf = starfield(Math.round(w * v.dpr), Math.round(h * v.dpr));
   ctx.save();
@@ -86,7 +87,7 @@ function background(v: View, alpha = 1) {
   ctx.restore();
 }
 
-function title(v: View, text: string, x: number, y: number, align: CanvasTextAlign, sizeMul = 1, alpha = 1) {
+export function title(v: View, text: string, x: number, y: number, align: CanvasTextAlign, sizeMul = 1, alpha = 1) {
   const { ctx, S } = v;
   if (alpha <= 0.01) return;
   const px = Math.round(clamp(S * 0.062 * sizeMul, 30, 92));
@@ -104,14 +105,14 @@ function title(v: View, text: string, x: number, y: number, align: CanvasTextAli
 }
 
 /** Title is visible for ~3.5 s after arrival then fades. */
-function arrivalTitleAlpha(v: View, keep = false) {
+export function arrivalTitleAlpha(v: View, keep = false) {
   const e = v.now - v.c.beatEnteredAt;
   if (e < 0) return 0;
   if (keep) return clamp(e / 500);
   return clamp(e / 500) * (1 - clamp((e - 3500) / 900));
 }
 
-function smallLabel(v: View, text: string, x: number, y: number, align: CanvasTextAlign = 'left') {
+export function smallLabel(v: View, text: string, x: number, y: number, align: CanvasTextAlign = 'left') {
   const { ctx, S } = v;
   const px = Math.round(clamp(S * 0.022, 13, 28));
   ctx.save();
@@ -419,84 +420,6 @@ function drawMoonScene(v: View) {
 /* Task C placeholders + finale                                         */
 /* ------------------------------------------------------------------ */
 
-function placeholderTag(v: View, text: string) {
-  smallLabel(v, text, v.w * 0.5, v.h * 0.92, 'center');
-}
-
-function drawCometPlaceholder(v: View) {
-  const { ctx, w, h, S } = v;
-  background(v);
-  const sunX = w * 0.92;
-  const sunY = h * 0.5;
-  const sr = S * 0.22;
-  const g = ctx.createRadialGradient(sunX, sunY, sr * 0.6, sunX, sunY, sr * 1.6);
-  g.addColorStop(0, 'rgba(255,214,120,0.5)');
-  g.addColorStop(1, 'rgba(255,214,120,0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, sr * 1.6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#F2C46A';
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, sr, 0, Math.PI * 2);
-  ctx.fill();
-  const cx = w * 0.32;
-  const cy = h * 0.46;
-  drawIcon(ctx, 'comet', cx, cy, S * 0.26, true);
-  title(v, 'A Comet', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
-  placeholderTag(v, 'Placeholder — comet activity arrives in Task C');
-}
-
-function drawNebulaPlaceholder(v: View) {
-  const { w, h, S } = v;
-  background(v);
-  drawIcon(v.ctx, 'nebula', w * 0.5, h * 0.5, S * 0.62, true);
-  title(v, 'A Space Cloud', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
-  placeholderTag(v, 'Placeholder — nebula activity arrives in Task C');
-}
-
-function drawGalaxyPlaceholder(v: View) {
-  const { ctx, w, h, S } = v;
-  background(v);
-  const x = w * 0.5;
-  const y = h * 0.5;
-  const g = ctx.createRadialGradient(x, y, 0, x, y, S * 0.08);
-  g.addColorStop(0, 'rgba(255,244,179,1)');
-  g.addColorStop(0.25, 'rgba(255,244,179,0.6)');
-  g.addColorStop(1, 'rgba(255,244,179,0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(x, y, S * 0.08, 0, Math.PI * 2);
-  ctx.fill();
-  title(v, 'More Stars!', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
-  placeholderTag(v, 'Placeholder — galaxy activity arrives in Task C');
-}
-
-function drawCameraPlaceholder(v: View) {
-  const { ctx, w, h, S } = v;
-  ctx.fillStyle = '#07090D';
-  ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(244,232,208,0.35)';
-  ctx.lineWidth = Math.max(2, S * 0.004);
-  const fw = w * 0.6;
-  const fh = h * 0.6;
-  ctx.strokeRect((w - fw) / 2, (h - fh) / 2, fw, fh);
-  title(v, 'Space Camera', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
-  placeholderTag(v, 'Placeholder — camera activity arrives in Task C');
-}
-
-function drawFinale(v: View) {
-  const { ctx, w, h, S, now } = v;
-  background(v);
-  duskSky(ctx, w, h, 1, true);
-  drawSchoolWorld(ctx, w, h, 0, true);
-  const L = schoolLayout(w, h);
-  drawRocket(ctx, L.padX, L.rocketRestY, L.rocketH, 0, now);
-  title(v, 'Official Space Explorers!', w * 0.5, h * 0.13, 'center', 1.1, arrivalTitleAlpha(v, true));
-  progressStrip(v, w * 0.5, h * 0.3);
-  void S;
-}
-
 function drawPhotoMatte(v: View) {
   v.ctx.fillStyle = '#06080C';
   v.ctx.fillRect(0, 0, v.w, v.h);
@@ -508,11 +431,12 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   zoom: drawZoom,
   moon: drawMoonScene,
   photo: drawPhotoMatte,
-  'comet-placeholder': drawCometPlaceholder,
-  'nebula-placeholder': drawNebulaPlaceholder,
-  'galaxy-placeholder': drawGalaxyPlaceholder,
-  'camera-placeholder': drawCameraPlaceholder,
-  finale: drawFinale,
+  comet: drawComet,
+  nebula: drawNebula,
+  galaxy: drawGalaxy,
+  camera: drawCamera,
+  finale: drawFinaleRecap,
+  collage: drawCollageBackdrop,
 };
 
 /* ------------------------------------------------------------------ */

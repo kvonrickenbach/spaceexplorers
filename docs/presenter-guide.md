@@ -1,6 +1,6 @@
-# Presenter guide — draft for the Moon vertical slice
+# Presenter guide — MKA Junior K Blue Space Explorers
 
-Matches build 0.4.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
+Matches build 0.5.0 (complete route). Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
 ## Before the children arrive
@@ -12,38 +12,108 @@ Matches build 0.4.0. Printable two-page version: `docs/presenter-cue-sheet.pdf`
 4. Click **Start the show**, then press **F** (fullscreen). Keep the laptop within reach.
 5. Don't press **H** or **N** while the children watch — they appear on the projector.
 
+Nothing ever moves on by itself: every step waits for your key, however long the class takes.
+
 ## Running order (keys on the left, say on the right)
 
+### 0–5 min · School, rocket, telescope
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | School at dusk, rocket on its launch pad. |
+| — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | MKA at dusk, rocket on its launch pad. |
 | B … B | Show the lens (“catches light from far away”) and the camera (“takes the picture”). | Calm dark screen; B again returns to the same moment. |
 | Space | “Let’s climb aboard. Hands up! Three, two, one, blast off!” | ~3.4 s lift-off past the school into the night sky, then search. |
 | Space (or trackpad) | “Where is the Moon? Point!” | Circle glides to the Moon; one chime. |
 | Space | “Make a telescope with your hands!” | ~2 s zoom to the Moon picture. |
 | Space | “Can you see all those circles?” | Into the crater activity (no travel). |
-| 1 | “Let’s try a tiny space rock.” | Small rock waits — it never throws by itself. |
-| Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays. Next rock ready at 1.5 s. |
-| 3 | “What if we try a really BIG rock?” | Big rock waits; first crater stays. |
-| Space | “This one’s heavy! Three, two, one, THROW!” | Big crater next to the small one. |
-| 1–5 + Space | “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” then “Let’s count the craters!” | Stretch as long as you like: Space always throws here and never leaves the Moon. Counter top-right. R clears the Moon for another round. |
-| P or → | “Let’s find real craters! A big one? A little one?” | Full Moon photo. P again returns to the craters. |
-| Space | “Next stop: an icy space rock. Ready to fly?” | Travel. |
 
-Comet, space cloud, galaxy and camera are **placeholders** in this build (scene → labelled
-placeholder photo → travel; the rocket rides along during every trip). The last trip lands the rocket back beside the school, where the discovered destinations light up.
+### 5–10 min · Crater Makers (stretch here if the class is enjoying it)
+| Key | Say / do | Screen |
+|---|---|---|
+| 1 | “Let’s try a tiny space rock.” | Tiny rock waits — it never throws by itself. |
+| Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays. Next rock ready at 1.5 s. |
+| 5 | “What about a GIANT rock?” | Giant rock waits; first crater stays. |
+| Space | “This one’s heavy! Three, two, one, THROW!” | Giant crater next to the tiny one. |
+| 1–5 + Space | “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” then “Let’s count the craters!” | Space always throws here and never leaves the Moon. Counter top-right. R clears the Moon. |
+| P or → | “Let’s find real craters! A big one? A little one?” | Full Moon photo. P again returns to the craters. |
+| Space | “Next stop: an icy space rock. Ready to fly?” | Travel (the rocket rides along). |
+
+### Comet · Grow a Tail
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “A comet is a lump of ice and dust. Hug yourself like a cold little snowball!” | Icy comet far from the Sun, almost no tail. |
+| Space | “Let’s go closer to the warm Sun.” | Comet glides ~1.2 s along the dotted path; short tail appears. |
+| Space | “Look, it’s growing a tail! Stretch your hands out like a tail.” | Nearer; long tail pointing away from the Sun. |
+| Space | “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” | Comet photo. |
+| Space | “Next stop: a great big cloud in space.” | Travel. |
+
+### Space cloud · Make a Baby Star
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Space has enormous clouds made of gas and tiny bits of dust. Show me a big cloud with your arms.” | Wide colourful cloud. |
+| Space | “Bring your hands a little closer together.” | The middle gathers (~1 s); the outer cloud stays. |
+| Space | “Closer… squeeze your hands into a little ball.” | Warm, dense clump — not a star yet. |
+| Space | “Open your hands. A new STAR!” | Soft bloom (~1.8 s) and a chime; steady new star. No flash. |
+| Space | “In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” | Space-cloud photo. |
+| Space | (Optional second cloud, only if supplied) “Does this other cloud look like anything to you?” | Skipped automatically when there is no extra photo. |
+| Space | “Let’s find a whole family of stars!” | Travel. |
+
+### Galaxy · MORE STARS!
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Here’s one star. Our Sun is a star. Do you want more?” | One bright star. |
+| Space | “MORE!” | Ten stars bloom in. |
+| Space | “Even more?” | About a hundred. |
+| Space | “MORE STARS!” | About a thousand. |
+| Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a spiral-shaped galaxy. |
+| Space | “A galaxy is a huge family of stars. We live in a galaxy called the Milky Way. This is another galaxy I photographed.” | Galaxy photo. Trace the arms in the air if it is a spiral. |
+| Space | (Optional second galaxy, only if supplied) “Do these two galaxies look the same?” | Skipped automatically when absent. |
+| Space | “Let’s see how my camera makes a picture.” | Travel. |
+
+### Space Camera · Collect the Light
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “The camera has to catch lots of tiny bits of light. Can you hold still like my telescope?” | Dark picture frame. |
+| Space on “One” | “Let’s count to five. One… two… three… four… five!” | Bar fills over exactly 5 s, picture gets clearer, soft click. |
+| Space on “One” ×2 | Count again (“Can we collect even more light?”). | Clearer each time. After the third, the finished photo appears. |
+| — | “My real camera takes much longer. I put pictures together and work on them to make the details easier to see.” | Finished photo, unchanged. |
+| Space | “Let’s fly back home to school.” | Travel home. |
+
+**Until your matched exposures (single / stack / final of the same target) are in the build, the
+in-between frames are pretend** — the screen says “Pretend exposure — illustration”. Say
+“We’re pretending to collect light.” → or P jumps straight to the finished photo.
+
+### Back to school · Official Space Explorers
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “We’re back at school!” | MKA at night, rocket parked. |
+| Space ×4 | “We found the Moon… a comet… a space cloud… and a galaxy!” | One icon pops in per press (lit if we saw its photo); then “Official Space Explorers!” |
+| Space | “Which was your favorite?” | All four photos together, uncropped. Stays on screen. |
+| — | Ask two questions. “You are official Space Explorers!” | Holds — no automatic exit. |
+
+## 20-minute version
+Telescope with assisted find; Moon: tiny + giant only; then Space through each activity. Skip
+extras with →. Keep all four photo reveals. M jumps to any destination if running behind.
 
 ## Recovery keys
 - **B** blackout on/off (pauses everything; returns to the exact moment). Only B, S, F work while dark.
 - **S** all sound on/off (immediate) · **A** music only.
-- **R** reset this activity (clears the craters) · **← / →** back / skip a beat · **P** photo.
+- **R** replay this activity from the start · **← / →** back / skip a beat · **P** photo (P again returns).
 - **M** mission menu (arrows + Space or click; *Start over* clears discoveries).
 - Moving the pointer to the bottom edge shows a small control bar; it hides by itself.
+- If the app fails: use the static photo backup folder (01 Moon, 02 comet, 03 nebula, 04 galaxy).
 
-## Science guardrails (Moon)
-- Rock size is one factor in crater size; speed, angle and surface matter too.
-- The thump is part of our pretend exhibit — space has no air to carry sound.
-- Don’t name craters on the photo unless verified. Say “this is my photo” only once the real photo is in.
+## Science guardrails
+- Moon: rock size is one factor in crater size; speed matters too. The thump is part of our
+  pretend exhibit — space has no air to carry sound.
+- Comet: the Sun warms it; it does not catch fire. The tail points away from the Sun, not
+  simply behind the comet. Say its name once, only if known.
+- Space cloud: gravity slowly pulls gas together over a very, very long time; we sped it up.
+  Only call the photo a place where stars are born once the object is verified. Colours may
+  come from special filters.
+- Galaxy: the numbers of stars on screen are pretend, not real counts. The photo is another
+  galaxy, not the Milky Way seen from outside.
+- Camera: the in-between frames are pretend unless your real exposures are supplied; stacking
+  and processing bring out detail, not just brightness.
 
 ## Assisting teacher
 Wait for the presenter’s cue, press the named key once, never advance on your own.

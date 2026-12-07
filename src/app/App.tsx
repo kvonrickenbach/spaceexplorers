@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { audio } from '../audio/audio';
-import { checkPhotoDecoding, photoById, preflight } from '../content/content';
+import { checkPhotoDecoding, heroFor, photoById, preflight, resolveBeatPhotoId } from '../content/content';
 import { placeholderFor } from '../visuals/placeholderPhotos';
 import { drawIcon, PAL, type IconKind } from '../visuals/art';
 import { PhotoViewer } from '../visuals/PhotoViewer';
@@ -17,6 +17,26 @@ function useController() {
   return c;
 }
 
+/** Finale: the four hero photos together, each uncropped (object-fit: contain). */
+function Collage() {
+  const ids: ChapterId[] = ['moon', 'comet', 'nebula', 'galaxy'];
+  return (
+    <div className="collage fade-in" data-testid="collage">
+      {ids.map((ch) => {
+        const p = heroFor(ch);
+        if (!p) return null;
+        const src = p.src ?? placeholderFor(p);
+        return (
+          <figure key={ch} className={p.src ? 'real' : 'placeholder'}>
+            <img src={src} alt={p.alt ?? p.title ?? ''} draggable={false} />
+            {!p.src && <figcaption>Placeholder</figcaption>}
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
 export function App() {
   useController();
   useEffect(() => installKeyboard(), []);
@@ -27,7 +47,8 @@ export function App() {
   return (
     <div className={`app ${inShow ? 'in-show' : 'in-setup'} scene-${beat.scene}`}>
       <Stage />
-      {photoVisible && <PhotoViewer key={beat.id} photoId={beat.photoId!} zoomReveal={beat.scene === 'zoom'} />}
+      {photoVisible && <PhotoViewer key={beat.id} photoId={resolveBeatPhotoId(beat.photoId)!} zoomReveal={beat.scene === 'zoom'} />}
+      {inShow && beat.scene === 'collage' && <Collage />}
       {inShow && <PresenterChrome />}
       {inShow && c.overlay === 'help' && <HelpOverlay />}
       {inShow && c.overlay === 'notes' && <NotesOverlay />}

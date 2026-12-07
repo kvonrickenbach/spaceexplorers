@@ -4,6 +4,8 @@ import nunito700 from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?ur
 import { App } from './app/App';
 import { controller } from './app/controller';
 import { audio } from './audio/audio';
+import { cometPose } from './visuals/expedition';
+import { cameraMode } from './content/content';
 import './styles.css';
 
 // Bundled font (inlined as a data URL — no remote fonts). Falls back to system fonts if it fails.
@@ -21,6 +23,11 @@ async function loadFonts() {
   state: () => controller.snapshot(),
   audio: () => audio.debug(),
   log: () => controller.log.slice(),
+  cometPose: (s: number) => {
+    const { p, away, len, L } = cometPose(window.innerWidth, window.innerHeight, s);
+    return { p, away, len, sun: L.sun, nucleusR: L.nucleusR };
+  },
+  cameraMode: () => cameraMode(),
 };
 
 void loadFonts().finally(() => {

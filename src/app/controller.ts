@@ -1,6 +1,8 @@
 import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
-import { heroFor, photoById, type ChapterId } from '../content/content';
+import { CameraActivity, StagedActivity } from '../chapters/staged';
+import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
+import { GALAXY_PULLBACK_MS, GALAXY_STEP_MS, IGNITE_MS } from '../visuals/expedition';
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
 import { loadSettings, saveSettings, type Settings } from './settings';
@@ -29,6 +31,21 @@ export class Controller {
   telescope = new TelescopeActivity(this.clock);
   zoom = new ZoomActivity(this.clock);
   moon = new MoonActivity(this.clock);
+  comet = new StagedActivity(this.clock, 2, () => 1200, () => audio.play('comet-shimmer'));
+  nebula = new StagedActivity(
+    this.clock,
+    3,
+    (s) => (s === 3 ? IGNITE_MS : 1000),
+    (s) => audio.play(s === 3 ? 'star-birth' : 'cloud-gather'),
+  );
+  galaxy = new StagedActivity(
+    this.clock,
+    4,
+    (s) => (s === 4 ? GALAXY_PULLBACK_MS : GALAXY_STEP_MS),
+    (s) => audio.play('galaxy-expand', { rate: 1 + s * 0.08 }),
+  );
+  camera = new CameraActivity(this.clock);
+  finale = new StagedActivity(this.clock, 4, () => 700, () => audio.play('finale-chime'));
 
   phase: 'setup' | 'show' = 'setup';
   beatIndex = 0;
@@ -62,6 +79,29 @@ export class Controller {
     audio.musicGain = this.settings.musicGain;
     audio.effectsGain = this.settings.effectsGain;
     audio.usePlaceholders = this.settings.placeholderSounds;
+    this.camera.onFinished = () => {
+      const idx = BEATS.findIndex((b) => b.id === 'E04');
+      if (idx >= 0 && this.beat.scene === 'camera') this.enterBeat(idx, 'dissolve');
+    };
+  }
+
+  /** Optional extra photo beats are skipped when their file is not supplied. */
+  isAvailable(index: number) {
+    const b = BEATS[index];
+    if (!b) return false;
+    if (!b.optional) return true;
+    return !!(b.photoId && photoById(b.photoId)?.src);
+  }
+
+  private staged(scene: string): StagedActivity | null {
+    return scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : null;
+  }
+
+  private resetActivity(scene: string) {
+    this.staged(scene)?.reset();
+    if (scene === 'camera') this.camera.reset();
+    if (scene === 'moon') this.moon.reset();
+    if (scene === 'search') this.telescope.reset();
   }
 
   /* ---------------- store plumbing ---------------- */
@@ -133,6 +173,8 @@ export class Controller {
   private cancelInFlight() {
     this.clock.cancelAll();
     this.moon.cancel();
+    this.camera.cancel();
+    for (const a of [this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -162,9 +204,13 @@ export class Controller {
       else this.zoom.finish();
     }
     if (beat.scene === 'moon' && via !== 'back') this.moon.readyAt = this.clock.now;
+    // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
+    if (via !== 'back' && from !== index && BEATS[from].chapter !== beat.chapter && beat.scene !== 'moon' && beat.scene !== 'search') {
+      this.resetActivity(beat.scene);
+    }
     if (beat.scene === 'photo' && beat.photoId) {
-      const p = photoById(beat.photoId);
-      if (p && p.role === 'hero') this.discovered.add(beat.chapter);
+      const p = photoById(resolveBeatPhotoId(beat.photoId) ?? beat.photoId);
+      if (p && p.role === 'hero' && p.chapterId === beat.chapter) this.discovered.add(beat.chapter);
     }
     if (beat.scene !== 'photo') this.photoReturnBeat = null;
     if (this.transition) this.beatEnteredAt = this.clock.now + this.transition.duration;
@@ -186,8 +232,9 @@ export class Controller {
       this.finishTransition();
       return;
     }
-    if (this.beatIndex >= BEATS.length - 1) return;
-    const target = this.beatIndex + 1;
+    let target = this.beatIndex + 1;
+    while (target < BEATS.length && !this.isAvailable(target)) target++;
+    if (target >= BEATS.length) return;
     const nb = BEATS[target];
     this.enterBeat(target, nb.launchIn ? 'launch' : nb.travelIn ? 'travel' : nb.scene === 'zoom' ? 'forward' : 'dissolve');
   }
@@ -200,8 +247,10 @@ export class Controller {
       this.enterBeat(back, 'back');
       return;
     }
-    if (this.beatIndex <= 0) return;
-    this.enterBeat(this.beatIndex - 1, 'back');
+    let target = this.beatIndex - 1;
+    while (target > 0 && !this.isAvailable(target)) target--;
+    if (target < 0) return;
+    this.enterBeat(target, 'back');
   }
 
   /** Space: the current beat's primary action, otherwise advance. */
@@ -216,8 +265,13 @@ export class Controller {
     } else if (scene === 'moon') {
       this.moon.primary();
       return this.emit(); // Space never advances out of the Moon activity
-    } else if (scene === 'finale') {
-      return;
+    } else if (scene === 'camera') {
+      if (this.camera.primary()) return this.emit();
+    } else if (scene === 'collage') {
+      return; // end of show: hold
+    } else {
+      const a = this.staged(scene);
+      if (a && a.primary()) return this.emit();
     }
     this.next();
   }
@@ -230,6 +284,8 @@ export class Controller {
     audio.stopAllEffects();
     if (scene === 'search') this.telescope.reset();
     else if (scene === 'moon') this.moon.reset();
+    else if (scene === 'camera') this.camera.reset();
+    else if (this.staged(scene)) this.staged(scene)!.reset();
     else if (scene === 'zoom') {
       if (this.reducedMotion) this.zoom.finish();
       else this.zoom.play();
@@ -275,7 +331,7 @@ export class Controller {
     if (chapter === 'welcome') {
       this.telescope.reset();
     }
-    if (chapter === 'moon') this.moon.reset();
+    this.resetActivity(BEATS[idx].scene);
     this.enterBeat(idx, 'dissolve');
   }
 
@@ -283,6 +339,8 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
+    for (const a of [this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
+    this.camera.reset();
     this.zoom.finish();
     this.overlay = null;
     this.enterBeat(0, 'dissolve');
@@ -354,6 +412,12 @@ export class Controller {
         throwing: !!this.moon.throwing,
         launches: this.moon.launches,
       },
+      comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
+      nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },
+      galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },
+      camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
+      finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
+      photoShown: this.beat.scene === 'photo' ? resolveBeatPhotoId(this.beat.photoId) ?? null : null,
       heroHasPhoto: !!hero?.src,
       reducedMotion: this.reducedMotion,
       settings: this.settings,
