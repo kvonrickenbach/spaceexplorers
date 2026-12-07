@@ -39,6 +39,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 14. The finale is the school (not Earth) — follows the presenter's school/rocket story. Recap icons appear one per Space as the PRD's optional recap.
 15. Camera music is off (quiet for counting); the camera's 'discovery' is not one of the five.
 12. Moon has five rock sizes (PRD had three) and a crater counter, at the presenter's request to stretch the activity.
+16. North America Nebula photo (NGC 7000, Cygnus Wall) was offered and the presenter chose to skip it: not the main space-cloud photo (Rosette suggested) and not a naming-game round.
 
 ## Tests actually run (headless Chromium 1243 on Linux, offline context, file://)
 `node tests/e2e.mjs ".../MKA Junior K Blue Space Explorers/MKA Junior K Blue Space Explorers.html"` — run against the HTML **extracted from the release ZIP**, in place, in a path containing spaces:
