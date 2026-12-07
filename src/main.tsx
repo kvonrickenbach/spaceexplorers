@@ -6,6 +6,7 @@ import { controller } from './app/controller';
 import { audio } from './audio/audio';
 import { cometPose } from './visuals/expedition';
 import { EARTH_R, sunEarthPx, sunSpotPx } from './visuals/sun';
+import { gameCards } from './visuals/shapesScene';
 import { cameraMode } from './content/content';
 import './styles.css';
 
@@ -29,6 +30,7 @@ async function loadFonts() {
     return { p, away, len, sun: L.sun, nucleusR: L.nucleusR };
   },
   cameraMode: () => cameraMode(),
+  gameCards: () => gameCards(window.innerWidth, window.innerHeight, 1),
   sunGeom: () => {
     const w = window.innerWidth;
     const h = window.innerHeight;

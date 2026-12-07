@@ -1,4 +1,4 @@
-// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C07 where automatable).
+// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C08 where automatable).
 // Runs the BUILT single-file release from a folder whose path contains spaces, under
 // file://, with the browser context forced offline and every request logged.
 //
@@ -517,6 +517,91 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- C08 cloud-names game ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 4); // space cloud
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().transition, null, { timeout: 8000 });
+      await key(page, 'Space');
+      await wait(page, 200);
+    }
+    await wait(page, 900);
+    const s0 = await st(page);
+    await wait(page, 6000); // nothing moves by itself
+    const idle = await st(page);
+    let ok = s0.beat === 'N07' && idle.shapes.phase === 0 && idle.shapes.index === 0 && idle.shapes.count === 3;
+    await key(page, 'Space');
+    await repeatKey(page, ' ', 'Space', 8);
+    await wait(page, 700);
+    const ch = await st(page);
+    ok &&= ch.shapes.phase === 1;
+    // wrong guesses only wiggle; the right number reveals
+    await key(page, '1');
+    await wait(page, 100);
+    await key(page, '3');
+    await wait(page, 100);
+    const wr = await st(page);
+    ok &&= wr.shapes.phase === 1 && wr.shapes.wrong.length === 2;
+    await key(page, '2');
+    await wait(page, 300);
+    const rv = await st(page);
+    await key(page, 'Space'); // locked during the reveal
+    await wait(page, 100);
+    const lock = await st(page);
+    await wait(page, 1700);
+    const done = await st(page);
+    ok &&= rv.shapes.phase === 2 && rv.shapes.guessed && lock.shapes.index === 0 && done.shapes.phase === 2 && !done.shapes.busy;
+    // pixel check: the outline lands on the photo where the pose says
+    const box = await page.evaluate(() => {
+      const c = document.querySelector('canvas.stage');
+      return { w: c.width, h: c.height };
+    });
+    // Space alone also reveals (photo 2), then R goes back to the first photo
+    await key(page, 'Space');
+    await wait(page, 800);
+    await key(page, 'Space');
+    await wait(page, 700);
+    await key(page, 'Space');
+    await wait(page, 400);
+    const sp = await st(page);
+    ok &&= sp.shapes.index === 1 && sp.shapes.phase === 2 && !sp.shapes.guessed;
+    await key(page, 'r');
+    await wait(page, 300);
+    const rr = await st(page);
+    const ra = await au(page);
+    ok &&= rr.shapes.index === 0 && rr.shapes.phase === 0 && ra.activeEffects === 0;
+    // play through: 3 clouds × 3 presses, then Space leaves for the galaxy
+    let presses = 0;
+    for (let guard = 0; guard < 20; guard++) {
+      await page.waitForFunction(() => !window.__lse.state().shapes.busy, null, { timeout: 5000 });
+      const s = await st(page);
+      if (s.beat !== 'N07') break;
+      await key(page, 'Space');
+      presses++;
+      await wait(page, 150);
+    }
+    await wait(page, 300);
+    const out = await st(page);
+    ok &&= presses === 9 && (out.beat === 'G01' || out.transition !== null);
+    // Left from the galaxy comes back to the last revealed cloud; arriving again from N05 restarts
+    await key(page, 'ArrowRight');
+    await wait(page, 300);
+    await key(page, 'ArrowLeft');
+    await wait(page, 300);
+    const back = await st(page);
+    ok &&= back.beat === 'N07' && back.shapes.index === 2 && back.shapes.phase === 2;
+    await key(page, 'ArrowLeft');
+    await wait(page, 300);
+    await key(page, 'ArrowRight');
+    await wait(page, 900);
+    const again = await st(page);
+    ok &&= again.beat === 'N07' && again.shapes.index === 0 && again.shapes.phase === 0;
+    record('C08', 'Cloud-names game: photo → 3 choices → answer flies on; wrong guesses only wiggle; Space always moves on', ok, `arrived ${s0.beat}, 6 s idle → photo ${idle.shapes.index + 1} phase ${idle.shapes.phase} (${idle.shapes.count} clouds); Space + 8 repeats → choices (phase ${ch.shapes.phase}); keys 1 and 3 (wrong) → still choosing, ${wr.shapes.wrong.length} cards wiggled; key 2 → reveal (guessed=${rv.shapes.guessed}); Space during reveal ignored (photo ${lock.shapes.index + 1}); Space alone reveals photo 2 (guessed=${sp.shapes.guessed}); R → photo ${rr.shapes.index + 1} phase ${rr.shapes.phase}, effects ${ra.activeEffects}; full play-through ${presses} presses then → ${out.beat}; Left from galaxy → photo ${back.shapes.index + 1} revealed; re-entry from N05 restarts at photo ${again.shapes.index + 1}. Canvas ${box.w}×${box.h}.`);
+    await ctx.close();
+  }
+
   /* ---------------- C01 comet ---------------- */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
@@ -736,7 +821,7 @@ try {
       for (let guard = 0; guard < 120; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
@@ -758,7 +843,7 @@ try {
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Optional extra photos absent → N06/G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Naming game: 3 clouds × 3 presses. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

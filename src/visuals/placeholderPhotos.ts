@@ -2,6 +2,7 @@ import type { ResolvedPhoto } from '../content/content';
 import { drawIcon, makeCanvas, type IconKind } from './art';
 import { FONT } from './scenes';
 import { clamp, makeNoise2D, mulberry32 } from './rng';
+import { gamePlaceholder } from './shapes';
 
 /**
  * Generated stand-ins used ONLY when a presenter photo is missing. They are
@@ -68,19 +69,19 @@ function genericPlaceholder(photo: ResolvedPhoto): HTMLCanvasElement {
   return c;
 }
 
-function stamp(c: HTMLCanvasElement, text: string) {
+function stamp(c: HTMLCanvasElement, text: string, bottom = false) {
   const ctx = c.getContext('2d')!;
   ctx.font = `800 34px ${FONT}`;
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(233,183,107,0.85)';
-  ctx.fillText(text, 36, 60);
+  ctx.fillText(text, 36, bottom ? c.height - 40 : 60);
 }
 
 export function placeholderFor(photo: ResolvedPhoto): string {
   const hit = cache.get(photo.id);
   if (hit) return hit;
-  const c = photo.chapterId === 'moon' ? moonPlaceholder() : genericPlaceholder(photo);
-  stamp(c, `PLACEHOLDER — ${photo.title ?? photo.id}`);
+  const c = photo.game ? gamePlaceholder(photo) : photo.chapterId === 'moon' ? moonPlaceholder() : genericPlaceholder(photo);
+  stamp(c, `PLACEHOLDER — ${photo.title ?? photo.id}`, !!photo.game);
   const url = c.toDataURL('image/jpeg', 0.9);
   cache.set(photo.id, url);
   return url;

@@ -26,7 +26,9 @@ The teacher's laptop needs **none** of this: unzip the release and double-click
 1. Put photos in `src/assets/photos/` using the names in `src/content/mission.json`
    (`moon.jpg`, `sun.jpg` — taken through a solar filter; also used as the Sun in the comet
    scene — `comet.jpg`, `nebula-1.jpg`, `galaxy-1.jpg`, optional extras
-   `nebula-2.jpg` / `galaxy-2.jpg`, and for the Space Camera the matched set
+   `galaxy-2.jpg`; for the cloud-names game `horsehead.jpg`, `elephant-trunk.jpg`,
+   `flaming-star.jpg` — after adding them, the outline's position on each photo is set by
+   `game.pose` in `mission.json`; and for the Space Camera the matched set
    `exposure-single.jpg`, `exposure-stack.jpg`, `exposure-final.jpg` of the same target and crop). Optimised copies
    ~2000–4000 px long edge; keep the originals elsewhere.
 2. Fill in `objectName`, `credit` and set `verified: true` in `mission.json` only after checking.

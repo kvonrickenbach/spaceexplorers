@@ -9,6 +9,7 @@ export type SceneKind =
   | 'sun'
   | 'comet'
   | 'nebula'
+  | 'shapes'
   | 'galaxy'
   | 'camera'
   | 'finale'
@@ -187,25 +188,24 @@ export const BEATS: Beat[] = [
     scene: 'photo',
     music: false,
     photoId: 'nebula-hero',
-    primaryLabel: 'Next (optional cloud photo, or fly to the galaxy)',
+    primaryLabel: 'The cloud-names game',
     notes: {
-      say: '“In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” (Only call it a place where stars are born once the object is verified.)',
+      say: '“In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” Then: “Some space clouds have names because of what they look like. Let’s play a guessing game!” (Only call it a place where stars are born once the object is verified.)',
       key: 'Space · P returns to the cloud',
       response: 'Full real photo holds.',
     },
   },
   {
-    id: 'N06',
+    id: 'N07',
     chapter: 'nebula',
-    scene: 'photo',
-    music: false,
-    photoId: 'nebula-extra',
-    optional: true,
-    primaryLabel: 'Fly to the galaxy',
+    scene: 'shapes',
+    music: true,
+    title: 'What is it named after?',
+    primaryLabel: 'Photo → 3 choices → answer, for each cloud; then fly to the galaxy',
     notes: {
-      say: '“Does this other cloud look like anything to you?” If it isn’t a star nursery, call it a different kind of space cloud. Then: “Let’s find a whole family of stars!”',
-      key: 'Space · skipped automatically if no extra photo',
-      response: 'Optional photo holds.',
+      say: '“Astronomers give some space clouds names because of what they look like. Look at this cloud — what do you see?” (Space) — “Is it named after a … a … or a …? Point to your guess!” (press 1, 2 or 3 for a child’s guess, or Space to show the answer) — then read the answer line. Next Space: the next cloud.',
+      key: 'Space = choices / answer / next cloud · 1 2 3 = a guess (wrong only wiggles) · R = back to the first cloud · → = skip to the galaxy',
+      response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Elephant’s Trunk: “Make a trunk with your arm! New stars are being born inside it.” Flaming Star: “It looks like fire, but it isn’t fire — a very bright star makes the gas glow.”',
     },
   },
   {

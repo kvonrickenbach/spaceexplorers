@@ -41,27 +41,34 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['SPACE', '“Next stop: an icy space rock that the Sun warms up!”'],
     ],
   },
-];
-
-const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Comet · Grow a Tail',
     rows: [
       ['—', '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!”'],
-      ['SPACE', '“Let’s go closer to the warm Sun.” Short tail appears.'],
-      ['SPACE', '“Look, it’s growing a tail! Stretch your hands out like a tail.”'],
+      ['SPACE ×2', '“Let’s go closer to the warm Sun.” · “Look, it’s growing a tail! Stretch your hands out like a tail.”'],
       ['SPACE', '“The Sun warms the comet and some gas and dust escape. Can you find its tail?” Photo.'],
       ['SPACE', '“Next stop: a great big cloud in space.”'],
     ],
   },
+];
+
+const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Space cloud · Make a Baby Star',
     rows: [
       ['—', '“Space has enormous clouds of gas and tiny bits of dust. Show me a big cloud with your arms.”'],
       ['SPACE ×2', '“Bring your hands a little closer…” · “Closer… squeeze into a little ball.”'],
       ['SPACE', '“Open your hands. A new STAR!” (soft bloom + chime)'],
-      ['SPACE', '“It takes a very, very long time — we pretended to speed it up. What colors can you see?” Photo. (Extra photo only if supplied.)'],
-      ['SPACE', '“Let’s find a whole family of stars!”'],
+      ['SPACE', '“It takes a very, very long time — we pretended to speed it up. What colors can you see?” Photo.'],
+      ['SPACE', '“Some clouds are named after what they look like. Let’s guess!” → cloud-names game.'],
+    ],
+  },
+  {
+    heading: 'Cloud names · What is it named after? (3 clouds)',
+    rows: [
+      ['SPACE', '“What do you see?” → three picture cards. 1 2 3 = a child’s guess (wrong only wiggles).'],
+      ['SPACE', 'Answer flies onto the cloud + name (a right guess does this too). Horsehead: dark dust · Elephant’s Trunk: “make a trunk!” · Flaming Star: not fire, a bright star.'],
+      ['SPACE', 'Next cloud. After the last: “Let’s find a whole family of stars!”'],
     ],
   },
   {
@@ -91,9 +98,8 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Recovery keys',
     rows: [
-      ['B · S / A', 'Blackout (returns to the same moment) · all sound · music only.'],
-      ['R · ← / → · P', 'Replay activity · back / skip a beat · photo (P again returns).'],
-      ['M · F', 'Mission menu (jump anywhere) · fullscreen. H and N are visible to the class.'],
+      ['B S A · R', 'Blackout (same moment) · all sound · music only · replay activity.'],
+      ['← → P M F', 'Back / skip · photo (again returns) · mission menu · fullscreen. H, N show on screen.'],
     ],
   },
 ];
@@ -103,7 +109,7 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
     <div className={`cue-sheet ${printOnly ? 'print-only' : 'on-screen'}`} aria-hidden={printOnly}>
       <section className="cs-page dense">
         <div className="cs-head">
-          <strong>MKA JUNIOR K BLUE SPACE EXPLORERS · PRESENTER CUE SHEET</strong>
+          <strong>MKA JUNIOR K BLUE SPACE EXPLORERS · CUE SHEET</strong>
           <span>Complete route · teacher laptop + projector · press each key once, on the cue · nothing moves on by itself</span>
         </div>
         {PAGE1.map((g) => (
@@ -117,10 +123,6 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
             ))}
           </div>
         ))}
-        <p className="cs-foot">
-          Moon tip: Space repeats the throw; use P or → to leave. No real throwing. Telescope secured; never aimed at the Sun. Assisting
-          teacher: wait for the presenter’s cue, press the named key once, never advance on your own.
-        </p>
       </section>
       <section className="cs-page dense">
         {PAGE2.map((g) => (
@@ -135,8 +137,10 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           </div>
         ))}
         <p className="cs-foot">
+          Moon tip: Space repeats the throw; use P or → to leave. No real throwing. Telescope secured; never aimed at the Sun. Assisting teacher: wait for the presenter’s cue, press the named key once, never advance on your own.
+          <br />
           20-minute route: assisted find; Moon tiny + giant only; Space through each activity; skip extras with →; keep all five photo reveals; M jumps if behind.
-          If the app fails, use the static photo backup folder (01 Moon, 02 comet, 03 nebula, 04 galaxy).
+          If the app fails, use the static photo backup folder (01 Moon, 02 Sun, 03 comet, 04 nebula, 05 galaxy).
         </p>
       </section>
     </div>

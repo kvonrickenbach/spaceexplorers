@@ -1,6 +1,7 @@
 import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { CameraActivity, StagedActivity } from '../chapters/staged';
+import { ShapeGameActivity } from '../chapters/shapesGame';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
 import { GALAXY_PULLBACK_MS, GALAXY_STEP_MS, IGNITE_MS } from '../visuals/expedition';
 import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
@@ -57,6 +58,7 @@ export class Controller {
     (s) => audio.play('galaxy-expand', { rate: 1 + s * 0.08 }),
   );
   camera = new CameraActivity(this.clock);
+  shapes = new ShapeGameActivity(this.clock);
   finale = new StagedActivity(this.clock, 5, () => 700, () => audio.play('finale-chime'));
 
   phase: 'setup' | 'show' = 'setup';
@@ -112,6 +114,7 @@ export class Controller {
   private resetActivity(scene: string) {
     this.staged(scene)?.reset();
     if (scene === 'camera') this.camera.reset();
+    if (scene === 'shapes') this.shapes.reset();
     if (scene === 'moon') this.moon.reset();
     if (scene === 'search') this.telescope.reset();
   }
@@ -186,6 +189,7 @@ export class Controller {
     this.clock.cancelAll();
     this.moon.cancel();
     this.camera.cancel();
+    this.shapes.settle();
     for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
@@ -217,7 +221,7 @@ export class Controller {
     }
     if (beat.scene === 'moon' && via !== 'back') this.moon.readyAt = this.clock.now;
     // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
-    if (via !== 'back' && from !== index && BEATS[from].chapter !== beat.chapter && beat.scene !== 'moon' && beat.scene !== 'search') {
+    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes') && beat.scene !== 'moon' && beat.scene !== 'search') {
       this.resetActivity(beat.scene);
     }
     if (beat.scene === 'photo' && beat.photoId) {
@@ -279,6 +283,8 @@ export class Controller {
       return this.emit(); // Space never advances out of the Moon activity
     } else if (scene === 'camera') {
       if (this.camera.primary()) return this.emit();
+    } else if (scene === 'shapes') {
+      if (this.shapes.primary()) return this.emit();
     } else if (scene === 'collage') {
       return; // end of show: hold
     } else {
@@ -297,6 +303,7 @@ export class Controller {
     if (scene === 'search') this.telescope.reset();
     else if (scene === 'moon') this.moon.reset();
     else if (scene === 'camera') this.camera.reset();
+    else if (scene === 'shapes') this.shapes.reset();
     else if (this.staged(scene)) this.staged(scene)!.reset();
     else if (scene === 'zoom') {
       if (this.reducedMotion) this.zoom.finish();
@@ -330,7 +337,12 @@ export class Controller {
   }
 
   select(n: RockSize) {
-    if (this.beat.scene !== 'moon' || this.transition) return;
+    if (this.transition) return;
+    if (this.beat.scene === 'shapes') {
+      this.shapes.guess(n - 1);
+      return this.emit();
+    }
+    if (this.beat.scene !== 'moon') return;
     this.moon.select(n);
     this.emit();
   }
@@ -353,6 +365,7 @@ export class Controller {
     this.moon.reset();
     for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
     this.camera.reset();
+    this.shapes.reset();
     this.zoom.finish();
     this.overlay = null;
     this.enterBeat(0, 'dissolve');
@@ -430,6 +443,7 @@ export class Controller {
       galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },
       camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
+      shapes: { index: this.shapes.index, phase: this.shapes.phase, busy: this.shapes.isBusy(), count: this.shapes.count, wrong: [...this.shapes.wrong.keys()], guessed: this.shapes.guessed },
       photoShown: this.beat.scene === 'photo' ? resolveBeatPhotoId(this.beat.photoId) ?? null : null,
       heroHasPhoto: !!hero?.src,
       reducedMotion: this.reducedMotion,

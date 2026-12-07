@@ -107,6 +107,18 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('16-cloud-clump.jpg');
   await space(2200);
   await shot('17-cloud-new-star.jpg');
+  await space(1500); // nebula photo
+  await space(1500); // naming game
+  await shot('17a-names-photo.jpg');
+  await space(800);
+  await shot('17b-names-choices.jpg');
+  await p.keyboard.press('2');
+  await wait(p, 2200);
+  await shot('17c-names-horsehead.jpg');
+  await space(900);
+  await space(800);
+  await space(2200);
+  await shot('17d-names-elephant.jpg');
   await go(5);
   await shot('18-galaxy-one-star.jpg');
   await space(1200);

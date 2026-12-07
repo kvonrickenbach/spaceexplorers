@@ -189,6 +189,13 @@ function PresenterChrome() {
             {ROCK_NAMES[n]}
           </button>
         ))}
+      {c.beat.scene === 'shapes' &&
+        c.shapes.phase === 1 &&
+        [1, 2, 3].map((n) => (
+          <button key={n} onClick={act(() => c.select(n as 1 | 2 | 3))} title={`Guess ${n}`}>
+            Guess {n}
+          </button>
+        ))}
       <button onClick={act(() => c.reset())} title="Reset (R)">↺ Reset</button>
       <button onClick={act(() => c.photo())} title="Photo (P)">Photo</button>
       <button onClick={act(() => c.setOverlay('menu'))} title="Missions (M)">Missions</button>

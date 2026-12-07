@@ -69,7 +69,27 @@
       "alt": "A photograph of a galaxy",
       "hotspots": []
     },
-    { "id": "nebula-extra", "chapterId": "nebula", "file": "nebula-2.jpg", "role": "extra", "title": "Another Space Cloud", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second nebula" },
+    {
+      "id": "game-horsehead", "chapterId": "nebula", "file": "horsehead.jpg", "role": "game",
+      "title": "Horsehead Nebula", "objectName": "Horsehead Nebula (Barnard 33)", "verified": false, "credit": "",
+      "alt": "A dark cloud shaped like a horse's head against glowing red gas",
+      "game": { "choices": ["rabbit", "horse", "fish"], "answer": "horse", "pose": { "x": 0.55, "y": 0.5, "h": 0.55 },
+        "say": "It's called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it." }
+    },
+    {
+      "id": "game-elephant", "chapterId": "nebula", "file": "elephant-trunk.jpg", "role": "game",
+      "title": "Elephant's Trunk Nebula", "objectName": "Elephant's Trunk Nebula (in IC 1396)", "verified": false, "credit": "",
+      "alt": "A long dark trunk-shaped cloud with a bright edge",
+      "game": { "choices": ["elephant", "bird", "cat"], "answer": "elephant", "pose": { "x": 0.5, "y": 0.5, "h": 0.62, "rot": 0.15 },
+        "say": "It's the Elephant's Trunk! Can you make a trunk with your arm? New stars are being born inside it." }
+    },
+    {
+      "id": "game-flaming-star", "chapterId": "nebula", "file": "flaming-star.jpg", "role": "game",
+      "title": "Flaming Star Nebula", "objectName": "Flaming Star Nebula (IC 405)", "verified": false, "credit": "",
+      "alt": "Red and blue glowing wisps that look like flames",
+      "game": { "choices": ["flower", "fish", "flame"], "answer": "flame", "pose": { "x": 0.5, "y": 0.52, "h": 0.66 },
+        "say": "It's the Flaming Star! It looks like fire, but it isn't fire: a very bright star makes the gas glow." }
+    },
     { "id": "galaxy-extra", "chapterId": "galaxy", "file": "galaxy-2.jpg", "role": "extra", "title": "Another Galaxy", "objectName": "", "verified": false, "credit": "", "alt": "A photograph of a second galaxy" },
     { "id": "moon-detail", "chapterId": "moon", "file": "moon-detail.jpg", "role": "extra", "title": "Moon close-up", "objectName": "", "verified": false, "credit": "", "alt": "A close-up photograph of lunar craters" },
     { "id": "exposure-single", "chapterId": "camera", "file": "exposure-single.jpg", "role": "exposure", "stage": 1, "title": "One picture", "credit": "", "alt": "A single short exposure" },

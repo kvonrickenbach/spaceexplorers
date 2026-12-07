@@ -1,4 +1,5 @@
 import { drawSunScene } from './sun';
+import { drawShapesScene } from './shapesScene';
 import { BEATS, type SceneKind } from '../app/beats';
 import type { Controller } from '../app/controller';
 import {
@@ -436,6 +437,7 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   sun: drawSunScene,
   comet: drawComet,
   nebula: drawNebula,
+  shapes: drawShapesScene,
   galaxy: drawGalaxy,
   camera: drawCamera,
   finale: drawFinaleRecap,
