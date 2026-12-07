@@ -247,11 +247,11 @@ export const BEATS: Beat[] = [
     music: true,
     travelIn: true,
     title: 'More Stars!',
-    primaryLabel: 'MORE stars (4 steps, last one zooms out to a galaxy), then the photo',
+    primaryLabel: 'MORE stars ×3 → zoom out → STIR ×3 into a spiral (7 steps), then the Andromeda photo',
     notes: {
-      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — then Space for the photo.',
-      key: 'Space ×4 for the activity · Space = photo · R = back to one star',
-      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a spiral-like galaxy. Counts are pretend, not real populations.',
+      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — “Look, a big round cloud of stars. Gravity pulls them together and makes them spin. Everybody stir with your hands — round and round! STIR!” (Space) — “Keep stirring!” (Space) — “One more big STIR!” (Space) — “We made a spiral galaxy!” Then Space for the real one.',
+      key: 'Space ×7 for the activity · Space = Andromeda photo · R = back to one star',
+      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a round cloud of stars. Each STIR (~1.9 s): gold swirl arrows and “STIR!”, the cloud turns and the spiral arms wind in a bit more; after the third, “A GALAXY!”. Counts are pretend, not real populations.',
     },
   },
   {

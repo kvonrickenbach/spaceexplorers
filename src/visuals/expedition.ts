@@ -443,6 +443,17 @@ export function drawNebula(v: View) {
 export const GALAXY_COUNTS = [1, 10, 100, 1000, 4200];
 export const GALAXY_STEP_MS = 900;
 export const GALAXY_PULLBACK_MS = 2200;
+/** After the zoom-out, three STIR! presses wind the round star cloud into a spiral. */
+export const GALAXY_STIRS = 3;
+export const GALAXY_STAGES = 4 + GALAXY_STIRS;
+export const GALAXY_STIR_MS = 1900;
+const STIR_SPIN = 1.6;
+
+/** Per-star scramble so the cloud starts round and stirring winds the arms in. */
+const scramble = (i: number) => {
+  const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453;
+  return (x - Math.floor(x) - 0.5) * TAU;
+};
 
 interface GStar {
   sx: number;
@@ -522,7 +533,13 @@ export function drawGalaxy(v: View) {
   background(v);
   const stage = a.stage;
   const prog = a.progress();
-  const pb = stage >= 4 ? easeInOut(a.prevStage === 3 ? prog : 1) : 0;
+  const pb = stage >= 4 ? easeInOut(a.prevStage === 3 && stage === 4 ? prog : 1) : 0;
+  // stirring: 0 = a round cloud of stars, 1 = the finished spiral
+  const stirsDone = Math.max(0, stage - 4);
+  const stirNow = stage > 4 && a.prevStage === stage - 1 ? easeInOut(prog) : 1;
+  const form = stage > 4 ? (stirsDone - 1 + stirNow) / GALAXY_STIRS : 0;
+  const spin = stage > 4 ? -(stirsDone - 1 + (stage > 4 && a.prevStage === stage - 1 ? easeOut(prog) : 1)) * STIR_SPIN : 0;
+  const unwind = 1 - easeInOut(clamp(form));
   const cx = w * 0.5;
   const cy = h * 0.5;
   const span = { x: w * 0.5, y: h * 0.5 };
@@ -563,8 +580,10 @@ export function drawGalaxy(v: View) {
     }
     const scx = cx + st.sx * span.x;
     const scy = cy + st.sy * span.y;
-    const gxr = st.gx * Rg;
-    const gyr = st.gy * Rg * 0.52;
+    const gr = Math.hypot(st.gx, st.gy);
+    const ga = Math.atan2(st.gy, st.gx) + scramble(i) * unwind + spin * (1.25 - 0.5 * Math.min(1, gr));
+    const gxr = Math.cos(ga) * gr * Rg;
+    const gyr = Math.sin(ga) * gr * Rg * 0.52;
     const gx = cx + gxr * cosT - gyr * sinT;
     const gy = cy + gxr * sinT + gyr * cosT;
     const x = lerp(scx, gx, pb);
@@ -599,6 +618,40 @@ export function drawGalaxy(v: View) {
     ctx.fill();
   }
 
+  // STIR! prompt with swirling arrows while each stir plays
+  if (stage > 4 && a.prevStage === stage - 1 && prog < 1) {
+    const al = smooth(0, 0.12, prog) * (1 - smooth(0.75, 1, prog));
+    ctx.save();
+    ctx.globalAlpha = al;
+    ctx.translate(cx, cy);
+    ctx.rotate(tilt);
+    ctx.scale(1, 0.52);
+    ctx.strokeStyle = '#FFD37A';
+    ctx.lineWidth = Math.max(3, S * 0.007);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 2; k++) {
+      const a0 = -prog * 4 + k * Math.PI;
+      const R = Rg * 1.12;
+      ctx.beginPath();
+      ctx.arc(0, 0, R, a0, a0 - 1.3, true);
+      ctx.stroke();
+      const ex = Math.cos(a0 - 1.3) * R;
+      const ey = Math.sin(a0 - 1.3) * R;
+      const tx = Math.sin(a0 - 1.3);
+      const ty = -Math.cos(a0 - 1.3);
+      const L = S * 0.045;
+      ctx.beginPath();
+      ctx.moveTo(ex + (-tx * 0.2 + Math.cos(a0 - 1.3)) * L * 0.6 - tx * L * 0.6, ey + (-ty * 0.2 + Math.sin(a0 - 1.3)) * L * 0.6 - ty * L * 0.6);
+      ctx.lineTo(ex, ey);
+      ctx.lineTo(ex - Math.cos(a0 - 1.3) * L * 0.6 - tx * L * 0.6, ey - Math.sin(a0 - 1.3) * L * 0.6 - ty * L * 0.6);
+      ctx.stroke();
+    }
+    ctx.restore();
+    title(v, 'STIR!', cx, h * 0.1, 'center', 1.3, al);
+  }
+  if (stage === GALAXY_STAGES && !a.isBusy()) {
+    title(v, 'A GALAXY!', cx, h * 0.1, 'center', 1.1, clamp((now - a.stageStart - GALAXY_STIR_MS) / 600));
+  }
   chapterTitle(v, 'MORE STARS!');
 }
 

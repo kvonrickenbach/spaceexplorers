@@ -21,15 +21,21 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 |---|---|---|
 | — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | MKA at dusk, rocket on its launch pad. |
 | B … B | Show the lens (“catches light from far away”) and the camera (“takes the picture”). | Calm dark screen; B again returns to the same moment. |
-| Space | “Let’s climb aboard. Hands up! Three, two, one, blast off!” | ~3.4 s lift-off past the school into the night sky, then search. |
+| Space ×3 | “Let’s climb aboard! Count down with me!” — “THREE!” · “TWO!” · “ONE!” (one press per number) | A big 3, 2, 1 pops up; the engine glows and rumbles a bit more each time, puffs on the pad. |
+| Space | “BLAST OFF!” | ~3.4 s lift-off past the school into the night sky, then search. |
 | Space (or trackpad) | “Where is the Moon? Point!” | Circle glides to the Moon; one chime. |
 | Space | “Make a telescope with your hands!” | ~2 s zoom to the Moon picture. |
-| Space | “Can you see all those circles?” | Into the crater activity (no travel). |
+| Space | “Can you see all those circles? I took this picture! Let’s look closer.” | Your Moon photo, with room for labels either side. |
+| Space | “This big one with splash lines all around it is called **Tycho**.” | Gold ring on Tycho, dashed splash lines, label. |
+| Space | “This one is **Copernicus**.” | Ring + splash lines + label. |
+| Space | “The dark patches are called seas — but there’s no water! Just old, flat rock.” | Two gold rings on dark seas. |
+| Space | “So… what do you think made all these holes?” Take a few guesses. | A big bouncing “?” and the question. |
+| Space | “Let’s find out!” | Into the crater activity (no travel). R clears the labels. |
 
 ### 5–10 min · Crater Makers (stretch here if the class is enjoying it)
 | Key | Say / do | Screen |
 |---|---|---|
-| 1 | “Let’s try a tiny space rock.” | Tiny rock waits — it never throws by itself. |
+| 1 | “Space rocks made them! Let’s try a tiny space rock.” | Tiny rock waits — it never throws by itself. |
 | Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays. Next rock ready at 1.5 s. |
 | 5 | “What about a GIANT rock?” | Giant rock waits; first crater stays. |
 | Space | “This one’s heavy! Three, two, one, THROW!” | Giant crater next to the tiny one. |
@@ -72,8 +78,12 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “Bring your hands a little closer together.” | The middle gathers (~1 s); the outer cloud stays. |
 | Space | “Closer… squeeze your hands into a little ball.” | Warm, dense clump — not a star yet. |
 | Space | “Open your hands. A new STAR!” | Soft bloom (~1.8 s) and a chime; steady new star. No flash. |
-| Space | “In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” | Space-cloud photo (suggested: your Rosette). |
-| Space | “Some space clouds have names because of what they look like. Let’s play a guessing game!” | Into the cloud-names game. |
+| Space | “We pretended to speed it up. Here’s a REAL space cloud where stars are being born — I took this picture! It’s called the Rosette.” | Your Rosette photo, with room for labels. |
+| Space | “Can you find the baby stars in the middle? Twinkle your fingers!” | The middle stars sparkle; “Baby stars!” |
+| Space | “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and… BLOW!” (press on BLOW) | “BLOW!”, puffs and arrows ripple out to the edge of the dark hole (~2.8 s); a dashed ring stays. “That’s how the hole in the middle got there!” |
+| Space | “See these dark lumps? New stars might grow inside them.” | Gold rings on three dark lumps. |
+| Space | “Rosette means little rose. Does it look like a flower?” | Pink petal outline around the cloud. |
+| Space | “Some space clouds have names because of what they look like. Let’s play a guessing game!” | Into the cloud-names game. R on the Rosette clears the labels. |
 
 ### Cloud names · What is it named after? (4 clouds)
 For each cloud: photo → choices → answer. Nothing moves by itself.
@@ -88,9 +98,9 @@ For each cloud: photo → choices → answer. Nothing moves by itself.
 
 Answer lines:
 - **Horsehead:** “It’s called the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.” (choices: rabbit, horse, fish)
-- **Jellyfish:** “It’s the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind.” (choices: flower, cat, jellyfish)
+- **Jellyfish:** “It’s the Jellyfish! Can you wiggle like a jellyfish? A giant star went BOOM a long, long time ago and left this cloud behind.” (choices: crab, jellyfish, fish — all ocean animals)
 - **Eagle:** “It’s the Eagle! Spread your wings! The tall dark towers in the middle are called the Pillars of Creation. New stars are being born inside them.” (choices: eagle, fish, rabbit)
-- **Christmas Tree:** “It’s the Christmas Tree! The bright dots are young stars, like lights on the tree. The pointy dark tip at the top is called the Cone.” (choices: cat, tree, bird)
+- **Christmas Tree:** “It’s the Christmas Tree! The bright dots are young stars, like lights on the tree. And look at the top: a tiny dark upside-down tree! That’s the Cone Nebula.” (choices: flower, tree, cactus — all plants). After the big tree outline lands, a copy flips upside down, shrinks and lands on the little Cone at the top (gold ring).
 
 Then: “Let’s find a whole family of stars!” R starts the game again from the first cloud; → skips to the galaxy.
 
@@ -102,8 +112,15 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | Space | “MORE!” | Ten stars bloom in. |
 | Space | “Even more?” | About a hundred. |
 | Space | “MORE STARS!” | About a thousand. |
-| Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a spiral-shaped galaxy. |
-| Space | “A galaxy is a huge family of stars. We live in a galaxy called the Milky Way. This is another galaxy I photographed.” | Galaxy photo. Trace the arms in the air if it is a spiral. |
+| Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a big round cloud of stars. |
+| Space | “Gravity pulls all the stars together and makes them spin. Everybody stir with your hands — round and round! STIR!” | “STIR!” with gold swirl arrows (~1.9 s); the cloud turns and spiral arms start to wind in. |
+| Space ×2 | “Keep stirring!” · “One more big STIR!” | More turning; after the third stir a clear two-armed spiral and “A GALAXY!” |
+| Space | “A galaxy is a huge family of stars. We live in one called the Milky Way. This is a different galaxy — Andromeda. I took this picture!” | Your Andromeda photo, with room for labels. |
+| Space | “Right in the middle hides a GIANT black hole. We can’t see it — it’s too dark and too small from here.” | Dashed ring and a small cartoon black hole on the bright centre; the label says it can’t be seen. |
+| Space | “The blue parts of the arms have baby stars and space clouds — nebulae, like the ones we saw!” | Rings on the blue arm ends. |
+| Space | “The dark lines are dust.” | Dotted line along the dust lane. |
+| Space | “And look: two little galaxies are its neighbors!” | Rings on the two small galaxies. |
+| Space | “These bright dots are stars in OUR galaxy, much closer to us — like raindrops on a window we’re looking through.” | Rings on two foreground stars. |
 | Space | (Optional second galaxy, only if supplied) “Do these two galaxies look the same?” | Skipped automatically when absent. |
 | Space | “Let’s see how my camera makes a picture.” | Travel. |
 
@@ -162,8 +179,18 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
   in Australia it is summer at Christmas. Earth and the Sun are not drawn to scale here.
 - Cloud names: the names describe what people thought the shapes looked like; the outline
   is our drawing laid over the photo, not something in space.
-- Galaxy: the numbers of stars on screen are pretend, not real counts. The photo is another
-  galaxy, not the Milky Way seen from outside.
+- Galaxy: the numbers of stars on screen are pretend, not real counts. Stirring is our
+  pretend: real galaxies took billions of years to settle and spin; gravity did the pulling.
+  The photo is another galaxy (Andromeda), not the Milky Way seen from outside. Its central
+  black hole can't be seen in the photo — the drawn one is a cartoon, and the label says so.
+  The two small galaxies are M32 and M110 (Andromeda's companions). The bright stars over
+  the photo are in our own galaxy, much closer.
+- Moon labels: Tycho and Copernicus were identified on your photo (it is turned with south
+  roughly at the top). The “seas” are old lava plains; the rings mark dark seas without
+  naming them. Craters were made by space rocks hitting the Moon long ago.
+- Rosette: the cluster of young stars in the middle (NGC 2244) blew out the central hole
+  with their light and winds over a few million years; dark lumps (globules) are places
+  where more stars may form. Say "may", not "will".
 - Camera: the in-between frames are pretend unless your real exposures are supplied; stacking
   and processing bring out detail, not just brightness.
 

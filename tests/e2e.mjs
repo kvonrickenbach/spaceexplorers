@@ -72,6 +72,13 @@ async function start(page) {
   await page.waitForFunction(() => window.__lse.state().phase === 'show');
   await wait(page, 300);
 }
+/** W01: the class counts 3, 2, 1 (one Space each) before the Space that launches. */
+async function countdown(page) {
+  for (let i = 0; i < 3; i++) {
+    await key(page, 'Space');
+    await wait(page, 750);
+  }
+}
 async function toMoon(page) {
   await page.evaluate(() => {});
   await key(page, 'm');
@@ -79,6 +86,11 @@ async function toMoon(page) {
   // Moon is the 2nd card
   await page.locator('.menu-card').nth(1).click();
   await wait(page, 800);
+  // the chapter opens on the crater callouts (M02); the rock game is the next beat
+  if ((await st(page)).beat === 'M02') {
+    await key(page, 'ArrowRight');
+    await wait(page, 800);
+  }
 }
 
 try {
@@ -118,6 +130,7 @@ try {
   {
     const { ctx, page } = await newPage();
     await start(page);
+    await countdown(page);
     await key(page, 'Space'); // school lift-off to T01
     await wait(page, 900);
     const before = await st(page);
@@ -154,6 +167,7 @@ try {
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
+    await countdown(page);
     await key(page, 'Space');
     await wait(page, 3600);
     const s1 = await st(page);
@@ -301,6 +315,7 @@ try {
     await key(page, 'f');
     await wait(page, 400);
     const fs1 = await page.evaluate(() => !!document.fullscreenElement);
+    await countdown(page);
     await key(page, 'Space');
     await wait(page, 3600);
     const s1 = await st(page);
@@ -406,6 +421,7 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 }, { reducedMotion: 'reduce' });
     await start(page);
     const s0 = await st(page);
+    await countdown(page);
     await key(page, 'Space');
     await wait(page, 50);
     const s1 = await st(page);
@@ -628,13 +644,72 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- C11 photo callouts ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    const ev = [];
+    let ok = true;
+    const goBeat = async (id) => {
+      for (let i = 0; i < 80 && (await st(page)).beat !== id; i++) {
+        await key(page, 'ArrowRight');
+        await wait(page, 60);
+      }
+      const s = await st(page);
+      if (s.transition) await key(page, 'ArrowRight');
+      await wait(page, 700);
+    };
+    for (const [id, set, n, next] of [['M02', 'moon', 4, 'M01'], ['N05', 'rosette', 4, 'N07'], ['G06', 'andromeda', 5, 'E01']]) {
+      await goBeat(id);
+      await wait(page, 3000);
+      const idle = await st(page);
+      let pass = idle.beat === id && idle.callouts.set === set && idle.callouts.stage === 0 && idle.callouts.max === n;
+      await key(page, 'Space');
+      await repeatKey(page, ' ', 'Space', 6);
+      const one = await st(page);
+      pass &&= one.callouts.stage === 1;
+      for (let i = 1; i < n; i++) {
+        await page.waitForFunction(() => !window.__lse.state().callouts.busy, null, { timeout: 6000 });
+        await key(page, 'Space');
+      }
+      await page.waitForFunction(() => !window.__lse.state().callouts.busy, null, { timeout: 6000 });
+      await page.screenshot({ path: join(OUT, `c11-callouts-${set}.png`) });
+      const full = await st(page);
+      pass &&= full.beat === id && full.callouts.stage === n;
+      await key(page, 'r');
+      await wait(page, 200);
+      const rr = await st(page);
+      pass &&= rr.callouts.stage === 0;
+      for (let i = 0; i < n; i++) {
+        await page.waitForFunction(() => !window.__lse.state().callouts.busy, null, { timeout: 6000 });
+        await key(page, 'Space');
+      }
+      await page.waitForFunction(() => !window.__lse.state().callouts.busy, null, { timeout: 6000 });
+      await key(page, 'Space');
+      await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
+      const out = await st(page);
+      // Left comes back with the labels still up
+      await key(page, 'ArrowLeft');
+      await wait(page, 500);
+      const back = await st(page);
+      pass &&= out.beat === next && back.beat === id && back.callouts.stage === n;
+      ok &&= pass;
+      ev.push(`${id} (${set}): idle stage ${idle.callouts.stage}/${idle.callouts.max}; Space + 6 repeats → ${one.callouts.stage}; all → ${full.callouts.stage}; R → ${rr.callouts.stage}; then Space → ${out.beat}; Left → ${back.beat} stage ${back.callouts.stage}`);
+    }
+    const disc = await st(page);
+    ok &&= disc.discovered.includes('nebula') && disc.discovered.includes('galaxy');
+    record('C11', 'Photo callouts (Moon craters, Rosette star nursery, Andromeda): one label per Space, R clears, Space at the end moves on', ok, `${ev.join('; ')}; discovered ${JSON.stringify(disc.discovered)}`);
+    await ctx.close();
+  }
+
   /* ---------------- C08 cloud-names game ---------------- */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 4); // space cloud
-    for (let i = 0; i < 5; i++) {
-      await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().transition, null, { timeout: 8000 });
+    // 3 cloud steps, Space to the Rosette, 4 callouts, Space to the game
+    for (let i = 0; i < 9; i++) {
+      await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().callouts.busy && !window.__lse.state().transition, null, { timeout: 8000 });
       await key(page, 'Space');
       await wait(page, 200);
     }
@@ -824,23 +899,26 @@ try {
     await wait(page, 4800);
     const stats = [await frameStats(page)];
     let oneStep = true;
-    for (let sIdx = 1; sIdx <= 4; sIdx++) {
+    for (let sIdx = 1; sIdx <= 7; sIdx++) {
       await key(page, 'Space');
       await repeatKey(page, ' ', 'Space', 6);
       await key(page, 'Space');
       const m = await st(page);
       oneStep &&= m.galaxy.stage === sIdx;
-      await wait(page, sIdx === 4 ? 2600 : 1200);
+      await wait(page, sIdx === 4 ? 2600 : sIdx > 4 ? 2200 : 1200);
       stats.push(await frameStats(page));
+      if (sIdx === 4) await page.screenshot({ path: join(OUT, 'c03-galaxy-cloud-720p.png') });
     }
     await page.screenshot({ path: join(OUT, 'c03-galaxy-720p.png') });
+    const stirred = (await st(page)).galaxy.stage === 7;
     const b = stats.map((x) => x.bright);
     const escalates = b[1] > b[0] && b[2] > b[1] * 1.5 && b[3] > b[2] * 1.5;
     const silhouette = stats[4].innerShare > 0.85 && stats[4].innerShare > stats[3].innerShare + 0.2;
     await key(page, 'Space');
     await wait(page, 800);
     const ph = await st(page);
-    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact galaxy silhouette', escalates && silhouette && oneStep && ph.beat === 'G06', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → final ${(stats[4].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; then Space → ${ph.beat}. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
+    const stays = stats[7].innerShare > 0.85 && stats[7].bright > stats[4].bright * 0.6;
+    record('C03', 'Galaxy: distinct escalation per Space, pull-back to a compact star cloud, 3 STIR presses wind it into a spiral', escalates && silhouette && oneStep && stirred && stays && ph.beat === 'G06', `bright pixels per stage ${b.join(' → ')}; share near centre stage 3 ${(stats[3].innerShare * 100).toFixed(0)}% → cloud ${(stats[4].innerShare * 100).toFixed(0)}% → spiral ${(stats[7].innerShare * 100).toFixed(0)}%; repeats during a step advanced one stage only=${oneStep}; 7 stages reached=${stirred}; then Space → ${ph.beat}. Spiral shape checked by screenshot (c03-galaxy-cloud / c03-galaxy), not by pixels. No numbers are drawn (counts are not real populations) — confirmed in code, not measurable here.`);
     await ctx.close();
   }
 
@@ -937,10 +1015,10 @@ try {
       const visited = [];
       let presses = 0;
       let throws = 0;
-      for (let guard = 0; guard < 120; guard++) {
+      for (let guard = 0; guard < 200; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy && !s.year.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);

@@ -6,7 +6,7 @@ import { ShapeGameActivity } from '../chapters/shapesGame';
 import { YearActivity } from '../chapters/year';
 import { FINALE_STAGES, FUEL_CELLS, finaleStepMs } from '../visuals/finaleScene';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
-import { GALAXY_PULLBACK_MS, GALAXY_STEP_MS, IGNITE_MS } from '../visuals/expedition';
+import { GALAXY_PULLBACK_MS, GALAXY_STAGES, GALAXY_STEP_MS, GALAXY_STIR_MS, IGNITE_MS } from '../visuals/expedition';
 import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
@@ -56,9 +56,9 @@ export class Controller {
   );
   galaxy = new StagedActivity(
     this.clock,
-    4,
-    (s) => (s === 4 ? GALAXY_PULLBACK_MS : GALAXY_STEP_MS),
-    (s) => audio.play('galaxy-expand', { rate: 1 + s * 0.08 }),
+    GALAXY_STAGES,
+    (s) => (s === 4 ? GALAXY_PULLBACK_MS : s > 4 ? GALAXY_STIR_MS : GALAXY_STEP_MS),
+    (s) => (s > 4 ? audio.play('comet-shimmer', { rate: 0.9 + (s - 4) * 0.12 }) : audio.play('galaxy-expand', { rate: 1 + s * 0.08 })),
   );
   camera = new CameraActivity(this.clock);
   shapes = new ShapeGameActivity(this.clock);

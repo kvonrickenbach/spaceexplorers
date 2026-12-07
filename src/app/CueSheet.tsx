@@ -10,19 +10,18 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
     rows: [
       ['—', '“Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?”'],
       ['B … B', 'Show the lens: “It catches light from far away.” Show the camera: “It takes the picture.” B again returns to the school.'],
-      ['SPACE', '“Let’s climb aboard. Hands up! Three, two, one, blast off!” — rocket lifts off past the school into the sky.'],
+      ['SPACE ×3 + SPACE', '“Count with me!” THREE! · TWO! · ONE! (one press each, big number + rumble) · SPACE: “BLAST OFF!” — rocket lifts off.'],
       ['SPACE', '“Where is the Moon? Point!” — circle glides to the Moon, chime. (Or move the circle with the trackpad.)'],
       ['SPACE', '“Make a telescope with your hands!” — zoom to the Moon. “Can you see all those circles?”'],
-      ['SPACE', 'Into the crater activity (no travel).'],
+      ['SPACE ×4', 'Labels on my Moon photo: “Tycho — see the splash lines?” · “Copernicus” · “Dark seas — no water, just old flat rock” · “What do you think made all these holes?” (take guesses)'],
+      ['SPACE', '“Let’s find out!” Into the crater activity.'],
     ],
   },
   {
     heading: '5–10 min · Crater Makers',
     rows: [
-      ['1', '“Let’s try a tiny space rock.” Tiny rock appears and waits.'],
-      ['SPACE', '“Pick up your pretend rock. Three, two, one, THROW!” Press on THROW. Gentle seated throw.'],
-      ['5', '“What about a GIANT rock?” Giant rock appears; first crater stays.'],
-      ['SPACE', '“This one’s heavy! Three, two, one, THROW!” Compare: tiny crater, giant crater.'],
+      ['1 · SPACE', '“Space rocks made them! Let’s try a tiny one.” “Pick up your pretend rock. Three, two, one, THROW!” Press on THROW.'],
+      ['5 · SPACE', '“What about a GIANT rock? Three, two, one, THROW!” Compare: tiny crater, giant crater.'],
       ['1–5 + SPACE', 'Turns (stretch as long as you like): “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” Press their number, everyone throws.'],
       ['—', '“How many craters now? Let’s count!” (counter top-right). “Can we fill the whole Moon?” Space never leaves the Moon.'],
       ['R', 'Optional: “Let’s give the Moon a fresh face” — clears craters for another round.'],
@@ -57,9 +56,8 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     heading: 'Space cloud · Make a Baby Star',
     rows: [
       ['—', '“Space has enormous clouds of gas and tiny bits of dust. Show me a big cloud with your arms.”'],
-      ['SPACE ×2', '“Bring your hands a little closer…” · “Closer… squeeze into a little ball.”'],
-      ['SPACE', '“Open your hands. A new STAR!” (soft bloom + chime)'],
-      ['SPACE', '“It takes a very long time — we sped it up. What colors?” Photo. SPACE: “Some clouds have names. Let’s guess!”'],
+      ['SPACE ×3', '“Bring your hands closer…” · “Squeeze into a little ball.” · “Open your hands. A new STAR!” (soft bloom + chime)'],
+      ['SPACE + ×4', 'My Rosette: “A REAL cloud where stars are born!” · “Find the baby stars — twinkle!” · “Their light pushes the gas away — BLOW!” · “Dark lumps: new stars may grow” · “Rosette = little rose.” SPACE: names game.'],
     ],
   },
   {
@@ -73,10 +71,10 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Galaxy · MORE STARS!',
     rows: [
-      ['—', '“Here’s one star. Our Sun is a star. Do you want more?”'],
-      ['SPACE ×3', '“MORE!” · “Even more?” · “MORE STARS!”'],
-      ['SPACE', '“So many we can’t count them. Let’s zoom out!” → spiral galaxy.'],
-      ['SPACE', '“A galaxy is a huge family of stars. We live in the Milky Way; this is another one I photographed.” SPACE: camera.'],
+      ['SPACE ×3', '“Here’s one star — our Sun is a star. Want more?” “MORE!” · “Even more?” · “MORE STARS!”'],
+      ['SPACE', '“So many we can’t count them. Let’s zoom out!” → a round cloud of stars.'],
+      ['SPACE ×3', '“Gravity makes it spin. Stir with your hands — STIR!” Each stir winds the spiral arms in. “We made a galaxy!”'],
+      ['SPACE ×5', 'My Andromeda photo: black hole hides in the middle (can’t see it) · blue arms: baby stars + nebulae · dark dust · two little neighbor galaxies · bright dots = stars in OUR galaxy. SPACE: camera.'],
     ],
   },
   {
@@ -122,6 +120,12 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
             ))}
           </div>
         ))}
+        <p className="cs-foot">
+          Moon: Space repeats the throw; P or → leaves. No real throwing; telescope never aimed at the Sun. Helper: press the named key once, on cue only.
+          <br />
+          20 min: Moon tiny + giant only; skip extras with →; M jumps. App fails? Backup photo folder (01 Moon … 05 galaxy).
+        </p>
+
       </section>
       <section className="cs-page dense">
         {PAGE2.map((g) => (
@@ -135,11 +139,6 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
             ))}
           </div>
         ))}
-        <p className="cs-foot">
-          Moon: Space repeats the throw; P or → leaves. No real throwing; telescope never aimed at the Sun. Helper: press the named key once, on cue only.
-          <br />
-          20 min: Moon tiny + giant only; skip extras with →; M jumps. App fails? Backup photo folder (01 Moon … 05 galaxy).
-        </p>
       </section>
     </div>
   );

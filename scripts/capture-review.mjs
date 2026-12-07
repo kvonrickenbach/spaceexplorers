@@ -24,6 +24,12 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 400);
   const shot = (n) => p.screenshot({ path: join(OUT, n.replace('.png', '.jpg')), type: 'jpeg', quality: 88 });
   await shot('01-welcome.png');
+  for (let i = 0; i < 3; i++) {
+    await p.keyboard.press('Space');
+    await wait(p, i === 2 ? 300 : 800);
+  }
+  await shot('01a-countdown-one.png');
+  await wait(p, 600);
   await p.keyboard.press('Space');
   await wait(p, 1300);
   await shot('01b-lift-off.png');
@@ -36,6 +42,16 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 1100);
   await shot('04-telescope-zoom.png');
   await wait(p, 1800);
+  await p.keyboard.press('Space'); // crater callouts
+  await wait(p, 1200);
+  await p.keyboard.press('Space');
+  await wait(p, 1600);
+  await shot('04a-moon-tycho.png');
+  for (let i = 0; i < 3; i++) {
+    await p.keyboard.press('Space');
+    await wait(p, 1600);
+  }
+  await shot('04b-moon-what-made-these.png');
   await p.keyboard.press('Space');
   await wait(p, 1200);
   await p.keyboard.press('1');
@@ -115,7 +131,14 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('16-cloud-clump.jpg');
   await space(2200);
   await shot('17-cloud-new-star.jpg');
-  await space(1500); // nebula photo
+  await space(1500); // Rosette callouts
+  await space(1500);
+  await space(1200);
+  await shot('17-rosette-blow.jpg');
+  await wait(p, 1800);
+  await space(1500);
+  await space(1500);
+  await shot('17-rosette-labels.jpg');
   await space(1500); // naming game
   await shot('17a-names-photo.jpg');
   await space(800);
@@ -135,7 +158,15 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await space(1200);
   await shot('20-galaxy-thousand.jpg');
   await space(2600);
-  await shot('21-galaxy-spiral.jpg');
+  await shot('21-galaxy-cloud.jpg');
+  await space(800);
+  await shot('21a-galaxy-stir.jpg');
+  await wait(p, 1300);
+  await space(2100);
+  await space(2600);
+  await shot('21b-galaxy-spiral.jpg');
+  for (let i = 0; i < 6; i++) await space(1600);
+  await shot('21c-andromeda-labels.jpg');
   await go(6);
   await space(2500);
   await shot('22-camera-exposing.jpg');
@@ -164,7 +195,9 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await p.keyboard.press('m');
   await wait(p, 200);
   await p.locator('.menu-card').nth(1).click();
-  await wait(p, 2200);
+  await wait(p, 1200);
+  await p.keyboard.press('ArrowRight'); // past the crater callouts to the rock game
+  await wait(p, 1200);
   await p.keyboard.press('1');
   await wait(p, 1500);
   await p.keyboard.press('Space');
