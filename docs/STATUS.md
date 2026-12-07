@@ -57,7 +57,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 18. Sun year: seasons shown for the northern hemisphere; the orbit is a plain circle so it can't suggest "closer = summer"; ages 1–9 accepted.
 19. Finale: the five-place recap moved from "at school" into the fuel cells (one per place) so the class still names every stop; the collage still ends the show.
 
-## Tests actually run (headless Chromium 1243 on Linux, offline context, file://) — 0.12.0: 29 pass, 0 fail, 3 not run (A01, B07, B08)
+## Tests actually run (headless Chromium 1243 on Linux, offline context, file://) — 0.13.0: 30 pass, 0 fail, 3 not run (A01, B07, B08)
 `node tests/e2e.mjs ".../MKA Junior K Blue Space Explorers/MKA Junior K Blue Space Explorers.html"` — run against the HTML **extracted from the release ZIP**, in place, in a path containing spaces:
 
 | ID | Result | Evidence (abridged) |
@@ -76,17 +76,18 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 | B03 | PASS | Craters tiny, giant, medium persist; giant/tiny radius 5×; first three non-overlapping. |
 | B03b | PASS | Five sizes on keys 1–5, radii strictly increasing; 24 throws in a row → 24 craters, closest centres 0.20 Moon radii apart; never left the Moon. |
 | B04 | PASS | 7 presses + 10 repeats → 1 launch; R/P mid-flight leave no stale crater/audio. |
-| B05 | PASS | Space after impact throws again; 30 repeats never advance. |
+| B05 | PASS | Space after impact throws again while the crater mission is unfinished: 2 presses + 30 auto-repeats → 2 craters, still on M01. |
+| B05b | PASS | Crater mission (0.13.0): from sizes [1,2], 3 Space presses throw 3, 4, 5 (next missing size lined up automatically) → complete; key 3 + Space (+10 repeats) → one bonus crater (6), still M01; next Space → M06 photo. |
 | B06 | PASS | P → photo contain/uncropped, Moon discovered; P back → craters intact. |
 | C01 | PASS | Comet parts tour: idle → nothing; Space mid-step ignored; nucleus → coma → why green → tails; tail points away from the Sun; then Space → C03 (where comets go). |
 | C02 | PASS | How a star is born (N01, now after N06): Space ×5 from N06 arrives; particles clump each step with gravity arrows, outer wisps kept, no full-screen flash at ignition; R mid-ignition cancels cleanly. |
-| C03 | PASS | Galaxy: bright-pixel count rises at each of 1/10/100/1000; pull-back to a compact cloud (99 % near the centre); 3 STIR presses → stage 7; extra presses mid-step advance one stage only; then Space → G05 (town). The spiral shape was checked on screenshots, not by pixels. |
+| C03 | PASS | Galaxy (9 steps): star pixels (words hidden) 1,445 → 2,186 → 4,434 → 7,304; pull-back to a compact cloud (99 % near the centre); 3 STIR presses; repeats mid-step advance one stage only; arms (ribbon toy) and our-Sun steps reached; Space → G05. Words checked by screenshot. |
 | C11 | PASS | Callouts on M02 (5, starting with "What do you notice?"), N05 (4), G06 (5): idle → nothing; Space + repeats → one label; all labels; R clears; Space at the end → M01 / N07 / E00; Left comes back with all labels up. |
 | C04 | PASS | Camera: E00 idle 4 s → nothing; Space ×3 (repeats ignored) → 1 → 2 → 3; E01 tap at (0.30, 0.40) → stage 1 with that spot, second tap and Space mid-step ignored; Space ×2 → finished; R → start; Space alone uses the default spot; end → E04 showing exposure-final unfiltered; P → E04. mode=partial. |
 | C12 | PASS | Tail game: reached in 7 presses from C01 (via the where-comets-go loop); 5 s idle → nothing; key 1 (wrong) → 1 arrow dimmed; key 3 → reveal; R → round 1; Space alone plays 3 rounds in 6 presses → C04. |
 | C13 | PASS | Explainers C03 where comets go (2 steps), N06 (4), G05 (3), E00 (3): idle → nothing; one step per Space with repeats ignored; R → 0; Space at the end → C02 / N01 / G06 / E01. |
 | C05 | PASS | Arrow/menu navigation mid-animation in every new chapter leaves no stale state or sound. |
-| C06 | PASS | Full route W01 → T01 → T02 → M02 → M01 → M06 → S01 → S05 → S07 → C01 → C03 → C02 → C04 → N06 → N01 → N05 → N07 → G01 → G05 → G06 → E00 → E01 → E04 → F01 → F02 in 119 presses (~155 s machine time; 114 in 0.11.0) with sound on and off, same route; all five discovered; G07 skipped (no extra photo). |
+| C06 | PASS | Full route by Space only W01 → T01 → T02 → M02 → M01 → M06 → S01 → S05 → S07 → C01 → C03 → C02 → C04 → N06 → N01 → N05 → N07 → G01 → G05 → G06 → E00 → E01 → E04 → F01 → F02 in 125 presses (~163 s machine time; 119 in 0.12.0); the Moon now finishes by mission (5 throws + 1 to move on) instead of Right; sound on and off give the same route; all five discovered. |
 | C09 | PASS | One trip around the Sun: 6 s idle → no change; a number before the seasons is ignored; Space + 8 repeats → one quarter; 4 quarters → birthday; key 5 → 5 laps (Space ignored mid-lap), ends 5; key 3 replays; R → start, no stray sound or timers; Space after the seasons → comet. (reached in 10 presses after the 0.12.0 additions). |
 | C10 | PASS | Finale: 5 s idle → no change; Space + 8 repeats → one fuel cell; 5 fuel + 5 countdown → stage 10; Space → flight home (Space ignored mid-flight); R mid-flight → stage 0, no sound; full run → landed, Space → collage. |
 | C08 | PASS | Cloud-names game: arrives on photo 1 of 4; 6 s idle → no change; Space + 8 repeats → choices only; key 1 (wrong) → tried on the cloud, other keys and Space ignored meanwhile; key 3 (wrong) → still choosing, 2 cards dimmed; key 2 → reveal; Space during the reveal ignored; Space alone also reveals; R → photo 1; play-through 12 presses then → galaxy; Left from galaxy → last cloud still revealed; re-entry from the photo restarts at cloud 1. |
