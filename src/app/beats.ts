@@ -6,6 +6,7 @@ export type SceneKind =
   | 'zoom'
   | 'moon'
   | 'photo'
+  | 'sun'
   | 'comet'
   | 'nebula'
   | 'galaxy'
@@ -105,10 +106,37 @@ export const BEATS: Beat[] = [
     scene: 'photo',
     music: false,
     photoId: 'moon-hero',
+    primaryLabel: 'Fly to the Sun',
+    notes: {
+      say: '“Space rocks really did hit the Moon and leave holes. Can you point to a big crater? A little one?” Then: “Next stop: our very own star — the Sun! Ready to fly?”',
+      key: 'Space on “fly” · P returns to the craters',
+      response: 'Full real photo holds until you press.',
+    },
+  },
+  {
+    id: 'S01',
+    chapter: 'sun',
+    scene: 'sun',
+    music: true,
+    travelIn: true,
+    title: 'The Sun',
+    primaryLabel: 'Filter on → count 5 sunspots → Earth (7 steps), then the Sun photo',
+    notes: {
+      say: '“The Sun is a star — our star! It is SO bright. Rule number one: NEVER look at the Sun. Cover your eyes!” — “Astronomers use a special Sun filter. Filter on!” (Space) — “Now it is safe on our screen. See the dark dots? Sunspots! Let’s count.” (Space ×5: “One… two… three… four… five!”) — “Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one!” (Space) — then Space for my real Sun photo.',
+      key: 'Space ×7 for the activity · Space = photo · R = filter off, start again',
+      response: 'Stage 0: very bright Sun with soft glare (no flashing). Filter slides over in ~1.6 s and holds. Each count: a ring and a big number pop on the next sunspot. Last step: a tiny true-scale Earth just below the biggest spot (number 1), with a magnified Earth labelled “Earth”.',
+    },
+  },
+  {
+    id: 'S05',
+    chapter: 'sun',
+    scene: 'photo',
+    music: false,
+    photoId: 'sun-hero',
     primaryLabel: 'Fly to the comet',
     notes: {
-      say: '“Space rocks really did hit the Moon and leave holes. Can you point to a big crater? A little one?” Then: “Next stop: an icy space rock. Ready to fly?”',
-      key: 'Space on “fly” · P returns to the craters',
+      say: '“Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” Then: “The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!”',
+      key: 'Space on “next stop” · P returns to the Sun activity',
       response: 'Full real photo holds until you press.',
     },
   },
@@ -132,24 +160,10 @@ export const BEATS: Beat[] = [
     scene: 'photo',
     music: false,
     photoId: 'comet-hero',
-    primaryLabel: 'Next (optional Sun photo, or fly to the space cloud)',
+    primaryLabel: 'Fly to the space cloud',
     notes: {
       say: '“Can you find its tail?” Say the comet’s name once if known. Then: “Next stop: a great big cloud in space.”',
       key: 'Space on “next stop” · P returns to the comet',
-      response: 'Full real photo holds until you press.',
-    },
-  },
-  {
-    id: 'C05',
-    chapter: 'comet',
-    scene: 'photo',
-    music: false,
-    photoId: 'sun-extra',
-    optional: true,
-    primaryLabel: 'Fly to the space cloud',
-    notes: {
-      say: '“This is the Sun that warmed our comet. I took this picture with my telescope and a special Sun filter. NEVER look at the Sun — not with your eyes, not with binoculars. Only grown-ups with special filters.” — “See the little dark dots? Those are sunspots, cooler patches on the Sun. Let’s count them together!” Then: “Next stop: a great big cloud in space.”',
-      key: 'Space · skipped automatically if there is no sun.jpg',
       response: 'Full real photo holds until you press.',
     },
   },
@@ -268,11 +282,11 @@ export const BEATS: Beat[] = [
     scene: 'finale',
     music: true,
     travelIn: true,
-    primaryLabel: 'Show the next place we visited (4 times), then the photo collage',
+    primaryLabel: 'Show the next place we visited (5 times), then the photo collage',
     notes: {
-      say: '“We’re back at school! We found the Moon (Space), a comet (Space), a space cloud (Space) and a galaxy (Space).” Then Space for all our pictures.',
-      key: 'Space ×4 to recap · Space = photo collage',
-      response: 'Each press pops in one destination icon (lit if we saw its photo). After the fourth, “Official Space Explorers!” appears.',
+      say: '“We’re back at school! We found the Moon (Space), our Sun (Space), a comet (Space), a space cloud (Space) and a galaxy (Space).” Then Space for all our pictures.',
+      key: 'Space ×5 to recap · Space = photo collage',
+      response: 'Each press pops in one destination icon (lit if we saw its photo). After the fifth, “Official Space Explorers!” appears.',
     },
   },
   {
@@ -285,16 +299,17 @@ export const BEATS: Beat[] = [
     notes: {
       say: '“Which was your favorite?” Ask two questions. End with “You are official Space Explorers!”',
       key: 'Nothing — hold for questions',
-      response: 'All four real photos together, uncropped. Stays on screen.',
+      response: 'All five real photos together, uncropped. Stays on screen.',
     },
   },
 ];
 
-export const CHAPTER_ORDER: ChapterId[] = ['welcome', 'moon', 'comet', 'nebula', 'galaxy', 'camera', 'finale'];
+export const CHAPTER_ORDER: ChapterId[] = ['welcome', 'moon', 'sun', 'comet', 'nebula', 'galaxy', 'camera', 'finale'];
 
 export const CHAPTER_LABEL: Record<ChapterId, string> = {
   welcome: 'School',
   moon: 'Moon',
+  sun: 'Sun',
   comet: 'Comet',
   nebula: 'Space Cloud',
   galaxy: 'Galaxy',

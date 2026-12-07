@@ -1,6 +1,6 @@
 # Presenter guide — MKA Junior K Blue Space Explorers
 
-Matches build 0.5.0 (complete route). Printable two-page version: `docs/presenter-cue-sheet.pdf`
+Matches build 0.6.0 (complete route with the Sun). Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
 ## Before the children arrive
@@ -35,7 +35,19 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | Space | “This one’s heavy! Three, two, one, THROW!” | Giant crater next to the tiny one. |
 | 1–5 + Space | “Who wants to pick the next rock? Tiny, small, medium, big or GIANT?” then “Let’s count the craters!” | Space always throws here and never leaves the Moon. Counter top-right. R clears the Moon. |
 | P or → | “Let’s find real craters! A big one? A little one?” | Full Moon photo. P again returns to the craters. |
-| Space | “Next stop: an icy space rock. Ready to fly?” | Travel (the rocket rides along). |
+| Space | “Next stop: our very own star — the Sun! Ready to fly?” | Travel (the rocket rides along). |
+
+### The Sun · Safe Sun Watching
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “The Sun is a star — our star! It is SO bright. Rule number one: **never look at the Sun** — not with your eyes, not with binoculars, not with a telescope. Cover your eyes!” | A very bright Sun with soft glare and slow rays (bright, but no flashing). |
+| Space | “Astronomers use a special Sun filter. Filter on!” | A dark filter slides over (~1.6 s); the glare goes and a calm orange Sun with five dark spots appears. |
+| Space ×5 | “See the dark dots? Sunspots! Let’s count.” — “One… two… three… four… five!” (one press per number) | Each press: a ring and a big number pop on the next sunspot. Extra presses while it pops are ignored. |
+| Space | “Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one.” | A tiny dot below sunspot 1, ringed, with a big labelled Earth beside the Sun. The tiny dot is true to scale (Earth is 1/109 of the Sun’s width). |
+| Space | “Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” | Your Sun photo (`sun.jpg`), full and uncropped. |
+| Space | “The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!” | Travel. |
+
+R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in the comet scene is also drawn from your photo.
 
 ### Comet · Grow a Tail
 | Key | Say / do | Screen |
@@ -44,10 +56,7 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | Space | “Let’s go closer to the warm Sun.” | Comet glides ~1.2 s along the dotted path; short tail appears. |
 | Space | “Look, it’s growing a tail! Stretch your hands out like a tail.” | Nearer; long tail pointing away from the Sun. |
 | Space | “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” | Comet photo. |
-| Space *(only if `sun.jpg` is supplied)* | “This is the Sun that warmed our comet. I took this with my telescope and a special Sun filter. **Never look at the Sun** — not with your eyes, not with binoculars.” — “See the little dark dots? Sunspots! Let’s count them.” | Your Sun photo. Skipped automatically if there is no `sun.jpg`. |
 | Space | “Next stop: a great big cloud in space.” | Travel. |
-
-If `sun.jpg` is supplied, the Sun in the comet scene is also drawn from your photo (sunspots and all).
 
 ### Space cloud · Make a Baby Star
 | Key | Say / do | Screen |
@@ -89,13 +98,13 @@ in-between frames are pretend** — the screen says “Pretend exposure — illu
 | Key | Say / do | Screen |
 |---|---|---|
 | — | “We’re back at school!” | MKA at night, rocket parked. |
-| Space ×4 | “We found the Moon… a comet… a space cloud… and a galaxy!” | One icon pops in per press (lit if we saw its photo); then “Official Space Explorers!” |
-| Space | “Which was your favorite?” | All four photos together, uncropped. Stays on screen. |
+| Space ×5 | “We found the Moon… the Sun… a comet… a space cloud… and a galaxy!” | One icon pops in per press (lit if we saw its photo); then “Official Space Explorers!” |
+| Space | “Which was your favorite?” | All five photos together, uncropped. Stays on screen. |
 | — | Ask two questions. “You are official Space Explorers!” | Holds — no automatic exit. |
 
 ## 20-minute version
 Telescope with assisted find; Moon: tiny + giant only; then Space through each activity. Skip
-extras with →. Keep all four photo reveals. M jumps to any destination if running behind.
+extras with →. Keep all five photo reveals. On the Sun you can count to three instead of five by pressing → after the third ring (it skips to the photo). M jumps to any destination if running behind.
 
 ## Recovery keys
 - **B** blackout on/off (pauses everything; returns to the exact moment). Only B, S, F work while dark.
@@ -112,7 +121,10 @@ extras with →. Keep all four photo reveals. M jumps to any destination if runn
   simply behind the comet. Say its name once, only if known.
 - Sun: always pair the photo with “never look at the Sun”. The photo was taken through a
   solar filter; its orange colour comes from the filter and camera, the Sun is not really
-  orange. Sunspots are cooler, darker patches (still extremely hot) — not holes.
+  orange. Sunspots are cooler, darker patches (still extremely hot) — not holes. The
+  drawn sunspots are pretend; the Earth-to-Sun size is real (109 Earths across the Sun).
+  Big real sunspots can be several Earths wide. Never suggest children look at the Sun,
+  even through sunglasses.
 - Space cloud: gravity slowly pulls gas together over a very, very long time; we sped it up.
   Only call the photo a place where stars are born once the object is verified. Colours may
   come from special filters.

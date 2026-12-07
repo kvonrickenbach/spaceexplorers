@@ -1,23 +1,24 @@
 # Status note
 
-**Milestone:** Task C (complete route) — built and self-tested (0.5.0). Presenter approved the Moon slice (0.4.0) and said "go ahead, just keep going, I'll check in". **Next: presenter look at the new destinations, then Task D (real photos + audio) — blocked on the presenter's files.**
+**Milestone:** Task C (complete route) + the Sun as its own stop — built and self-tested (0.6.0). Presenter approved the Moon slice (0.4.0), said "go ahead, just keep going", then asked for "the sun [as] its own activity" using their Dwarf telescope Sun photo. **Next: presenter look at the Sun and the other destinations, then Task D (real photos + audio) — blocked on the presenter's files.**
 
-History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0) → real MKA building, five rocks + crater counter (0.4.0) → comet, space cloud, galaxy, camera, finale recap + collage (0.5.0).
+History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0) → real MKA building, five rocks + crater counter (0.4.0) → comet, space cloud, galaxy, camera, finale recap + collage (0.5.0) → the Sun as its own stop between the Moon and the comet (0.6.0).
 
-**Build:** 0.5.0-draft ("MKA Junior K Blue Space Explorers") · single self-contained HTML (~365 KB without photos/audio).
+**Build:** 0.6.0-draft ("MKA Junior K Blue Space Explorers") · single self-contained HTML (~373 KB without photos/audio).
 
 ## What exists
 - Offline single-file build (`npm run build` → `dist/index.html`), portable ZIP (`npm run release`).
 - Setup screen (pre-projection): Start (audio unlock), music/effects levels, sound tests, placeholder-sound toggle, photo projector adjustment (CSS filter, reset), reduced-motion override, asset preflight (missing + undecodable files), cue-sheet print/preview.
-- Show: linear beats W01 → T01 → T02 → M01 → M06 → C01 → C04 → (C05) → N01 → N05 → (N06) → G01 → G06 → (G07) → E01 → E04 → F01 → F02. Optional extra-photo beats (C05 Sun, N06, G07) are skipped automatically when their file is absent. Full key map from PRD §3.2; hidden auto-hiding control bar; idle cursor hiding; mission menu; help/notes overlays; blackout that freezes the scene clock and silences audio.
+- Show: linear beats W01 → T01 → T02 → M01 → M06 → S01 → S05 → C01 → C04 → N01 → N05 → (N06) → G01 → G06 → (G07) → E01 → E04 → F01 → F02. Optional extra-photo beats (N06, G07) are skipped automatically when their file is absent. Full key map from PRD §3.2; hidden auto-hiding control bar; idle cursor hiding; mission menu; help/notes overlays; blackout that freezes the scene clock and silences audio.
 - Telescope Detective: seeded target at 68 %/37 %, trackpad reticle with 300 ms hover latch, Space assisted find (0.85 s), one chime, zoom on next Space (1.8 s + 0.7 s dissolve to photo), R reset.
 - Moon Crater Makers (0.4.0): five rocks — tiny, small, medium, big, giant — on keys 1–5 (or click), default medium; crater counter top-right; 24 pre-spread impact sites so a long turn-taking round keeps landing in fresh places (after 24, craters start overlapping old ones); rock waits indefinitely, launch on keydown, contact at 800 ms, crater + dust, ready again at 1500 ms; deterministic sites (first three never overlap, any size order); craters persist until R; Space never leaves; P/Right to photo; P returns with craters intact.
 - **School opening (0.3.0):** welcome is the Montclair Kimberley Academy primary building at dusk (simplified drawing from the presenter's reference photos: grey panelled upper storey, brick + glass under a flat canopy, name above the canopy, two-storey brick wing, coloured bollards, trees behind) with a K-Blue rocket on a launch pad beside it; the first Space plays a 3.4 s lift-off (school and pad sink away, smoke, rocket climbs into the stars, telescope scene fades in). The finale returns to the school at night, rocket parked, with the progress strip. The rocket also flies through every travel transition. All drawn in code; no text on the rocket.
+- **Sun (S01):** stage 0 a very bright Sun (soft glare + slow rays, constant brightness — no flashing) while the presenter says never look at the Sun; Space slides a dark solar filter over it (1.6 s) revealing a calm orange disc with five drawn sunspots; Space ×5 rings and numbers each sunspot 1–5 (0.65 s each, rising chime); Space shows a true-scale Earth (1/109 of the Sun's width) below the biggest sunspot, with a magnified, labelled Earth beside the Sun. Next Space → the presenter's Sun photo (S05, `sun.jpg`, placeholder until supplied). R → filter off. The drawn disc is used for counting so the rings always land on real spots; the photo is for free counting afterwards. If `sun.jpg` exists the comet scene's Sun is clipped from it (disc found automatically).
 - **Comet (C01):** icy faceted nucleus, Sun at right; 2 Space steps (1.2 s each) along a visible dotted curve; dust + ion tails built from soft puffs, always computed away from the Sun; drifting specks; ≥9 nucleus radii from the Sun at the nearest stage. Third Space → comet photo. R → far and cold.
 - **Space cloud (N01):** seeded 1,300-particle cloud + haze; Space ×2 gathers the middle (outer cloud stays) into a warm clump; third Space ignites a soft star (1.8 s bloom, chime, no flash). Fourth Space → photo.
 - **Galaxy (G01):** 1 → 10 → 100 → 1,000 stars bloom in (0.9 s each, staggered); fourth Space pulls back (2.2 s) to a ~4,200-star two-armed tilted spiral with a bright core. No numbers drawn. Fifth Space → photo.
 - **Space Camera (E01):** Space starts an exactly 5 s exposure (amber bar, three pips), click at the end; three exposures, then the finished photo beat (E04). Matched frames (exposure-single/stack/final) when all three exist; otherwise the **pretend fallback**: the finished photo shown with display-level brightness + grain only, labelled "Pretend exposure — illustration" on screen. Finished photo = exposure-final, else galaxy hero, else nebula hero, shown unchanged. → or P skip to it; R starts again.
-- **Finale (F01 → F02):** back at MKA at night; Space ×4 pops in the four destination icons (lit if their photo was shown), then "Official Space Explorers!"; Space → collage of the four hero photos, each uncropped. Holds.
+- **Finale (F01 → F02):** back at MKA at night; Space ×5 pops in the five destination icons (lit if their photo was shown), then "Official Space Explorers!"; Space → collage of the five hero photos (three above, two below), each uncropped. Holds.
 - Shared travel transition (2.5 s, dissolve in reduced motion); photo viewer (object-fit contain, near-black matte, "Real photograph"/"Placeholder" label).
 - Audio: Web Audio music + effects buses, S/A/blackout, ~0.7 s fades on photo holds, no restart per action, cancellation on navigation/reset. **All sounds are local placeholder synth** until approved exports arrive.
 
@@ -35,7 +36,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 11. The school drawing is simplified from three reference photos; the flagpole, signage other than the name, and the car-park are left out.
 13. Activities (comet, cloud, galaxy, camera, finale recap) are one beat each with internal stages rather than one beat per script line; script line IDs map to stages. Arriving at an activity from another chapter starts it fresh; Left back from its photo keeps its state.
 14. The finale is the school (not Earth) — follows the presenter's school/rocket story. Recap icons appear one per Space as the PRD's optional recap.
-15. Camera music is off (quiet for counting); the camera's 'discovery' is not one of the four.
+15. Camera music is off (quiet for counting); the camera's 'discovery' is not one of the five.
 12. Moon has five rock sizes (PRD had three) and a crater counter, at the presenter's request to stretch the activity.
 
 ## Tests actually run (headless Chromium 1243 on Linux, offline context, file://)
@@ -43,7 +44,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 
 | ID | Result | Evidence (abridged) |
 |---|---|---|
-| A01 | PASS | Fresh `git clone` of the 0.5.0 commit → `npm ci` → `npm run build`: `dist/index.html` byte-identical to the working build. |
+| A01 | PASS | Fresh `git clone` of the 0.5.0 commit (not re-run for 0.6.0: no dependency changes) → `npm ci` → `npm run build`: `dist/index.html` byte-identical to the working build. |
 | A02 | PASS | 0 external requests, 0 page errors, bundled font loaded. |
 | A03 | PASS* | F enters/exits fullscreen, keys keep working, no chrome visible. *Headless only.* |
 | A04 | PASS | 1920×1080, 1280×720, 1024×768: Moon inside 5 % safe inset; screenshots reviewed. |
@@ -64,8 +65,8 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 | C03 | PASS | Galaxy: bright-pixel count rises at each of 1/10/100/1000; pull-back to spiral; R returns to one star. |
 | C04 | PASS | Camera: each exposure takes 5 s and ignores extra presses; 3 exposures → final photo uncropped and unfiltered; pretend mode labelled "Pretend exposure — illustration" (no matched files supplied); optional N06/G07 skipped when absent. |
 | C05 | PASS | Arrow/menu navigation mid-animation in every new chapter leaves no stale state or sound. |
-| C06 | PASS | Full route W01→F02 in 37 presses (~56 s machine time) with sound on and off; all four destinations discovered; collage shows four uncropped placeholders. |
-| C07 | PASS* | Optional Sun photo: with a sample `sun.jpg` in a throwaway build, route C04 → C05 (Sun photo) → N01, Left returns to C05, comet scene draws the photo's disc as its Sun (disc found automatically), 0 page errors. Without `sun.jpg` C05 is skipped and the drawn Sun is used (C06 route unchanged). *Manual script, not in the e2e suite; sample image not committed.* |
+| C06 | PASS | Full route W01→F02 (now via S01/S05) in 47 presses (~66 s machine time) with sound on and off; all five destinations discovered; collage shows five uncropped placeholders. |
+| C07 | PASS | Sun: 8 s idle → no progress; filter slide never brightens the frame (glare mean 126.9 → peak 126.9 → filtered 67.8); 10 repeats mid-slide → one step; each of 5 presses draws a ring on its sunspot (ring lum ~182 → ~227); Earth/Sun radius = 1/109; Space → S05 sun photo, Sun discovered; R mid-filter → stage 0, no stray sound. Separately (manual, sample `sun.jpg` not committed): the photo shows on S05 and becomes the comet scene's Sun. |
 | B07 | NOT RUN | Human seated rehearsal. |
 | B08 | NOT RUN | Presenter visual approval — evidence in `docs/review/`. |
 
@@ -75,13 +76,15 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 - Real photos (none supplied) — every photo shown is a generated placeholder, labelled as such.
 
 ## Known issues / rough edges
+- Sun stage 0 (before the filter): the glare over the dark sky reads beige-grey rather than dazzling, and the "THE SUN" title is low-contrast on it for its 4 s. Deliberately not brighter (no flashing for young children); judge on the projector.
+- The drawn Sun's sunspots are pretend and fixed; counting on the real photo is free-form (the presenter points).
 - Mid-lift-off the bottom of the frame passes through a slightly muddy grey-brown band as the dusk glow fades (about half a second).
 - Camera chapter is in **pretend mode** (darkened/grainy copies of the final photo, labelled as illustration) until a real matched exposure set (single / stack / final) is supplied. With placeholder photos it looks flat; it should look much better with a real galaxy/nebula photo.
 - Every photo, the collage and the camera result are generated placeholders. Music/effects are placeholder synth.
 - The tiny rock in the five-rock selector is ~3 % of the short edge (the ready rock it throws is bigger); check from the back of the room.
 - Cue-sheet timings still say Moon is 5–10 min; with long turn-taking it will run over — later sections' times are not adjusted.
 - Moving the pointer to the bottom edge during the telescope search also summons the control bar.
-- With four real photos inlined the HTML will grow to roughly 1.33 × their total size (e.g. ~12–16 MB). Expected to be fine; must be checked on the teacher's laptop.
+- With five real photos inlined the HTML will grow to roughly 1.33 × their total size (e.g. ~12–16 MB). Expected to be fine; must be checked on the teacher's laptop.
 
 ## Next approval
-Presenter looks at the new destinations (`docs/review/13`–`24`, or the 0.5.0 release ZIP) and says what to change. Then **Task D** needs the presenter's files: the four hero photos (Moon, comet, nebula, galaxy) with object names verified, optional extra nebula/galaxy photos, an optional matched camera exposure set, and approved music/effects.
+Presenter looks at the new destinations (`docs/review/12a`–`24`, or the 0.6.0 release ZIP) and says what to change. Then **Task D** needs the presenter's files: the five hero photos (Moon, Sun, comet, nebula, galaxy) with object names verified, optional extra nebula/galaxy photos, an optional matched camera exposure set, and approved music/effects.

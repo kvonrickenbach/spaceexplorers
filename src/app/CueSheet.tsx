@@ -27,7 +27,18 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['—', '“How many craters now? Let’s count!” (counter top-right). “Can we fill the whole Moon?” Space never leaves the Moon.'],
       ['R', 'Optional: “Let’s give the Moon a fresh face” — clears craters for another round.'],
       ['P or →', '“Let’s find real craters! A big one? A little one?” Real Moon photo.'],
-      ['SPACE', '“Next stop: an icy space rock. Ready to fly?” Travel.'],
+      ['SPACE', '“Next stop: our very own star — the Sun!” Travel.'],
+    ],
+  },
+  {
+    heading: 'The Sun · Safe Sun Watching',
+    rows: [
+      ['—', '“The Sun is our star. It is SO bright. NEVER look at the Sun! Cover your eyes!”'],
+      ['SPACE', '“Astronomers use a special Sun filter. Filter on!” Glare goes; calm orange Sun.'],
+      ['SPACE ×5', '“See the dark dots? Sunspots! Let’s count.” One… two… three… four… five! (ring + number each press)'],
+      ['SPACE', '“Where is our Earth? That tiny dot! Earth is smaller than sunspot number one.”'],
+      ['SPACE', 'Real Sun photo: “My telescope + a special filter. Can we count the sunspots?”'],
+      ['SPACE', '“Next stop: an icy space rock that the Sun warms up!”'],
     ],
   },
 ];
@@ -40,7 +51,6 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
       ['SPACE', '“Let’s go closer to the warm Sun.” Short tail appears.'],
       ['SPACE', '“Look, it’s growing a tail! Stretch your hands out like a tail.”'],
       ['SPACE', '“The Sun warms the comet and some gas and dust escape. Can you find its tail?” Photo.'],
-      ['(SPACE)', 'Sun photo, if supplied: “NEVER look at the Sun.” Count the sunspots.'],
       ['SPACE', '“Next stop: a great big cloud in space.”'],
     ],
   },
@@ -74,7 +84,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Back to school',
     rows: [
-      ['SPACE ×4', '“We found the Moon… a comet… a space cloud… and a galaxy!” Icons pop in.'],
+      ['SPACE ×5', '“We found the Moon… the Sun… a comet… a space cloud… and a galaxy!” Icons pop in.'],
       ['SPACE', 'Photo collage. “Which was your favorite?” Two questions. “You are official Space Explorers!” Holds.'],
     ],
   },
@@ -91,7 +101,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
 export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
   return (
     <div className={`cue-sheet ${printOnly ? 'print-only' : 'on-screen'}`} aria-hidden={printOnly}>
-      <section className="cs-page">
+      <section className="cs-page dense">
         <div className="cs-head">
           <strong>MKA JUNIOR K BLUE SPACE EXPLORERS · PRESENTER CUE SHEET</strong>
           <span>Complete route · teacher laptop + projector · press each key once, on the cue · nothing moves on by itself</span>
@@ -125,7 +135,7 @@ export function CueSheet({ printOnly = false }: { printOnly?: boolean }) {
           </div>
         ))}
         <p className="cs-foot">
-          20-minute route: assisted find; Moon tiny + giant only; Space through each activity; skip extras with →; keep all four photo reveals; M jumps if behind.
+          20-minute route: assisted find; Moon tiny + giant only; Space through each activity; skip extras with →; keep all five photo reveals; M jumps if behind.
           If the app fails, use the static photo backup folder (01 Moon, 02 comet, 03 nebula, 04 galaxy).
         </p>
       </section>

@@ -5,6 +5,7 @@ import { App } from './app/App';
 import { controller } from './app/controller';
 import { audio } from './audio/audio';
 import { cometPose } from './visuals/expedition';
+import { EARTH_R, sunEarthPx, sunSpotPx } from './visuals/sun';
 import { cameraMode } from './content/content';
 import './styles.css';
 
@@ -28,6 +29,17 @@ async function loadFonts() {
     return { p, away, len, sun: L.sun, nucleusR: L.nucleusR };
   },
   cameraMode: () => cameraMode(),
+  sunGeom: () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const S = Math.min(w, h);
+    const spots = [0, 1, 2, 3, 4].map((i) => {
+      const p = sunSpotPx(w, h, i);
+      return { x: p.x, y: p.y, ring: Math.max(p.r * 1.8, S * 0.03) };
+    });
+    const e = sunEarthPx(w, h);
+    return { spots, sunR: sunSpotPx(w, h, 0).R, earthR: EARTH_R * sunSpotPx(w, h, 0).R, earthAt: { x: e.x, y: e.y } };
+  },
 };
 
 void loadFonts().finally(() => {

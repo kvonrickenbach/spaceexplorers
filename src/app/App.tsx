@@ -17,9 +17,9 @@ function useController() {
   return c;
 }
 
-/** Finale: the four hero photos together, each uncropped (object-fit: contain). */
+/** Finale: the five hero photos together, each uncropped (object-fit: contain). */
 function Collage() {
-  const ids: ChapterId[] = ['moon', 'comet', 'nebula', 'galaxy'];
+  const ids: ChapterId[] = ['moon', 'sun', 'comet', 'nebula', 'galaxy'];
   return (
     <div className="collage fade-in" data-testid="collage">
       {ids.map((ch) => {
@@ -67,6 +67,7 @@ export function App() {
 const CHAPTER_ICON: Record<ChapterId, IconKind | 'school' | 'camera' | 'earth'> = {
   welcome: 'school',
   moon: 'moon',
+  sun: 'sun',
   comet: 'comet',
   nebula: 'nebula',
   galaxy: 'galaxy',

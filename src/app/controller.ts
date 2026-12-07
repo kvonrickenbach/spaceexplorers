@@ -3,6 +3,7 @@ import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '..
 import { CameraActivity, StagedActivity } from '../chapters/staged';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
 import { GALAXY_PULLBACK_MS, GALAXY_STEP_MS, IGNITE_MS } from '../visuals/expedition';
+import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
 import { loadSettings, saveSettings, type Settings } from './settings';
@@ -31,6 +32,17 @@ export class Controller {
   telescope = new TelescopeActivity(this.clock);
   zoom = new ZoomActivity(this.clock);
   moon = new MoonActivity(this.clock);
+  sun = new StagedActivity(
+    this.clock,
+    SUN_STAGES,
+    (s) => (s === 1 ? SUN_FILTER_MS : s === SUN_STAGES ? SUN_EARTH_MS : SUN_COUNT_MS),
+    (s) =>
+      s === 1
+        ? audio.play('telescope-focus')
+        : s === SUN_STAGES
+          ? audio.play('discovery-chime', { rate: 0.8 })
+          : audio.play('discovery-chime', { rate: 1 + (s - 2) * 0.12 }),
+  );
   comet = new StagedActivity(this.clock, 2, () => 1200, () => audio.play('comet-shimmer'));
   nebula = new StagedActivity(
     this.clock,
@@ -45,7 +57,7 @@ export class Controller {
     (s) => audio.play('galaxy-expand', { rate: 1 + s * 0.08 }),
   );
   camera = new CameraActivity(this.clock);
-  finale = new StagedActivity(this.clock, 4, () => 700, () => audio.play('finale-chime'));
+  finale = new StagedActivity(this.clock, 5, () => 700, () => audio.play('finale-chime'));
 
   phase: 'setup' | 'show' = 'setup';
   beatIndex = 0;
@@ -94,7 +106,7 @@ export class Controller {
   }
 
   private staged(scene: string): StagedActivity | null {
-    return scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : null;
+    return scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : null;
   }
 
   private resetActivity(scene: string) {
@@ -174,7 +186,7 @@ export class Controller {
     this.clock.cancelAll();
     this.moon.cancel();
     this.camera.cancel();
-    for (const a of [this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
+    for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -339,7 +351,7 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
-    for (const a of [this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
+    for (const a of [this.sun, this.comet, this.nebula, this.galaxy, this.finale]) a.reset();
     this.camera.reset();
     this.zoom.finish();
     this.overlay = null;
@@ -412,6 +424,7 @@ export class Controller {
         throwing: !!this.moon.throwing,
         launches: this.moon.launches,
       },
+      sun: { stage: this.sun.stage, busy: this.sun.isBusy() },
       comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
       nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },
       galaxy: { stage: this.galaxy.stage, busy: this.galaxy.isBusy() },

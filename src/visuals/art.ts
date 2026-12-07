@@ -607,7 +607,7 @@ export function drawTwinkles(ctx: CanvasRenderingContext2D, tSec: number, still:
 /* Destination icons (progress strip, finale)                           */
 /* ------------------------------------------------------------------ */
 
-export type IconKind = 'moon' | 'comet' | 'nebula' | 'galaxy';
+export type IconKind = 'moon' | 'sun' | 'comet' | 'nebula' | 'galaxy';
 
 export function drawIcon(ctx: CanvasRenderingContext2D, kind: IconKind, x: number, y: number, size: number, lit: boolean) {
   const r = size / 2;
@@ -640,6 +640,26 @@ export function drawIcon(ctx: CanvasRenderingContext2D, kind: IconKind, x: numbe
         [-0.05, 0.38, 0.12],
       ])
         ctx.beginPath(), ctx.arc(cx * r, cy * r, cr * r, 0, Math.PI * 2), ctx.fill();
+      break;
+    }
+    case 'sun': {
+      ctx.strokeStyle = lit ? '#F7B45C' : '#8A92A4';
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r * 0.66, Math.sin(a) * r * 0.66);
+        ctx.lineTo(Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.92);
+        ctx.stroke();
+      }
+      ctx.fillStyle = lit ? '#F49A4A' : '#7F889A';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = lit ? '#7A3414' : '#5E667A';
+      ctx.beginPath();
+      ctx.arc(-r * 0.15, r * 0.08, r * 0.08, 0, Math.PI * 2);
+      ctx.arc(r * 0.18, -r * 0.16, r * 0.06, 0, Math.PI * 2);
+      ctx.fill();
       break;
     }
     case 'comet': {

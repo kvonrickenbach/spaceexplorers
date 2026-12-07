@@ -1,4 +1,4 @@
-// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C06 where automatable).
+// Automated acceptance checks for Milestones A/B/C (A01–A09, B01–B06, C01–C07 where automatable).
 // Runs the BUILT single-file release from a folder whose path contains spaces, under
 // file://, with the browser context forced offline and every request logged.
 //
@@ -290,7 +290,7 @@ try {
     await key(page, 'ArrowRight'); // skip travel
     await wait(page, 100);
     const a5b = await st(page);
-    record('A05', 'Held/rapid Space cannot duplicate actions; Right still recovers', a5.beat === 'C01' && a5.transition === 'travel' && a5b.transition === null && a5b.beat === 'C01', `1 press + 20 repeats during travel → beat ${a5.beat} (one step); Right skipped travel → ${a5b.beat}`);
+    record('A05', 'Held/rapid Space cannot duplicate actions; Right still recovers', a5.beat === 'S01' && a5.transition === 'travel' && a5b.transition === null && a5b.beat === 'S01', `1 press + 20 repeats during travel → beat ${a5.beat} (one step); Right skipped travel → ${a5b.beat}`);
     await ctx.close();
   }
 
@@ -384,7 +384,7 @@ try {
     const pre = await page.evaluate(() => document.querySelector('[data-testid=preflight]').innerText);
     await start(page);
     await key(page, 'm');
-    await page.locator('.menu-card').nth(2).click();
+    await page.locator('.menu-card').nth(3).click();
     await wait(page, 800);
     await key(page, 'p');
     await wait(page, 900);
@@ -459,11 +459,69 @@ try {
       return { mean: t / ((w * h) / 4), bright: n, innerShare: n ? inner / n : 0 };
     }, thr);
 
-  /* ---------------- C01 comet ---------------- */
+  /* ---------------- C07 Sun ---------------- */
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 2);
+    await wait(page, 8000); // no automatic progression
+    const idle = await st(page);
+    const g = await page.evaluate(() => window.__lse.sunGeom());
+    const glare = await frameStats(page);
+    let ok = idle.beat === 'S01' && idle.sun.stage === 0;
+    // Filter on: no brightening during the slide; repeats ignored while it moves.
+    await key(page, 'Space');
+    let peak = 0;
+    for (let i = 0; i < 6; i++) {
+      await wait(page, 250);
+      peak = Math.max(peak, (await frameStats(page)).mean);
+      if (i === 1) await repeatKey(page, ' ', 'Space', 10);
+    }
+    await page.waitForFunction(() => !window.__lse.state().sun.busy, null, { timeout: 5000 });
+    await wait(page, 150);
+    const f1 = await st(page);
+    const calm = await frameStats(page);
+    ok &&= f1.sun.stage === 1 && peak <= glare.mean + 2 && calm.mean < glare.mean - 10;
+    // Count five sunspots: one ring per press, drawn on the spot it counts.
+    const rings = [];
+    for (let i = 0; i < 5; i++) {
+      const ringPt = [g.spots[i].x, g.spots[i].y - g.spots[i].ring];
+      const before = (await lum(page, [ringPt], 2))[0];
+      await key(page, 'Space');
+      await repeatKey(page, ' ', 'Space', 5);
+      await wait(page, 900);
+      const after = (await lum(page, [ringPt], 2))[0];
+      const s = await st(page);
+      rings.push({ stage: s.sun.stage, before: Math.round(before), after: Math.round(after) });
+      ok &&= s.sun.stage === i + 2 && after > before + 25;
+    }
+    await key(page, 'Space');
+    await wait(page, 1500);
+    const e = await st(page);
+    const scale = g.earthR / g.sunR;
+    ok &&= e.sun.stage === 7 && Math.abs(scale - 1 / 109) < 0.0005;
+    await key(page, 'Space');
+    await wait(page, 900);
+    const ph = await st(page);
+    ok &&= ph.beat === 'S05' && ph.photoShown === 'sun-hero' && ph.discovered.includes('sun');
+    // R mid-filter returns to the bright Sun cleanly.
+    await toChapter(page, 2);
+    await key(page, 'Space');
+    await wait(page, 500);
+    await key(page, 'r');
+    await wait(page, 1800);
+    const rr = await st(page);
+    const ra = await au(page);
+    ok &&= rr.sun.stage === 0 && ra.activeEffects === 0;
+    record('C07', 'Sun: bright Sun → filter on (no flash) → count 5 sunspots → true-scale Earth → photo', ok, `8 s idle → stage ${idle.sun.stage}; frame mean glare ${glare.mean.toFixed(1)}, peak during filter slide ${peak.toFixed(1)}, filtered ${calm.mean.toFixed(1)}; 10 repeats mid-slide → stage ${f1.sun.stage}; count rings (stage, lum before→after at the ring) ${rings.map((r) => `${r.stage}:${r.before}→${r.after}`).join(', ')}; Earth/Sun radius = 1/${(1 / scale).toFixed(0)}; Space → ${ph.beat} showing ${ph.photoShown} (sun discovered=${ph.discovered.includes('sun')}); R mid-filter → stage ${rr.sun.stage}, effects ${ra.activeEffects}`);
+    await ctx.close();
+  }
+
+  /* ---------------- C01 comet ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 1280, height: 720 });
+    await start(page);
+    await toChapter(page, 3);
     await wait(page, 8000); // no automatic progression
     const idle = await st(page);
     const ev = [];
@@ -504,7 +562,7 @@ try {
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
-    await toChapter(page, 3);
+    await toChapter(page, 4);
     await wait(page, 4800); // let the arrival title fade
     const W = 1280, H = 720;
     const outerPts = [[0.12 * W, 0.45 * H], [0.88 * W, 0.55 * H], [0.3 * W, 0.68 * H], [0.75 * W, 0.32 * H], [0.2 * W, 0.35 * H], [0.82 * W, 0.66 * H]];
@@ -558,7 +616,7 @@ try {
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
-    await toChapter(page, 4);
+    await toChapter(page, 5);
     await wait(page, 4800);
     const stats = [await frameStats(page)];
     let oneStep = true;
@@ -586,7 +644,7 @@ try {
   {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
-    await toChapter(page, 5);
+    await toChapter(page, 6);
     const mode = await page.evaluate(() => window.__lse.cameraMode());
     await key(page, 'Space');
     await wait(page, 4700);
@@ -601,13 +659,13 @@ try {
     const fin = await st(page);
     const filt = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=photo-viewer] img')).filter);
     // Skip paths
-    await toChapter(page, 5);
+    await toChapter(page, 6);
     await key(page, 'Space');
     await wait(page, 1000);
     await key(page, 'ArrowRight');
     await wait(page, 700);
     const skipR = await st(page);
-    await toChapter(page, 5);
+    await toChapter(page, 6);
     await key(page, 'p');
     await wait(page, 700);
     const skipP = await st(page);
@@ -625,12 +683,13 @@ try {
     const ev = [];
     let ok = true;
     const cases = [
-      [2, 'ArrowRight', 'comet'],
-      [3, 'ArrowLeft', 'nebula'],
-      [4, 'jump', 'galaxy'],
-      [5, 'r', 'camera'],
-      [5, 'ArrowLeft', 'camera'],
-      [6, 'jump', 'finale'],
+      [2, 'r', 'sun'],
+      [3, 'ArrowRight', 'comet'],
+      [4, 'ArrowLeft', 'nebula'],
+      [5, 'jump', 'galaxy'],
+      [6, 'r', 'camera'],
+      [6, 'ArrowLeft', 'camera'],
+      [7, 'jump', 'finale'],
     ];
     for (const [ch, how, name] of cases) {
       await toChapter(page, ch);
@@ -655,7 +714,7 @@ try {
       await key(page, 'r');
     }
     // discovery on hero reveal
-    await toChapter(page, 3);
+    await toChapter(page, 4);
     await key(page, 'p');
     await wait(page, 700);
     const d = await st(page);
@@ -677,7 +736,7 @@ try {
       for (let guard = 0; guard < 120; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.exposing && !s.finale.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
@@ -699,7 +758,7 @@ try {
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 4, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Optional extra photos absent → N06/G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space (Right once to leave the Moon), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Optional extra photos absent → N06/G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

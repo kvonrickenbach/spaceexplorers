@@ -1,3 +1,4 @@
+import { drawSunScene } from './sun';
 import { BEATS, type SceneKind } from '../app/beats';
 import type { Controller } from '../app/controller';
 import {
@@ -134,6 +135,7 @@ export function smallLabel(v: View, text: string, x: number, y: number, align: C
 export function progressStrip(v: View, cx: number, cy: number) {
   const kinds: [IconKind, string][] = [
     ['moon', 'moon'],
+    ['sun', 'sun'],
     ['comet', 'comet'],
     ['nebula', 'nebula'],
     ['galaxy', 'galaxy'],
@@ -431,6 +433,7 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   zoom: drawZoom,
   moon: drawMoonScene,
   photo: drawPhotoMatte,
+  sun: drawSunScene,
   comet: drawComet,
   nebula: drawNebula,
   galaxy: drawGalaxy,

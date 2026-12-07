@@ -158,7 +158,7 @@ function drawSun(v: View, sun: { x: number; y: number; r: number }) {
 let sunDiscCache: { img: HTMLImageElement; cx: number; cy: number; r: number } | null | undefined;
 function sunDisc() {
   if (sunDiscCache !== undefined) return sunDiscCache;
-  const src = photoById('sun-extra')?.src;
+  const src = photoById('sun-hero')?.src;
   if (!src) return (sunDiscCache = null);
   const img = loadImg(src);
   if (!img.complete || !img.naturalWidth) return null; // try again next frame
@@ -764,8 +764,9 @@ export function drawCamera(v: View) {
 /* Finale: back at school, recap icons, then the photo collage          */
 /* ------------------------------------------------------------------ */
 
-const RECAP: [IconKind, 'moon' | 'comet' | 'nebula' | 'galaxy'][] = [
+const RECAP: [IconKind, 'moon' | 'sun' | 'comet' | 'nebula' | 'galaxy'][] = [
   ['moon', 'moon'],
+  ['sun', 'sun'],
   ['comet', 'comet'],
   ['nebula', 'nebula'],
   ['galaxy', 'galaxy'],
@@ -782,7 +783,7 @@ export function drawFinaleRecap(v: View) {
   drawRocket(ctx, L.padX, L.rocketRestY + bob, L.rocketH, 0, now);
   const size = S * 0.1;
   const gap = size * 1.7;
-  const x0 = w * 0.5 - (gap * 3) / 2;
+  const x0 = w * 0.5 - (gap * (RECAP.length - 1)) / 2;
   const y = h * 0.33;
   RECAP.forEach(([kind, ch], i) => {
     if (i >= a.stage) return;

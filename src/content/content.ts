@@ -1,7 +1,7 @@
 import mission from './mission.json';
 import audioManifest from './audio-manifest.json';
 
-export type ChapterId = 'welcome' | 'moon' | 'comet' | 'nebula' | 'galaxy' | 'camera' | 'finale';
+export type ChapterId = 'welcome' | 'moon' | 'sun' | 'comet' | 'nebula' | 'galaxy' | 'camera' | 'finale';
 
 export interface Hotspot {
   x: number;

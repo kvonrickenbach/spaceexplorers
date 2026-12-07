@@ -61,7 +61,7 @@ function genericPlaceholder(photo: ResolvedPhoto): HTMLCanvasElement {
   bg.addColorStop(1, '#050608');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  const kind: IconKind = photo.chapterId === 'comet' ? 'comet' : photo.chapterId === 'nebula' ? 'nebula' : photo.chapterId === 'galaxy' ? 'galaxy' : 'moon';
+  const kind: IconKind = photo.chapterId === 'sun' ? 'sun' : photo.chapterId === 'comet' ? 'comet' : photo.chapterId === 'nebula' ? 'nebula' : photo.chapterId === 'galaxy' ? 'galaxy' : 'moon';
   ctx.globalAlpha = 0.55;
   drawIcon(ctx, kind, W / 2, H * 0.46, 420, false);
   ctx.globalAlpha = 1;
