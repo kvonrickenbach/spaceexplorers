@@ -43,7 +43,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 
 | ID | Result | Evidence (abridged) |
 |---|---|---|
-| A01 | PASS | Fresh `git clone` → `npm ci` → `npm run build` succeeded on 0.2.0 (byte-identical to working build); not re-run since (no dependency changes; lockfile regenerated for the rename/version only). |
+| A01 | PASS | Fresh `git clone` of the 0.5.0 commit → `npm ci` → `npm run build`: `dist/index.html` byte-identical to the working build. |
 | A02 | PASS | 0 external requests, 0 page errors, bundled font loaded. |
 | A03 | PASS* | F enters/exits fullscreen, keys keep working, no chrome visible. *Headless only.* |
 | A04 | PASS | 1920×1080, 1280×720, 1024×768: Moon inside 5 % safe inset; screenshots reviewed. |
@@ -59,6 +59,12 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 | B04 | PASS | 7 presses + 10 repeats → 1 launch; R/P mid-flight leave no stale crater/audio. |
 | B05 | PASS | Space after impact throws again; 30 repeats never advance. |
 | B06 | PASS | P → photo contain/uncropped, Moon discovered; P back → craters intact. |
+| C01 | PASS | Comet: 2 steps, Space locked mid-move, tail pixels on the far side of the Sun brighter than the Sun side at every stage; third Space → comet photo; R → far. |
+| C02 | PASS | Space cloud: particles clump each step, outer wisps kept, no full-screen flash at ignition; R mid-ignition cancels cleanly. |
+| C03 | PASS | Galaxy: bright-pixel count rises at each of 1/10/100/1000; pull-back to spiral; R returns to one star. |
+| C04 | PASS | Camera: each exposure takes 5 s and ignores extra presses; 3 exposures → final photo uncropped and unfiltered; pretend mode labelled "Pretend exposure — illustration" (no matched files supplied); optional N06/G07 skipped when absent. |
+| C05 | PASS | Arrow/menu navigation mid-animation in every new chapter leaves no stale state or sound. |
+| C06 | PASS | Full route W01→F02 in 37 presses (~56 s machine time) with sound on and off; all four destinations discovered; collage shows four uncropped placeholders. |
 | B07 | NOT RUN | Human seated rehearsal. |
 | B08 | NOT RUN | Presenter visual approval — evidence in `docs/review/`. |
 
@@ -69,11 +75,12 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 
 ## Known issues / rough edges
 - Mid-lift-off the bottom of the frame passes through a slightly muddy grey-brown band as the dusk glow fades (about half a second).
-- Finale is minimal (no photo collage yet — Task C).
+- Camera chapter is in **pretend mode** (darkened/grainy copies of the final photo, labelled as illustration) until a real matched exposure set (single / stack / final) is supplied. With placeholder photos it looks flat; it should look much better with a real galaxy/nebula photo.
+- Every photo, the collage and the camera result are generated placeholders. Music/effects are placeholder synth.
 - The tiny rock in the five-rock selector is ~3 % of the short edge (the ready rock it throws is bigger); check from the back of the room.
 - Cue-sheet timings still say Moon is 5–10 min; with long turn-taking it will run over — later sections' times are not adjusted.
 - Moving the pointer to the bottom edge during the telescope search also summons the control bar.
 - With four real photos inlined the HTML will grow to roughly 1.33 × their total size (e.g. ~12–16 MB). Expected to be fine; must be checked on the teacher's laptop.
 
 ## Next approval
-Presenter reviews `docs/review/` (screenshots + `moon-sequence.mp4`) or the release ZIP, answers the review questions, then: B-fix (if needed) → Task C.
+Presenter looks at the new destinations (`docs/review/13`–`24`, or the 0.5.0 release ZIP) and says what to change. Then **Task D** needs the presenter's files: the four hero photos (Moon, comet, nebula, galaxy) with object names verified, optional extra nebula/galaxy photos, an optional matched camera exposure set, and approved music/effects.
