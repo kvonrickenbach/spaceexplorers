@@ -15,7 +15,7 @@ export class StagedActivity {
   stageStart = -1e9;
   steps = 0;
   private clock: SceneClock;
-  readonly maxStage: number;
+  maxStage: number;
   private durFor: (toStage: number) => number;
   private onStep?: (toStage: number) => void;
 

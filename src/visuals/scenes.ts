@@ -1,3 +1,4 @@
+import { drawCalloutsScene } from './calloutsScene';
 import { drawSunScene } from './sun';
 import { drawShapesScene } from './shapesScene';
 import { drawYearScene } from './yearScene';
@@ -444,6 +445,7 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   zoom: drawZoom,
   moon: drawMoonScene,
   photo: drawPhotoMatte,
+  callouts: drawCalloutsScene,
   sun: drawSunScene,
   year: drawYearScene,
   comet: drawComet,

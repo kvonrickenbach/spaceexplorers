@@ -1,3 +1,4 @@
+import type { CalloutSetId } from '../content/callouts';
 import type { ChapterId } from '../content/content';
 
 export type SceneKind =
@@ -6,6 +7,7 @@ export type SceneKind =
   | 'zoom'
   | 'moon'
   | 'photo'
+  | 'callouts'
   | 'sun'
   | 'year'
   | 'comet'
@@ -41,6 +43,8 @@ export interface Beat {
   primaryLabel: string;
   notes: BeatNotes;
   placeholder?: boolean;
+  /** Callout set shown on a 'callouts' beat (press-by-press labels on a real photo). */
+  callouts?: CalloutSetId;
   /** Optional extra photo: skipped automatically when its file is not supplied. */
   optional?: boolean;
 }
@@ -82,11 +86,24 @@ export const BEATS: Beat[] = [
     scene: 'zoom',
     music: false,
     photoId: 'moon-hero',
-    primaryLabel: 'Enter the crater activity',
+    primaryLabel: 'Look closer: crater names',
     notes: {
-      say: '“Make a little telescope with your hands. Let’s see it up close!” Then: “Can you see all those circles?” Say “this is my photo” only once a real photo is in.',
-      key: 'Space (zoom happens on arrival) · Space again = crater activity',
+      say: '“Make a little telescope with your hands. Let’s see it up close!” Then: “Can you see all those circles? I took this picture!”',
+      key: 'Space (zoom happens on arrival) · Space again = crater names',
       response: '1.5–2 s zoom to the Moon picture, then hold.',
+    },
+  },
+  {
+    id: 'M02',
+    chapter: 'moon',
+    scene: 'callouts',
+    callouts: 'moon',
+    music: false,
+    primaryLabel: 'Tycho → Copernicus → seas → “what made these?” (4 steps), then the crater game',
+    notes: {
+      say: '“This big one with splash lines all around it is called Tycho.” (Space) — “This one is Copernicus.” (Space) — “The dark patches are called seas, but there’s no water — just old, flat rock.” (Space) — “So… what do you think made all these holes?” (Space) Take a few guesses, then: “Let’s find out!” (Space)',
+      key: 'Space ×4 for the callouts · Space = crater game · R = clear the labels',
+      response: 'Each press draws a gold ring (and splash lines for Tycho and Copernicus) with a label beside the photo. Last step: a big bouncing “?” with the question. Labels stay up until you move on.',
     },
   },
   {
@@ -97,7 +114,7 @@ export const BEATS: Beat[] = [
     title: 'The Moon',
     primaryLabel: 'THROW the selected rock (repeats; never advances)',
     notes: {
-      say: '“Those circles are holes called craters. Let’s try a tiny space rock.” (1) — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “What about a GIANT rock?” (5) — “Three, two, one, THROW!” (Space) — then turns: “Who wants to pick the next rock?” (1–5, Space) and count the craters together (counter top-right).',
+      say: '“Those holes are called craters. Space rocks made them! Let’s try a tiny space rock.” (1) — “Pick up your pretend rock. Three, two, one, THROW!” (Space) — “What about a GIANT rock?” (5) — “Three, two, one, THROW!” (Space) — then turns: “Who wants to pick the next rock?” (1–5, Space) and count the craters together (counter top-right).',
       key: '1–5 choose rock (tiny → giant) · Space on THROW · P or Right = real photo',
       response: 'Rock flies ~0.8 s, dusty thump, crater stays. Next rock is ready ~1.5 s after the press.',
     },
@@ -199,14 +216,15 @@ export const BEATS: Beat[] = [
   {
     id: 'N05',
     chapter: 'nebula',
-    scene: 'photo',
+    scene: 'callouts',
+    callouts: 'rosette',
     music: false,
     photoId: 'nebula-hero',
-    primaryLabel: 'The cloud-names game',
+    primaryLabel: 'Baby stars → BLOW → dark lumps → little rose (4 steps), then the cloud-names game',
     notes: {
-      say: '“In some clouds, gas gathers and new stars are born. It takes a very, very long time. We pretended to speed it up. What colors can you see?” Then: “Some space clouds have names because of what they look like. Let’s play a guessing game!” (Only call it a place where stars are born once the object is verified.)',
-      key: 'Space · P returns to the cloud',
-      response: 'Full real photo holds.',
+      say: '“Here’s a REAL space cloud where stars are being born. I took this picture! It’s called the Rosette.” — “Can you find the baby stars in the middle? Twinkle your fingers!” (Space) — “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and BLOW!” (Space on “blow”) — “That’s how the hole in the middle got there!” — “See these dark lumps? New stars might grow inside them.” (Space) — “Rosette means little rose. Does it look like a flower?” (Space) Then: “Some space clouds have names because of what they look like. Let’s play a guessing game!” (Space)',
+      key: 'Space ×4 for the callouts · Space = cloud-names game · R = clear the labels · P returns to the cloud',
+      response: 'Step 1: the middle stars sparkle. Step 2 (~2.8 s): “BLOW!”, puffs ripple out to the edge of the dark hole and a dashed ring stays. Step 3: gold rings on three dark lumps. Step 4: pink petal outline around the cloud. Labels sit beside the photo.',
     },
   },
   {
@@ -239,14 +257,15 @@ export const BEATS: Beat[] = [
   {
     id: 'G06',
     chapter: 'galaxy',
-    scene: 'photo',
+    scene: 'callouts',
+    callouts: 'andromeda',
     music: false,
     photoId: 'galaxy-hero',
-    primaryLabel: 'Next (optional galaxy photo, or the space camera)',
+    primaryLabel: 'Black hole → arms → dust → little galaxies → our stars (5 steps), then next',
     notes: {
-      say: '“A galaxy is a huge family of stars. We live in a galaxy called the Milky Way. This is another galaxy I photographed.” Trace the arms in the air if it is a spiral.',
-      key: 'Space · P returns to the stars',
-      response: 'Full real photo holds.',
+      say: '“A galaxy is a huge family of stars. We live in one called the Milky Way. This is a different galaxy — Andromeda. I took this picture!” — “Right in the middle hides a GIANT black hole. We can’t see it — it’s too dark and too small from here.” (Space) — “The blue parts of the arms have baby stars and space clouds — nebulae, like the ones we just saw!” (Space) — “The dark lines are dust.” (Space) — “And look: two little galaxies are its neighbors!” (Space) — “These bright dots are stars in OUR galaxy, much closer to us — like looking through a window with raindrops on it.” (Space)',
+      key: 'Space ×5 for the callouts · Space = next · R = clear the labels · P returns to the stars',
+      response: 'Step 1: a dashed ring and a cartoon black hole in the bright middle (it is drawn, not in the photo — the label says so). Steps 2–5: gold rings / a dotted dust line with labels beside the photo.',
     },
   },
   {
@@ -336,5 +355,6 @@ export function firstBeatOf(chapter: ChapterId): number {
 }
 
 export function heroPhotoBeatOf(chapter: ChapterId): number {
-  return BEATS.findIndex((b) => b.chapter === chapter && b.scene === 'photo' && !b.optional);
+  const plain = BEATS.findIndex((b) => b.chapter === chapter && b.scene === 'photo' && !b.optional);
+  return plain >= 0 ? plain : BEATS.findIndex((b) => b.chapter === chapter && b.scene === 'callouts');
 }
