@@ -11,6 +11,7 @@ export type SceneKind =
   | 'sun'
   | 'year'
   | 'comet'
+  | 'tails'
   | 'nebula'
   | 'shapes'
   | 'galaxy'
@@ -179,24 +180,38 @@ export const BEATS: Beat[] = [
     music: true,
     travelIn: true,
     title: 'A Comet',
-    primaryLabel: 'Move the comet nearer the Sun (2 steps), then the comet photo',
+    primaryLabel: 'Parts of a comet: nucleus → coma → why green → tails (3 steps), then the tail game',
     notes: {
-      say: '“A comet is a lump of ice and dust. Hug yourself like a cold little snowball!” — “Let’s go closer to the warm Sun.” (Space) — “Look, it’s growing a tail! Stretch your hands out like a tail.” (Space) — “The Sun warms the comet and some gas and dust escape. Here’s a comet I photographed. Can you find its tail?” (Space)',
-      key: 'Space · Space · Space for the photo · R = back to cold and far',
-      response: 'Each press: comet glides ~1.2 s along the dotted path towards the Sun and holds; the tail grows and always points away from the Sun.',
+      say: '“This is a comet! The middle is called the NUCLEUS — a giant dirty snowball made of ice, dust and rock. Hug yourself like a cold little snowball!” — “Let’s fly it closer to the warm Sun.” (Space) — “The Sun melts some of the ice into gas, and it makes a fuzzy head called the COMA. Make a big fuzzy head with your hands!” — “Why is it GREEN? There’s a gas in it with carbon, and sunlight makes it glow green — like a glow stick!” (Space) — “Closer still…” (Space) “It grew TAILS! A curvy dust tail, and a gas tail that always points away from the Sun. Stretch your arms out like a tail!”',
+      key: 'Space ×3 for the parts · Space = tail game · R = back to cold and far',
+      response: 'Stage 0: bare icy nucleus far from the Sun, “NUCLEUS” label. Each press adds a part with a label (earlier labels stay, dimmed): the comet glides closer and a green coma blooms (1.5 s) · sparkles + “Why GREEN?” (1.2 s) · closest point, dust tail and gas tail grow (1.7 s) with two labels.',
+    },
+  },
+  {
+    id: 'C02',
+    chapter: 'comet',
+    scene: 'tails',
+    music: true,
+    title: 'Where does the tail go?',
+    primaryLabel: '3 rounds: arrows 1 2 3 → tail grows; then the comet photo',
+    notes: {
+      say: '“Let’s play a game! The comet is here. Which way will its tail point? Arrow 1, 2 or 3? Point!” (press a child’s number, or Space to show) — “AWAY from the Sun!” (Space: next comet). Round 3 is tricky — the comet is flying AWAY from the Sun: “Most people think the tail goes behind… but it points AWAY from the Sun, so now it’s out in front!”',
+      key: '1 2 3 = a guess (wrong: the arrow wiggles, “Try again!”, dims) · Space = show the answer / next comet · R = first comet again · → = skip to the photo',
+      response: 'Each round: Sun in the middle, the comet with a dotted trail showing where it came from, three coloured numbered arrows. Right guess or Space: the right arrow glows gold and the tail grows straight away from the Sun (1.7 s), “AWAY from the Sun!”. Wrong guess: the arrow shakes, “Try again!”, then dims (1.3 s; keys wait).',
     },
   },
   {
     id: 'C04',
     chapter: 'comet',
-    scene: 'photo',
+    scene: 'callouts',
+    callouts: 'comet',
     music: false,
     photoId: 'comet-hero',
-    primaryLabel: 'Fly to the space cloud',
+    primaryLabel: 'Green coma → faint tail → stars behind (3 steps), then fly to the space cloud',
     notes: {
-      say: '“Can you find its tail?” Say the comet’s name once if known. Then: “Next stop: a great big cloud in space.”',
-      key: 'Space on “next stop” · P returns to the comet',
-      response: 'Full real photo holds until you press.',
+      say: '“Here’s a real comet I photographed! Its name is Comet ZTF.” — “See its glowing GREEN head? That’s the coma!” (Space) — “Can you find its tail? It’s very faint — just a little fuzzy smudge.” (Space) — “All these dots are stars, far, far behind the comet.” (Space) Then: “Next stop: a great big cloud in space.” (Space)',
+      key: 'Space ×3 for the labels · Space = fly on · R = clear the labels · P returns to the comet',
+      response: 'Your comet photo with a gold ring on the green coma, a dotted line along the faint tail, rings on two stars; one label per press beside the photo.',
     },
   },
   {

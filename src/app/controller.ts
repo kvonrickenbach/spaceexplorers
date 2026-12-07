@@ -1,12 +1,13 @@
 import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { CameraActivity, StagedActivity } from '../chapters/staged';
+import { TailGameActivity } from '../chapters/tailGame';
 import { CALLOUTS, calloutStepMs, type CalloutSetId } from '../content/callouts';
 import { ShapeGameActivity } from '../chapters/shapesGame';
 import { YearActivity } from '../chapters/year';
 import { FINALE_STAGES, FUEL_CELLS, finaleStepMs } from '../visuals/finaleScene';
 import { heroFor, photoById, resolveBeatPhotoId, type ChapterId } from '../content/content';
-import { GALAXY_PULLBACK_MS, GALAXY_STAGES, GALAXY_STEP_MS, GALAXY_STIR_MS, IGNITE_MS } from '../visuals/expedition';
+import { COMET_MS, COMET_STAGES, GALAXY_PULLBACK_MS, GALAXY_STAGES, GALAXY_STEP_MS, GALAXY_STIR_MS, IGNITE_MS } from '../visuals/expedition';
 import { SUN_COUNT_MS, SUN_EARTH_MS, SUN_FILTER_MS, SUN_STAGES } from '../visuals/sun';
 import { BEATS, CHAPTER_ORDER, firstBeatOf, heroPhotoBeatOf, type Beat } from './beats';
 import { SceneClock } from './clock';
@@ -47,7 +48,7 @@ export class Controller {
           ? audio.play('discovery-chime', { rate: 0.8 })
           : audio.play('discovery-chime', { rate: 1 + (s - 2) * 0.12 }),
   );
-  comet = new StagedActivity(this.clock, 2, () => 1200, () => audio.play('comet-shimmer'));
+  comet = new StagedActivity(this.clock, COMET_STAGES, (s) => COMET_MS[s] ?? 1200, (s) => audio.play(s === 2 ? 'discovery-chime' : 'comet-shimmer'));
   nebula = new StagedActivity(
     this.clock,
     3,
@@ -63,6 +64,7 @@ export class Controller {
   camera = new CameraActivity(this.clock);
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
+  tails = new TailGameActivity(this.clock);
   /** Press-by-press labels on a real photo (M02 Moon, N05 Rosette, G06 Andromeda). */
   callouts = new StagedActivity(this.clock, 1, (s) => calloutStepMs(this.calloutSet, s), (s) =>
     audio.play(CALLOUTS[this.calloutSet].steps[s - 1]?.ms ? 'cloud-gather' : 'discovery-chime', { rate: 0.9 + s * 0.08 }),
@@ -133,6 +135,7 @@ export class Controller {
     if (scene === 'camera') this.camera.reset();
     if (scene === 'shapes') this.shapes.reset();
     if (scene === 'year') this.year.reset();
+    if (scene === 'tails') this.tails.reset();
     if (scene === 'moon') this.moon.reset();
     if (scene === 'search') this.telescope.reset();
   }
@@ -209,6 +212,7 @@ export class Controller {
     this.camera.cancel();
     this.shapes.settle();
     this.year.settle();
+    this.tails.settle();
     for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
@@ -245,7 +249,7 @@ export class Controller {
       this.callouts.reset();
     }
     // Arriving at an activity from another chapter starts it fresh (Left from its photo keeps it).
-    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year') && beat.scene !== 'moon' && beat.scene !== 'search') {
+    if (via !== 'back' && from !== index && (BEATS[from].chapter !== beat.chapter || beat.scene === 'shapes' || beat.scene === 'year' || beat.scene === 'tails') && beat.scene !== 'moon' && beat.scene !== 'search') {
       this.resetActivity(beat.scene);
     }
     if ((beat.scene === 'photo' || beat.scene === 'callouts') && beat.photoId) {
@@ -311,6 +315,8 @@ export class Controller {
       if (this.shapes.primary()) return this.emit();
     } else if (scene === 'year') {
       if (this.year.primary()) return this.emit();
+    } else if (scene === 'tails') {
+      if (this.tails.primary()) return this.emit();
     } else if (scene === 'collage') {
       return; // end of show: hold
     } else {
@@ -331,6 +337,7 @@ export class Controller {
     else if (scene === 'camera') this.camera.reset();
     else if (scene === 'shapes') this.shapes.reset();
     else if (scene === 'year') this.year.reset();
+    else if (scene === 'tails') this.tails.reset();
     else if (this.staged(scene)) this.staged(scene)!.reset();
     else if (scene === 'zoom') {
       if (this.reducedMotion) this.zoom.finish();
@@ -374,6 +381,10 @@ export class Controller {
       this.shapes.guess(n - 1);
       return this.emit();
     }
+    if (this.beat.scene === 'tails') {
+      this.tails.guess(n - 1);
+      return this.emit();
+    }
     if (this.beat.scene !== 'moon') return;
     this.moon.select(n as RockSize);
     this.emit();
@@ -399,6 +410,7 @@ export class Controller {
     this.camera.reset();
     this.shapes.reset();
     this.year.reset();
+    this.tails.reset();
     this.zoom.finish();
     this.overlay = null;
     this.enterBeat(0, 'dissolve');
@@ -478,6 +490,7 @@ export class Controller {
       camera: { stage: this.camera.stage, exposing: this.camera.exposing, progress: this.camera.progress() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
       callouts: { set: this.beat.scene === 'callouts' ? this.calloutSet : null, stage: this.callouts.stage, max: this.callouts.maxStage, busy: this.callouts.isBusy() },
+      tails: { round: this.tails.round, phase: this.tails.phase, busy: this.tails.isBusy(), count: this.tails.count, wrong: [...this.tails.wrong], guessed: this.tails.guessed },
       year: { quarter: this.year.quarter, trips: this.year.trips, laps: Math.floor(this.year.lapsDone() + 1e-6), busy: this.year.isBusy() },
       shapes: { index: this.shapes.index, phase: this.shapes.phase, busy: this.shapes.isBusy(), count: this.shapes.count, wrong: [...this.shapes.wrong.keys()], guessed: this.shapes.guessed },
       photoShown: this.beat.scene === 'photo' ? resolveBeatPhotoId(this.beat.photoId) ?? null : null,

@@ -196,6 +196,13 @@ function PresenterChrome() {
             Guess {n}
           </button>
         ))}
+      {c.beat.scene === 'tails' &&
+        c.tails.phase === 0 &&
+        [1, 2, 3].map((n) => (
+          <button key={n} onClick={act(() => c.select(n as 1 | 2 | 3))} title={`Arrow ${n}`}>
+            Arrow {n}
+          </button>
+        ))}
       {c.beat.scene === 'year' &&
         c.year.quarter >= 4 &&
         [3, 4, 5, 6, 7].map((n) => (

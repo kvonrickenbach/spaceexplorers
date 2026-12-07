@@ -4,6 +4,7 @@ import { makeCanvas, PAL } from './art';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { arrivalTitleAlpha, background, smallLabel, title, type View } from './scenes';
+import { tag } from './tags';
 
 /*
  * Task C destinations: comet, space cloud, galaxy, space camera, finale recap.
@@ -22,7 +23,7 @@ const chapterTitle = (v: View, text: string) =>
 
 /** Soft round sprite per colour (cached). */
 const dotCache = new Map<string, HTMLCanvasElement>();
-function softDot(rgb: string, hard = 0.35): HTMLCanvasElement {
+export function softDot(rgb: string, hard = 0.35): HTMLCanvasElement {
   const key = `${rgb}|${hard}`;
   const hit = dotCache.get(key);
   if (hit) return hit;
@@ -77,7 +78,7 @@ export function cometPose(w: number, h: number, s: number) {
 }
 
 let nucleusShape: { a: number; r: number }[] | null = null;
-function drawNucleus(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, heat: number) {
+export function drawNucleus(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, heat: number) {
   if (!nucleusShape) {
     const rnd = mulberry32(919);
     nucleusShape = Array.from({ length: 11 }, (_, i) => ({ a: (i / 11) * TAU + (rnd() - 0.5) * 0.3, r: 0.8 + rnd() * 0.25 }));
@@ -122,7 +123,7 @@ function drawNucleus(ctx: CanvasRenderingContext2D, x: number, y: number, r: num
   ctx.restore();
 }
 
-function drawSun(v: View, sun: { x: number; y: number; r: number }) {
+export function drawSun(v: View, sun: { x: number; y: number; r: number }) {
   const { ctx, now, still } = v;
   const pulse = still ? 0 : Math.sin(now / 1400) * 0.03;
   const g = ctx.createRadialGradient(sun.x, sun.y, sun.r * 0.8, sun.x, sun.y, sun.r * (1.9 + pulse));
@@ -186,33 +187,19 @@ function sunDisc() {
   return (sunDiscCache = { img, cx: ((x0 + x1 + 1) / 2) / sc, cy: ((y0 + y1 + 1) / 2) / sc, r });
 }
 
-export function drawComet(v: View) {
-  const { ctx, w, h, S, now, still } = v;
-  const a = v.c.comet;
-  const L = cometLayout(w, h);
-  background(v);
-  drawSun(v, L.sun);
-
-  // The orbit path, faint and dashed, so the class sees where the comet will go.
-  ctx.save();
-  ctx.setLineDash([S * 0.012, S * 0.018]);
-  ctx.strokeStyle = 'rgba(196,217,239,0.22)';
-  ctx.lineWidth = Math.max(2, S * 0.004);
-  ctx.beginPath();
-  for (let i = 0; i <= 40; i++) {
-    const p = L.at(i / 40);
-    if (i === 0) ctx.moveTo(p.x, p.y);
-    else ctx.lineTo(p.x, p.y);
-  }
-  ctx.stroke();
-  ctx.restore();
-
-  const s = a.position(easeInOut); // 0..2
-  const { t, p, tan, away, len } = cometPose(w, h, s);
-  const heat = t;
-  const rN = L.nucleusR;
-
-  // Dust tail: broad, warm, curving gently behind the motion.
+/** Comet tails + coma + nucleus at p. `green` tints the coma (carbon gas glowing in sunlight). */
+export function drawCometBody(
+  v: View,
+  p: { x: number; y: number },
+  away: { x: number; y: number },
+  tan: { x: number; y: number },
+  len: number,
+  heat: number,
+  rN: number,
+  green = 0,
+  comaAmt = 1,
+) {
+  const { ctx, S, now, still } = v;
   if (len > S * 0.02) {
     const nx = -away.y;
     const ny = away.x;
@@ -231,7 +218,7 @@ export function drawComet(v: View) {
       ctx.globalAlpha = dustA * Math.pow(1 - u, 1.3);
       ctx.drawImage(softDot('244,232,208', 0.15), x - r, y - r, r * 2, r * 2);
     }
-    // Ion tail: straight, narrow, icy blue, exactly away from the Sun.
+    // Ion (gas) tail: straight, narrow, icy blue, exactly away from the Sun.
     for (let i = N; i >= 1; i--) {
       const u = i / N;
       const along = u * len * 1.1;
@@ -242,7 +229,6 @@ export function drawComet(v: View) {
       ctx.drawImage(softDot('196,225,250', 0.2), x - r, y - r, r * 2, r * 2);
     }
     ctx.globalAlpha = 1;
-    // drifting dust/gas specks streaming away from the Sun
     const rnd = mulberry32(404);
     for (let i = 0; i < 70; i++) {
       const speed = 0.5 + rnd() * 0.8;
@@ -261,18 +247,96 @@ export function drawComet(v: View) {
     }
     ctx.globalAlpha = 1;
   }
-
-  // Coma (soft glow round the nucleus) brightens as it warms.
-  const coma = rN * (1.4 + heat * 2.2);
-  const cg = ctx.createRadialGradient(p.x, p.y, rN * 0.5, p.x, p.y, coma);
-  cg.addColorStop(0, `rgba(214,234,250,${0.25 + heat * 0.5})`);
-  cg.addColorStop(1, 'rgba(214,234,250,0)');
-  ctx.fillStyle = cg;
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, coma, 0, TAU);
-  ctx.fill();
+  // Coma: the fuzzy head; green when the carbon gas glows in sunlight.
+  if (comaAmt > 0.01) {
+    const coma = rN * (1.4 + heat * 2.2) * (0.4 + 0.6 * comaAmt);
+    const cr = Math.round(lerp(214, 120, green));
+    const cgc = Math.round(lerp(234, 240, green));
+    const cb = Math.round(lerp(250, 150, green));
+    const cg = ctx.createRadialGradient(p.x, p.y, rN * 0.5, p.x, p.y, coma);
+    cg.addColorStop(0, `rgba(${cr},${cgc},${cb},${(0.25 + heat * 0.5) * comaAmt})`);
+    cg.addColorStop(0.55, `rgba(${cr},${cgc},${cb},${(0.12 + heat * 0.25) * comaAmt})`);
+    cg.addColorStop(1, `rgba(${cr},${cgc},${cb},0)`);
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, coma, 0, TAU);
+    ctx.fill();
+  }
   drawNucleus(ctx, p.x, p.y, rN, heat);
+}
 
+/** Comet path position per stage: far → nearer (coma) → same (why green) → nearest (tails). */
+const COMET_T = [0, 0.45, 0.45, 1];
+export const COMET_STAGES = 4;
+export const COMET_MS = [0, 1500, 1200, 1700];
+
+export function cometState(w: number, h: number, stage: number, prevStage: number, prog: number) {
+  const f = easeInOut(prog);
+  const t = lerp(COMET_T[prevStage] ?? 0, COMET_T[stage] ?? 1, f);
+  const L = cometLayout(w, h);
+  const p = L.at(t);
+  const dx = p.x - L.sun.x;
+  const dy = p.y - L.sun.y;
+  const dl = Math.hypot(dx, dy) || 1;
+  const tail = stage >= 3 ? (prevStage < 3 ? f : 1) : 0;
+  const coma = stage >= 1 ? (prevStage < 1 ? f : 1) : 0;
+  const green = stage >= 2 ? (prevStage < 2 ? f : 1) : stage >= 1 ? 0.55 * coma : 0;
+  return { L, t, p, away: { x: dx / dl, y: dy / dl }, tan: L.tangent(t), len: L.S * 0.5 * tail, tail, coma, green };
+}
+
+export function drawComet(v: View) {
+  const { ctx, w, h, S, now } = v;
+  const a = v.c.comet;
+  const L = cometLayout(w, h);
+  background(v);
+  drawSun(v, L.sun);
+
+  // The path, faint and dashed, so the class sees where the comet will go.
+  ctx.save();
+  ctx.setLineDash([S * 0.012, S * 0.018]);
+  ctx.strokeStyle = 'rgba(196,217,239,0.22)';
+  ctx.lineWidth = Math.max(2, S * 0.004);
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const q = L.at(i / 40);
+    if (i === 0) ctx.moveTo(q.x, q.y);
+    else ctx.lineTo(q.x, q.y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  const stage = a.stage;
+  const prog = a.progress();
+  const st = cometState(w, h, stage, a.prevStage, prog);
+  const rN = L.nucleusR;
+  const pulse = stage === 2 ? 1 + 0.12 * Math.sin(now / 260) * smooth(0.2, 0.6, a.prevStage === 2 ? 1 : prog) : 1;
+  drawCometBody(v, st.p, st.away, st.tan, st.len, st.t, rN, st.green, st.coma * pulse);
+  // glow-stick sparkles while we talk about the green
+  if (stage === 2) {
+    const sp = a.prevStage === 2 ? 1 : prog;
+    for (let i = 0; i < 7; i++) {
+      const ang = (i / 7) * TAU + now / 1500;
+      const rr = rN * (2.2 + 0.4 * Math.sin(now / 300 + i));
+      const r = S * 0.012 * (0.6 + 0.4 * Math.sin(now / 200 + i * 2));
+      ctx.globalAlpha = smooth(0, 0.5, sp) * 0.9;
+      ctx.drawImage(softDot('150,255,170', 0.3), st.p.x + Math.cos(ang) * rr - r, st.p.y + Math.sin(ang) * rr - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Labels: one new part per press; earlier ones stay, dimmed.
+  const pIn = (s: number) => (stage > s ? 1 : stage === s ? (a.prevStage === s ? 1 : prog) : 0);
+  const dim = (s: number) => (stage === s ? 1 : 0.75);
+  const coma = rN * (1.4 + st.t * 2.2);
+  tag(v, 'a giant dirty snowball of ice, dust and rock', w * 0.42, h * 0.88, { head: 'NUCLEUS:', to: [{ x: st.p.x, y: st.p.y, r: rN }], p: stage === 0 ? smooth(0, 1, (now - v.c.beatEnteredAt) / 900) : 1, alpha: dim(0), maxW: w * 0.42 });
+  if (stage >= 1) tag(v, 'the fuzzy head. The Sun melts the ice into gas.', w * 0.57, h * 0.13, { head: 'COMA:', to: [{ x: st.p.x, y: st.p.y - coma * 0.6, r: 0 }], p: pIn(1), alpha: dim(1), maxW: w * 0.36 });
+  if (stage >= 2) tag(v, 'A gas with carbon in it glows green in sunlight — like a glow stick!', w * 0.66, h * 0.72, { head: 'Why GREEN?', to: [{ x: st.p.x, y: st.p.y, r: coma * 0.7 }], p: pIn(2), alpha: dim(2), maxW: w * 0.3 });
+  if (stage >= 3) {
+    const dust = { x: st.p.x + st.away.x * st.len * 0.55 + st.tan.x * -0.3 * 0.3 * st.len, y: st.p.y + st.away.y * st.len * 0.55 + st.tan.y * -0.3 * 0.3 * st.len };
+    const gas = { x: st.p.x + st.away.x * st.len * 0.8, y: st.p.y + st.away.y * st.len * 0.8 };
+    tag(v, 'curvy and dusty', w * 0.2, h * 0.62, { head: 'DUST TAIL:', to: [{ x: dust.x, y: dust.y + S * 0.03, r: 0 }], p: pIn(3), maxW: w * 0.3 });
+    tag(v, 'always points AWAY from the Sun', w * 0.2, h * 0.17, { head: 'GAS TAIL:', to: [{ x: gas.x, y: gas.y, r: 0 }], p: pIn(3), maxW: w * 0.34 });
+  }
   chapterTitle(v, 'A COMET');
 }
 

@@ -34,7 +34,7 @@ export interface CalloutSet {
   steps: CalloutStep[];
 }
 
-export type CalloutSetId = 'moon' | 'rosette' | 'andromeda';
+export type CalloutSetId = 'moon' | 'comet' | 'rosette' | 'andromeda';
 
 export const CALLOUT_STEP_MS = 1300;
 export const CALLOUT_BLOW_MS = 2800;
@@ -76,6 +76,43 @@ export const CALLOUTS: Record<CalloutSetId, CalloutSet> = {
         label: 'What do you think made all these holes?',
         lx: 1.1,
         ly: 0.78,
+      },
+    ],
+  },
+  comet: {
+    photoId: 'comet-hero',
+    heading: 'A real comet',
+    steps: [
+      {
+        markers: [{ kind: 'ring', x: 0.505, y: 0.425, r: 0.07 }],
+        label: 'The glowing GREEN head — the coma',
+        lx: -0.1,
+        ly: 0.3,
+      },
+      {
+        markers: [
+          {
+            kind: 'path',
+            pts: [
+              [0.54, 0.43],
+              [0.58, 0.45],
+              [0.62, 0.47],
+            ],
+          },
+        ],
+        label: 'A very faint, short tail',
+        lx: 1.1,
+        ly: 0.6,
+        to: [0.6, 0.46],
+      },
+      {
+        markers: [
+          { kind: 'ring', x: 0.732, y: 0.397, r: 0.025 },
+          { kind: 'ring', x: 0.93, y: 0.128, r: 0.02 },
+        ],
+        label: 'These dots are stars, far, far behind the comet',
+        lx: 1.1,
+        ly: 0.2,
       },
     ],
   },
