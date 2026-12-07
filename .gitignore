@@ -4,5 +4,3 @@ release/
 test-output/
 *.log
 
-# Presenter photos: kept local until the presenter decides whether they may be published (repo is public)
-src/assets/photos/*.jpg
