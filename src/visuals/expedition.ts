@@ -3,7 +3,7 @@ import { makeCanvas } from './art';
 import { placeholderFor } from './placeholderPhotos';
 import { clamp, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { arrivalTitleAlpha, background, title, type View } from './scenes';
-import { tag } from './tags';
+import { stepHeading, tag } from './tags';
 
 /*
  * Task C destinations: comet, space cloud, galaxy, space camera, finale recap.
@@ -484,7 +484,66 @@ export function drawNebula(v: View) {
     ctx.drawImage(softDot('255,250,232', 0.5), C.x - core * 1.6, C.y - core * 1.6, core * 3.2, core * 3.2);
   }
 
-  chapterTitle(v, 'A SPACE CLOUD');
+  // what each step means
+  const st = a.stage;
+  const fresh = a.prevStage === st - 1;
+  const sp = fresh ? a.progress() : 1;
+  const enter = clamp((now - v.c.beatEnteredAt) / 800);
+  const steps: [string, string, string][] = [
+    ['How is a star born?', 'IT STARTS IN A NEBULA:', 'a big cloud of gas and dust, floating in space.'],
+    ['Gravity pulls it together', 'GRAVITY', 'is the pull that makes things fall down. In space it pulls the gas and dust into a ball — like squishing a big snowball!'],
+    ['Squeeze… it gets HOT!', 'SQUEEZED TIGHT:', 'the smaller the ball gets, the hotter its middle gets.'],
+    ['A star is born!', 'BORN', 'means a brand-new star turns on. It is so hot that it SHINES!'],
+  ];
+  // gravity: gold arrows pull inward and a dashed 'ball' shrinks (steps 1–2)
+  const pullA = st === 1 ? smooth(0, 0.4, sp) : st === 2 ? 1 - smooth(0.6, 1, sp) * 0.4 : st === 3 ? 1 - smooth(0, 0.4, sp) : 0;
+  if (pullA > 0.01) {
+    const ballR = S * (st === 1 ? lerp(0.34, 0.22, easeInOut(sp)) : lerp(0.22, 0.11, easeInOut(st === 2 ? sp : 1)));
+    ctx.save();
+    ctx.globalAlpha = pullA;
+    ctx.strokeStyle = '#FFD37A';
+    ctx.lineWidth = Math.max(3, S * 0.006);
+    ctx.lineCap = 'round';
+    ctx.setLineDash([S * 0.014, S * 0.012]);
+    ctx.beginPath();
+    ctx.ellipse(C.x, C.y, ballR * 1.25, ballR, 0, 0, TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const wob = still ? 0 : (Math.sin(now / 260) + 1) * 0.5;
+    for (let i = 0; i < 8; i++) {
+      const an = (i / 8) * TAU + 0.2;
+      const r0 = ballR * (1.9 - wob * 0.12);
+      const r1 = ballR * 1.35;
+      const x0 = C.x + Math.cos(an) * r0 * 1.25;
+      const y0 = C.y + Math.sin(an) * r0;
+      const x1 = C.x + Math.cos(an) * r1 * 1.25;
+      const y1 = C.y + Math.sin(an) * r1;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      const hx = (x0 - x1) / Math.hypot(x0 - x1, y0 - y1);
+      const hy = (y0 - y1) / Math.hypot(x0 - x1, y0 - y1);
+      const L = S * 0.022;
+      ctx.moveTo(x1 + (hx * 0.8 - hy * 0.6) * L, y1 + (hy * 0.8 + hx * 0.6) * L);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(x1 + (hx * 0.8 + hy * 0.6) * L, y1 + (hy * 0.8 - hx * 0.6) * L);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const [hd, head, body] = steps[Math.min(st, 3)];
+  const hp = st === 0 ? enter : smooth(0, 0.5, sp);
+  stepHeading(v, hd, h * 0.1, hp);
+  tag(v, body, w / 2, h * 0.86, { side: 'center', head, maxW: w * 0.72, p: st === 0 ? smooth(0.2, 1, enter) : smooth(0.2, 0.8, sp) });
+  if (st >= 3) {
+    ctx.save();
+    ctx.globalAlpha = 0.7 * smooth(0.6, 1, sp);
+    ctx.font = `700 ${Math.round(clamp(S * 0.02, 12, 24))}px "Nunito", system-ui, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#F4E8D0';
+    ctx.fillText('Really this takes a very, very long time — we sped it up!', w - S * 0.03, h - S * 0.03);
+    ctx.restore();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -682,7 +741,7 @@ export function drawGalaxy(v: View) {
     ctx.lineWidth = Math.max(3, S * 0.007);
     ctx.lineCap = 'round';
     for (let k = 0; k < 2; k++) {
-      const a0 = -prog * 4 + k * Math.PI;
+      const a0 = -prog * (4 + (stage - 5) * 2.5) + k * Math.PI;
       const R = Rg * 1.12;
       ctx.beginPath();
       ctx.arc(0, 0, R, a0, a0 - 1.3, true);
@@ -699,7 +758,7 @@ export function drawGalaxy(v: View) {
       ctx.stroke();
     }
     ctx.restore();
-    title(v, 'STIR!', cx, h * 0.1, 'center', 1.3, al);
+    title(v, stage === 5 ? 'STIR!' : stage === 6 ? 'STIR FASTER!' : 'STIR EVEN FASTER!', cx, h * 0.1, 'center', stage === 5 ? 1.3 : 1.1, al);
   }
   if (stage === GALAXY_STAGES && !a.isBusy()) {
     title(v, 'A GALAXY!', cx, h * 0.1, 'center', 1.1, clamp((now - a.stageStart - GALAXY_STIR_MS) / 600));

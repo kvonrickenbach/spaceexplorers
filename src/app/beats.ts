@@ -19,6 +19,7 @@ export type SceneKind =
   | 'town'
   | 'camera'
   | 'mount'
+  | 'orbit'
   | 'finale'
   | 'collage';
 
@@ -103,11 +104,11 @@ export const BEATS: Beat[] = [
     scene: 'callouts',
     callouts: 'moon',
     music: false,
-    primaryLabel: 'Tycho → Copernicus → seas → “what made these?” (4 steps), then the crater game',
+    primaryLabel: 'Notice the circles → Tycho → Copernicus → seas → “what made these?” (5 steps), then the crater game',
     notes: {
-      say: '“This big one with splash lines all around it is called Tycho.” (Space) — “This one is Copernicus.” (Space) — “The dark patches are called seas, but there’s no water — just old, flat rock.” (Space) — “So… what do you think made all these holes?” (Space) Take a few guesses, then: “Let’s find out!” (Space)',
-      key: 'Space ×4 for the callouts · Space = crater game · R = clear the labels',
-      response: 'Each press draws a gold ring (and splash lines for Tycho and Copernicus) with a label beside the photo. Last step: a big bouncing “?” with the question. Labels stay up until you move on.',
+      say: '“Look closely at the Moon. What do you notice?” (Space) Gold circles appear on lots of craters, big and little. Take a few answers: “Circles! Holes! Lots of them! These are called CRATERS.” (Space) “This big one with splash lines all around it is called Tycho.” (Space) — “This one is Copernicus.” (Space) — “The dark patches are called seas, but there’s no water — just old, flat rock.” (Space) — “So… what do you think made all these holes?” (Space) Take a few guesses, then: “Let’s find out!” (Space)',
+      key: 'Space ×5 for the callouts · Space = crater game · R = clear the labels',
+      response: 'First press: rings on eight craters (no names). Then each press draws a gold ring (and splash lines for Tycho and Copernicus) with a label beside the photo. Last step: a big bouncing “?” with the question. Labels stay up until you move on.',
     },
   },
   {
@@ -191,6 +192,18 @@ export const BEATS: Beat[] = [
     },
   },
   {
+    id: 'C03',
+    chapter: 'comet',
+    scene: 'orbit',
+    music: false,
+    primaryLabel: 'Round and round → how long is one trip',
+    notes: {
+      say: '“Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.” (Space) “Watch it go… slow and frozen far away… then ZOOM, close to the Sun, it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!” (Space) “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a great-grandparent! And the comet in my photo, Comet ZTF, takes about 50,000 years!” (Space)',
+      key: 'Space ×2 · Space = tail game · R = start again',
+      response: 'Dashed oval loop with the Sun near one end and Earth on a small circle. The comet goes round, slow far out and fast near the Sun, tails growing near the Sun and always pointing away. Last: three trip lengths.',
+    },
+  },
+  {
     id: 'C02',
     chapter: 'comet',
     scene: 'tails',
@@ -218,17 +231,30 @@ export const BEATS: Beat[] = [
     },
   },
   {
+    id: 'N06',
+    chapter: 'nebula',
+    scene: 'nebulaWhat',
+    music: true,
+    travelIn: true,
+    title: 'What is a nebula?',
+    primaryLabel: 'Nebula = cloud → GIANT → why it glows → two kinds (4 steps), then how a star is born',
+    notes: {
+      say: '“Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!” — “A nebula is a giant CLOUD in space, made of gas and dust — like the clouds in our sky, but in space.” (Space) — “And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.” (Space) — “Why does it glow? Hot stars inside light it up — like a flashlight in fog!” (Space) — “Some nebulas are star nurseries where new stars are born. Some are leftovers from a big star that went BOOM!” (Space) — “Let’s see how a star is born!” (Space)',
+      key: 'Space ×4 for the explainer · Space = how a star is born · R = back to the word',
+      response: 'Stage 0: the word NEBULA over a soft colourful cloud. Then: a sky cloud “=” the nebula (1.3 s) · the nebula grows huge with a tiny ringed dot (1.7 s) · the cloud goes dark, three stars switch on inside and it glows (2.2 s) · nursery with twinkling baby stars on the left and a BOOM shell on the right (1.5 s).',
+    },
+  },
+  {
     id: 'N01',
     chapter: 'nebula',
     scene: 'nebula',
     music: true,
-    travelIn: true,
-    title: 'A Space Cloud',
-    primaryLabel: 'Gather → squeeze → new star (3 steps), then the photo',
+    title: 'How is a star born?',
+    primaryLabel: 'Gravity pulls → squeeze, hot → a star is born (3 steps), then the Rosette photo',
     notes: {
-      say: '“Space has enormous clouds made of gas and tiny bits of dust. Show me a big cloud with your arms.” — “Bring your hands a little closer together.” (Space) — “Closer… squeeze your hands into a little ball.” (Space) — “Open your hands. A new STAR!” (Space) — then Space for the photo.',
-      key: 'Space ×3 for the activity · Space = photo · R = spread the cloud again',
-      response: 'The middle of the cloud gathers (~1 s), then a warm dense clump; the third press blooms a soft new star (~1.8 s, chime). The outer cloud stays.',
+      say: '“How is a star born? It starts in a nebula — a big cloud of gas and dust. Show me a big cloud with your arms!” (Space) “Gravity is the pull that makes things fall down. In space it pulls the gas and dust together into a ball — bring your hands closer, like squishing a big snowball!” (Space) “Squeeze tighter… the smaller the ball, the hotter its middle gets! Rub your hands — warm!” (Space) “So hot it starts to SHINE! Open your hands — a star is born! Born means a brand-new star turns on.” “Really this takes a very, very long time — millions of years. We sped it up!” Then: “Want to see a REAL star nursery?” (Space)',
+      key: 'Space ×3 for the activity · Space = Rosette photo · R = spread the cloud again',
+      response: 'A heading and a label at the bottom explain each step. The middle of the cloud gathers (~1 s), then a warm dense clump; the third press blooms a soft new star (~1.8 s, chime). The outer cloud stays.',
     },
   },
   {
@@ -240,22 +266,9 @@ export const BEATS: Beat[] = [
     photoId: 'nebula-hero',
     primaryLabel: 'Baby stars → BLOW → dark lumps → little rose (4 steps), then the cloud-names game',
     notes: {
-      say: '“Here’s a REAL space cloud where stars are being born. I took this picture! It’s called the Rosette.” — “Can you find the baby stars in the middle? Twinkle your fingers!” (Space) — “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and BLOW!” (Space on “blow”) — “That’s how the hole in the middle got there!” — “See these dark lumps? New stars might grow inside them.” (Space) — “Rosette means little rose. Does it look like a flower?” (Space) Then: “Some space clouds have names because of what they look like. Let’s play a guessing game!” (Space)',
+      say: '“Here’s a REAL space cloud where stars are being born. I took this picture! It’s called the Rosette.” — “Can you find the baby stars in the middle? Twinkle your fingers!” (Space) — “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and BLOW!” (Space on “blow”) — “That’s how the hole in the middle got there!” — “See these dark lumps? New stars might grow inside them.” (Space) — “Rosette means little rose. Does it look like a flower?” (Space) Then: “Rosette is named after a flower. Many nebulae are named after animals and plants! Let’s play a guessing game!” (Space)',
       key: 'Space ×4 for the callouts · Space = cloud-names game · R = clear the labels · P returns to the cloud',
       response: 'Step 1: the middle stars sparkle. Step 2 (~2.8 s): “BLOW!”, puffs ripple out to the edge of the dark hole and a dashed ring stays. Step 3: gold rings on three dark lumps. Step 4: pink petal outline around the cloud. Labels sit beside the photo.',
-    },
-  },
-  {
-    id: 'N06',
-    chapter: 'nebula',
-    scene: 'nebulaWhat',
-    music: true,
-    title: 'What is a nebula?',
-    primaryLabel: 'Nebula = cloud → GIANT → why it glows → two kinds (4 steps), then the naming game',
-    notes: {
-      say: '“Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!” — “A nebula is a giant CLOUD in space, made of gas and dust — like the clouds in our sky, but in space.” (Space) — “And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.” (Space) — “Why does it glow? Hot stars inside light it up — like a flashlight in fog!” (Space) — “Some nebulas are star nurseries where new stars are born. Some are leftovers from a big star that went BOOM!” (Space) — “Some nebulas look like things, so people named them. Let’s guess!” (Space)',
-      key: 'Space ×4 for the explainer · Space = naming game · R = back to the word',
-      response: 'Stage 0: the word NEBULA over a soft colourful cloud. Then: a sky cloud “=” the nebula (1.3 s) · the nebula grows huge with a tiny ringed dot (1.7 s) · the cloud goes dark, three stars switch on inside and it glows (2.2 s) · nursery with twinkling baby stars on the left and a BOOM shell on the right (1.5 s).',
     },
   },
   {
@@ -266,7 +279,7 @@ export const BEATS: Beat[] = [
     title: 'What is it named after?',
     primaryLabel: 'Photo → 3 choices → answer, for each cloud; then fly to the galaxy',
     notes: {
-      say: '“Astronomers give some space clouds names because of what they look like. Look at this cloud — what do you see?” (Space) — “Is it named after a … a … or a …? Point to your guess!” (press 1, 2 or 3 for a child’s guess, or Space to show the answer) — then read the answer line. Next Space: the next cloud.',
+      say: '“Many nebulae are named after animals and plants! Look at this one — guess what it is called! What do you see?” (Space) — “Is it named after a … a … or a …? Point to your guess!” (press 1, 2 or 3 for a child’s guess, or Space to show the answer) — then read the answer line. Next Space: the next cloud.',
       key: 'Space = choices / answer / next cloud · 1 2 3 = a guess (wrong: tried on the cloud, “Try again!”) · R = back to the first cloud · → = skip to the galaxy',
       response: 'Each cloud: full photo; Space slides up three picture cards; the right picture flies onto the cloud, becomes a glowing outline, and the name appears. A wrong guess: that picture flies onto the cloud as a gold outline, “Try again!”, and flies back. Horsehead: “The dark horse is thick dust blocking the glowing gas behind it.” Jellyfish: “Wiggle like a jellyfish! A giant star went BOOM long ago.” Eagle: “Spread your wings! The tall towers are the Pillars of Creation.” Christmas Tree: “Young stars are the lights; the pointy tip is the Cone.”',
     },
@@ -280,9 +293,9 @@ export const BEATS: Beat[] = [
     title: 'More Stars!',
     primaryLabel: 'MORE stars ×3 → zoom out → STIR ×3 into a spiral (7 steps), then the Andromeda photo',
     notes: {
-      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — “Look, a big round cloud of stars. Gravity pulls them together and makes them spin. Everybody stir with your hands — round and round! STIR!” (Space) — “Keep stirring!” (Space) — “One more big STIR!” (Space) — “We made a spiral galaxy!” Then Space for the real one.',
+      say: '“Here’s one star. Our Sun is a star. Do you want more?” — “MORE!” (Space) — “Even more?” (Space) — “MORE STARS!” (Space) — “There are so many we can’t count them. Let’s zoom out!” (Space) — “Look, a big round cloud of stars. Gravity pulls them together and makes them spin. Everybody stir with your hands — round and round! STIR!” (Space) — “STIR FASTER!” (Space) — “STIR EVEN FASTER!” (Space) — “We made a spiral galaxy!” Then Space for the real one.',
       key: 'Space ×7 for the activity · Space = Andromeda photo · R = back to one star',
-      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a round cloud of stars. Each STIR (~1.9 s): gold swirl arrows and “STIR!”, the cloud turns and the spiral arms wind in a bit more; after the third, “A GALAXY!”. Counts are pretend, not real populations.',
+      response: '1 → 10 → 100 → 1,000 stars bloom in (~0.9 s each); the fourth press zooms out (~2.2 s) to a round cloud of stars. Each stir (~1.9 s): gold swirl arrows (faster each time) and “STIR!” → “STIR FASTER!” → “STIR EVEN FASTER!”, the cloud turns and the spiral arms wind in a bit more; after the third, “A GALAXY!”. Counts are pretend, not real populations.',
     },
   },
   {

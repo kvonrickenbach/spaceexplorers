@@ -31,6 +31,7 @@ import {
 } from './art';
 import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { drawMount } from './mountScene';
+import { drawOrbit } from './orbitScene';
 import { drawSkyGame } from './skyScene';
 import { drawCollageBackdrop, drawComet, drawGalaxy, drawNebula } from './expedition';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
@@ -462,6 +463,7 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   town: drawTownScene,
   camera: drawSkyGame,
   mount: drawMount,
+  orbit: drawOrbit,
   finale: drawFinaleHome,
   collage: drawCollageBackdrop,
 };

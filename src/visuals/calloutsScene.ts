@@ -260,6 +260,7 @@ function drawMarker(v: View, m: CalloutMarker, box: Box, p: number) {
 
 function markerAnchors(step: CalloutStep, box: Box): { x: number; y: number; r: number }[] {
   const u = Math.min(box.w, box.h);
+  if (step.noLine) return [];
   if (step.to) return [{ x: box.x + step.to[0] * box.w, y: box.y + step.to[1] * box.h, r: 0.04 * u }];
   const out: { x: number; y: number; r: number }[] = [];
   for (const m of step.markers) {

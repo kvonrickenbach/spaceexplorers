@@ -24,6 +24,8 @@ export interface CalloutStep {
   ly: number;
   /** Line from the label to this point only (default: a line to every ring). */
   to?: [number, number];
+  /** No connector line from the label (e.g. many rings at once). */
+  noLine?: boolean;
   /** Step animation time; defaults to CALLOUT_STEP_MS. */
   ms?: number;
 }
@@ -44,6 +46,23 @@ export const CALLOUTS: Record<CalloutSetId, CalloutSet> = {
     photoId: 'moon-hero',
     heading: 'Look closer at the Moon',
     steps: [
+      {
+        // first just the circles, no names: "What do you notice?"
+        markers: [
+          { kind: 'ring', x: 0.42, y: 0.3, r: 0.03 },
+          { kind: 'ring', x: 0.638, y: 0.585, r: 0.032 },
+          { kind: 'ring', x: 0.663, y: 0.84, r: 0.028 },
+          { kind: 'ring', x: 0.805, y: 0.6, r: 0.018 },
+          { kind: 'ring', x: 0.835, y: 0.42, r: 0.016 },
+          { kind: 'ring', x: 0.194, y: 0.603, r: 0.014 },
+          { kind: 'ring', x: 0.202, y: 0.635, r: 0.014 },
+          { kind: 'ring', x: 0.555, y: 0.335, r: 0.014 },
+        ],
+        label: 'What do you notice? Circles everywhere — big ones and little ones!',
+        lx: -0.12,
+        ly: 0.5,
+        noLine: true,
+      },
       {
         markers: [
           { kind: 'ring', x: 0.42, y: 0.3, r: 0.035 },

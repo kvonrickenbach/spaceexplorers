@@ -1,3 +1,4 @@
+import { tag } from './tags';
 import { GAME_TRY_MS, GAME_WIGGLE_MS } from '../chapters/shapesGame';
 import type { ResolvedPhoto } from '../content/content';
 import { placeholderFor } from './placeholderPhotos';
@@ -83,6 +84,12 @@ export function drawShapesScene(v: View) {
     ctx.textBaseline = 'middle';
     ctx.fillText(text, box.x + box.w - tw - px * 1.4, box.y + box.h - px * 1.5);
     ctx.restore();
+  }
+
+  // the first cloud opens with the game's idea
+  if (a.index === 0 && a.phase === 0) {
+    const ia = clamp((now - v.c.beatEnteredAt) / 900);
+    tag(v, 'Many nebulae are named after animals and plants! Guess what this one is called!', w / 2, box.y + S * 0.07, { side: 'center', maxW: Math.min(box.w * 0.95, w * 0.7), p: ia });
   }
 
   // which photo of how many (small, for the presenter)

@@ -1,6 +1,7 @@
 import { makeCanvas } from './art';
 import { clamp, easeInOut, easeOutBack, lerp, mulberry32 } from './rng';
 import { arrivalTitleAlpha, background, FONT, title, type View } from './scenes';
+import { tag } from './tags';
 
 
 /*
@@ -10,13 +11,18 @@ import { arrivalTitleAlpha, background, FONT, title, type View } from './scenes'
  *   stage 1  A special solar filter slides over the view; the glare goes and a calm
  *            orange disc with five sunspots is revealed.
  *   2..6     Each Space circles the next sunspot and pops its number: 1, 2, 3, 4, 5.
- *   stage 7  A tiny dot appears beside the biggest sunspot: our whole Earth, drawn to
+ *   stage 7  What are sunspots? A label by sunspot 1 (cooler spots, still super hot) and a
+ *            picture of shade under a tree on a sunny day as the comparison.
+ *   stage 8  A tiny dot appears beside the biggest sunspot: our whole Earth, drawn to
  *            the same scale as the Sun (Earth is 1/109 of the Sun's width).
  * The disc here is drawn, so the counting rings always land on real spots; the
  * presenter's own photo follows on the next Space.
  */
 
-export const SUN_STAGES = 7;
+export const SUN_STAGES = 8;
+/** the 'what are sunspots?' step */
+export const SUN_EXPLAIN = 7;
+export const SUN_EXPLAIN_MS = 1400;
 export const SUN_FILTER_MS = 1600;
 export const SUN_COUNT_MS = 650;
 export const SUN_EARTH_MS = 1100;
@@ -325,10 +331,96 @@ export function drawSunScene(v: View) {
     countRing(v, p.x, p.y, p.r, i + 1, q);
   }
 
+  if (a.stage >= SUN_EXPLAIN) {
+    const q = a.stage === SUN_EXPLAIN ? (a.prevStage === SUN_EXPLAIN - 1 ? a.progress() : 1) : 0;
+    // shown on its step, then tucked away for the Earth step
+    if (a.stage === SUN_EXPLAIN) drawSunspotExplain(v, q);
+  }
+
   if (a.stage >= SUN_STAGES) {
     const q = a.prevStage === SUN_STAGES - 1 && a.stage === SUN_STAGES ? a.progress() : 1;
     drawEarth(v, q);
   }
 
   title(v, 'THE SUN', Math.max(w * 0.07, S * 0.09), h * 0.12, 'left', 1, arrivalTitleAlpha(v));
+}
+
+/** A sunny playground with a tree and its shade: the picture we compare sunspots to. */
+function shadePicture(v: View, x: number, y: number, bw: number, bh: number, q: number) {
+  const { ctx, S } = v;
+  ctx.save();
+  ctx.globalAlpha *= smooth(0, 0.6, q);
+  ctx.beginPath();
+  ctx.roundRect(x, y, bw, bh, S * 0.015);
+  ctx.clip();
+  const sky = ctx.createLinearGradient(0, y, 0, y + bh * 0.5);
+  sky.addColorStop(0, '#7EC8F4');
+  sky.addColorStop(1, '#BFE6FA');
+  ctx.fillStyle = sky;
+  ctx.fillRect(x, y, bw, bh);
+  // the sunshine
+  ctx.fillStyle = '#FFE066';
+  ctx.beginPath();
+  ctx.arc(x + bw * 0.14, y + bh * 0.16, bh * 0.08, 0, TAU);
+  ctx.fill();
+  // bright sunny grass
+  const gy = y + bh * 0.5;
+  ctx.fillStyle = '#9BE15D';
+  ctx.fillRect(x, gy, bw, bh - (gy - y));
+  // the shade: same grass, just darker and cooler
+  ctx.fillStyle = '#3E7A33';
+  ctx.beginPath();
+  ctx.ellipse(x + bw * 0.66, gy + bh * 0.3, bw * 0.24, bh * 0.1, -0.08, 0, TAU);
+  ctx.fill();
+  // the tree
+  ctx.fillStyle = '#7A4B2A';
+  ctx.fillRect(x + bw * 0.55 - bw * 0.025, gy - bh * 0.02, bw * 0.05, bh * 0.3);
+  ctx.fillStyle = '#2F8F3A';
+  for (const [dx, dy, r] of [
+    [0, -0.12, 0.17],
+    [-0.1, -0.04, 0.12],
+    [0.1, -0.04, 0.12],
+  ]) {
+    ctx.beginPath();
+    ctx.arc(x + bw * (0.55 + dx), gy + bh * dy - bh * 0.05, bh * r, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha *= smooth(0, 0.6, q);
+  ctx.strokeStyle = 'rgba(244,232,208,0.8)';
+  ctx.lineWidth = Math.max(2, S * 0.004);
+  ctx.beginPath();
+  ctx.roundRect(x, y, bw, bh, S * 0.015);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSunspotExplain(v: View, q: number) {
+  const { w, h, S } = v;
+  const L = sunLayout(w, h);
+  const sp = sunSpotPx(w, h, BIG_SPOT);
+  // label by sunspot 1
+  tag(v, 'cooler spots on the Sun. They look dark next to the rest — but they are still SUPER hot!', L.cx - L.R * 1.18, sp.y, {
+    side: 'left',
+    head: 'SUNSPOTS:',
+    maxW: Math.min(S * 0.5, L.cx - L.R * 1.18 - S * 0.03),
+    p: q,
+    to: [{ x: sp.x, y: sp.y, r: sp.r * 1.6 }],
+    size: 0.9,
+  });
+  // the comparison picture on the right
+  const room = w - (L.cx + L.R * 1.2) - S * 0.04;
+  const bw = Math.min(S * 0.5, Math.max(S * 0.3, room));
+  const bh = bw * 0.62;
+  const bx = w - bw - S * 0.03;
+  const by = L.cy - bh * 0.75;
+  const pq = smooth(0.3, 1, q);
+  shadePicture(v, bx, by, bw, bh, pq);
+  tag(v, 'Like the shade under a tree on a sunny day: a little cooler, so it looks darker.', bx + bw / 2, by + bh + S * 0.07, {
+    side: 'center',
+    maxW: bw * 1.05,
+    p: pq,
+    size: 0.85,
+  });
 }
