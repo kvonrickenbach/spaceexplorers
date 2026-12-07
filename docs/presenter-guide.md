@@ -25,7 +25,8 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | Space | “BLAST OFF!” | ~3.4 s lift-off past the school into the night sky, then search. |
 | Space (or trackpad) | “Where is the Moon? Point!” | Circle glides to the Moon; one chime. |
 | Space | “Make a telescope with your hands!” | ~2 s zoom to the Moon picture. |
-| Space | “Can you see all those circles? I took this picture! Let’s look closer.” | Your Moon photo, with room for labels either side. |
+| Space | “I took this picture of the Moon! Look closely… what do you notice?” | Your Moon photo, with room for labels either side. |
+| Space | Take answers. “Circles! Holes! Big ones and little ones! They’re called CRATERS.” | Gold rings on eight craters at once, no names; “What do you notice?” label. |
 | Space | “This big one with splash lines all around it is called **Tycho**.” | Gold ring on Tycho, dashed splash lines, label. |
 | Space | “This one is **Copernicus**.” | Ring + splash lines + label. |
 | Space | “The dark patches are called seas — but there’s no water! Just old, flat rock.” | Two gold rings on dark seas. |
@@ -49,6 +50,7 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 | — | “The Sun is a star — our star! It is SO bright. Rule number one: **never look at the Sun** — not with your eyes, not with binoculars, not with a telescope. Cover your eyes!” | A very bright Sun with soft glare and slow rays (bright, but no flashing). |
 | Space | “Astronomers use a special Sun filter. Filter on!” | A dark filter slides over (~1.6 s); the glare goes and a calm orange Sun with five dark spots appears. |
 | Space ×5 | “See the dark dots? Sunspots! Let’s count.” — “One… two… three… four… five!” (one press per number) | Each press: a ring and a big number pop on the next sunspot. Extra presses while it pops are ignored. |
+| Space | “What ARE sunspots? They are cooler spots on the Sun. They look dark next to the rest of the Sun — but they are still SUPER hot! It’s like the shade under a tree on a sunny day: a little cooler, so it looks darker.” | A label by sunspot 1, and a picture of a tree and its shade on sunny grass beside the Sun. |
 | Space | “Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one.” | A tiny dot below sunspot 1, ringed, with a big labelled Earth beside the Sun. The tiny dot is true to scale (Earth is 1/109 of the Sun’s width). |
 | Space | “Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” | Your Sun photo (`sun.jpg`), full and uncropped. |
 | Space | “Our Earth is always moving around the Sun. Let’s go for a ride!” | One trip around the Sun: the Sun in the middle, Earth at the bottom of a dotted circle. |
@@ -69,7 +71,15 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “Let’s fly it closer to the warm Sun. The Sun melts some of the ice into gas and makes a fuzzy head — the COMA. Make a big fuzzy head with your hands!” | Comet glides closer (~1.5 s); a green fuzzy head grows, labelled “COMA”. |
 | Space | “Why is it GREEN? There’s a gas in it with carbon, and sunlight makes it glow green — like a glow stick!” | Green sparkles around the head; “Why GREEN?” label. |
 | Space | “Closer still… it grew TAILS! A curvy dust tail, and a gas tail that always points AWAY from the Sun. Stretch your arms out like a tail!” | Comet sweeps near the Sun (~1.7 s); two tails grow, labelled “DUST TAIL” and “GAS TAIL”. |
-| Space | “Let’s play a game!” | Into the tail game. R starts the tour again. |
+| Space | “Where does a comet go?” | Into the comet loop. R starts the tour again. |
+
+### Comet · Where does a comet go?
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.” | A dashed oval loop, the Sun near one end with Earth on a small circle; the comet parked at the far end. |
+| Space | “Watch it go… slow and frozen far away… then ZOOM, close to the Sun it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!” | The comet goes round and round: slow far out, fast near the Sun; tails grow near the Sun and always point away. |
+| Space | “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a great-grandparent! Comet ZTF, the one in my photo, takes about 50,000 years!” | Three labels: Earth, Halley’s Comet, Comet ZTF. |
+| Space | “Let’s play a game!” | Into the tail game. R starts the loop again. |
 
 ### Comet · Which way does the tail point? (3 rounds)
 | Key | Say / do | Screen |
@@ -89,21 +99,7 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “All these dots are stars, far, far behind the comet.” | Rings on two stars. |
 | Space | “Next stop: a great big cloud in space.” | Travel. |
 
-### Space cloud · Make a Baby Star
-| Key | Say / do | Screen |
-|---|---|---|
-| — | “Space has enormous clouds made of gas and tiny bits of dust. Show me a big cloud with your arms.” | Wide colourful cloud. |
-| Space | “Bring your hands a little closer together.” | The middle gathers (~1 s); the outer cloud stays. |
-| Space | “Closer… squeeze your hands into a little ball.” | Warm, dense clump — not a star yet. |
-| Space | “Open your hands. A new STAR!” | Soft bloom (~1.8 s) and a chime; steady new star. No flash. |
-| Space | “We pretended to speed it up. Here’s a REAL space cloud where stars are being born — I took this picture! It’s called the Rosette.” | Your Rosette photo, with room for labels. |
-| Space | “Can you find the baby stars in the middle? Twinkle your fingers!” | The middle stars sparkle; “Baby stars!” |
-| Space | “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and… BLOW!” (press on BLOW) | “BLOW!”, puffs and arrows ripple out to the edge of the dark hole (~2.8 s); a dashed ring stays. “That’s how the hole in the middle got there!” |
-| Space | “See these dark lumps? New stars might grow inside them.” | Gold rings on three dark lumps. |
-| Space | “Rosette means little rose. Does it look like a flower?” | Pink petal outline around the cloud. |
-| Space | “Space clouds have a special name…” | Into “What is a nebula?”. R on the Rosette clears the labels. |
-
-### What is a nebula? (before the guessing game)
+### What is a nebula?
 | Key | Say / do | Screen |
 |---|---|---|
 | — | “Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!” | The word NEBULA over a soft cloud. |
@@ -111,14 +107,32 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.” | The cloud grows huge; a tiny ringed dot. |
 | Space | “Why does it glow? Hot stars inside light it up — like a flashlight in fog!” | The cloud starts dark; three stars switch on and it lights up. |
 | Space | “Some nebulas are star nurseries where new stars are born. Some are leftovers from a big star that went BOOM!” | Two pictures side by side: nursery and leftovers (an expanding shell). |
-| Space | “Some nebulas look like things, so people named them. Let’s guess!” | Into the cloud-names game. R starts the explainer again. |
+| Space | “Let’s see how a star is born!” | Into “How is a star born?”. R starts the explainer again. |
+
+### How is a star born?
+| Key | Say / do | Screen |
+|---|---|---|
+| — | “How is a star born? It starts in a nebula — a big cloud of gas and dust. Show me a big cloud with your arms!” | Wide colourful cloud; heading and a label at the bottom. |
+| Space | “Gravity is the pull that makes things fall down. In space it pulls the gas and dust together into a ball. Bring your hands closer — like squishing a big snowball!” | Gold arrows point inward and a dashed ball shrinks; the middle gathers (~1 s). |
+| Space | “Squeeze tighter… the smaller the ball gets, the hotter its middle gets! Rub your hands — warm!” | The ball shrinks into a warm, dense clump — not a star yet. |
+| Space | “So hot it starts to SHINE! Open your hands — a star is born! Born means a brand-new star turns on. Really this takes a very, very long time — millions of years. We sped it up!” | Soft bloom (~1.8 s) and a chime; a steady new star. No flash. Small note: “we sped it up”. |
+| Space | “Want to see a REAL star nursery? I took this picture! It’s called the Rosette.” | Your Rosette photo, with room for labels. R on the star scene spreads the cloud again. |
+
+### The Rosette · a real star nursery
+| Key | Say / do | Screen |
+|---|---|---|
+| Space | “Can you find the baby stars in the middle? Twinkle your fingers!” | The middle stars sparkle; “Baby stars!” |
+| Space | “Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and… BLOW!” (press on BLOW) | “BLOW!”, puffs and arrows ripple out to the edge of the dark hole (~2.8 s); a dashed ring stays. “That’s how the hole in the middle got there!” |
+| Space | “See these dark lumps? New stars might grow inside them.” | Gold rings on three dark lumps. |
+| Space | “Rosette means little rose. Does it look like a flower?” | Pink petal outline around the cloud. |
+| Space | “Rosette is named after a flower. Many nebulae are named after animals and plants! Let’s play a guessing game!” | Into the cloud-names game. R on the Rosette clears the labels. |
 
 ### Cloud names · What is it named after? (4 clouds)
 For each cloud: photo → choices → answer. Nothing moves by itself.
 
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “Astronomers named this cloud after something it looks like. What do you see?” | Your nebula photo, large. Small dots top-right show which cloud of four. |
+| — | First cloud: “Many nebulae are named after animals and plants! Guess what this one is called! What do you see?” Later clouds: “What do you see?” | Your nebula photo, large. Small dots top-right show which cloud of four. |
 | Space | “Is it named after a … a … or a …? Point to your guess!” | Three picture cards slide up under the photo, numbered 1 2 3. |
 | 1 / 2 / 3 (optional) | Press the number a child chose. | Wrong: that picture flies onto the cloud as a gold outline so everyone can see it doesn’t fit, “Try again!” shows, then it flies back and its card dims (no buzzer). Keys wait about 2 seconds until it is back. Right: same as Space below. |
 | Space | Say the answer line (below). | The right picture flies from its card onto the cloud, becomes a glowing outline, and the name appears in big letters. |
@@ -142,7 +156,7 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | Space | “MORE STARS!” | About a thousand. |
 | Space | “There are so many we can’t count them. Let’s zoom out!” | ~2.2 s zoom out to a big round cloud of stars. |
 | Space | “Gravity pulls all the stars together and makes them spin. Everybody stir with your hands — round and round! STIR!” | “STIR!” with gold swirl arrows (~1.9 s); the cloud turns and spiral arms start to wind in. |
-| Space ×2 | “Keep stirring!” · “One more big STIR!” | More turning; after the third stir a clear two-armed spiral and “A GALAXY!” |
+| Space ×2 | “STIR FASTER!” · “STIR EVEN FASTER!” | “STIR FASTER!”, then “STIR EVEN FASTER!”, the arrows swirl faster each time; after the third stir a clear two-armed spiral and “A GALAXY!” |
 | Space | “How big is a galaxy? Let’s pretend! Earth is like our HOUSE.” | A street at night; our house ringed in gold with a little Earth. |
 | Space | “The Sun and its planets are like our STREET.” | Zooms out to the whole street. |
 | Space | “And our whole galaxy, the Milky Way, is like our whole TOWN — so many houses! Every light is like a star.” | Zooms out to the whole town of lights. |
@@ -206,6 +220,13 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
 ## Science guardrails
 - Moon: rock size is one factor in crater size; speed matters too. The thump is part of our
   pretend exhibit — space has no air to carry sound.
+- Comet orbits: nearly every comet we see goes around the Sun in a long, stretched oval
+  (an ellipse) and comes back — some every few years, Halley's every 75–76 years, others
+  after thousands of years. Comet ZTF's trip has been reported as roughly 50,000 years (it
+  may even leave the Sun's family after this pass — don't claim either for sure). A very
+  few comets are visitors from other stars that pass through once (2I/Borisov in 2019,
+  3I/ATLAS in 2025). The loop on screen is squashed and sped up; the faster speed near the
+  Sun is real.
 - Comet: the Sun warms it; it does not catch fire. The tail points away from the Sun, not
   simply behind the comet. The green glow is from a carbon gas (C₂) that glows when sunlight
   hits it — “like a glow stick” is a comparison, not the same chemistry. The gas (ion) tail
@@ -215,9 +236,16 @@ extras with →. Keep all five photo reveals. On the Sun you can count to three 
   solar filter; its orange colour comes from the filter and camera, the Sun is not really
   orange. Sunspots are cooler, darker patches (still extremely hot) — not holes. The
   drawn sunspots are pretend; the Earth-to-Sun size is real (109 Earths across the Sun).
-  Big real sunspots can be several Earths wide. Never suggest children look at the Sun,
+  Big real sunspots can be several Earths wide. Sunspots are cooler (about 3,500–4,500 °C
+  versus about 5,500 °C around them) because tangled magnetic fields hold back heat
+  coming up from inside — a bit like a tree holding back sunlight, which is why the shade
+  picture is a fair comparison. On its own a sunspot would still glow very brightly. Never suggest children look at the Sun,
   even through sunglasses.
-- Space cloud: gravity slowly pulls gas together over a very, very long time; we sped it up.
+- Star birth: gravity slowly pulls gas together over a very, very long time (roughly
+  hundreds of thousands to millions of years); we sped it up. Squeezing makes the middle
+  hotter; when it is hot enough, the star starts shining by itself. The snowball and
+  rub-your-hands comparisons are for feel, not physics. The "gravity is the pull that makes
+  things fall down" line is the simplest true version.
   Only call the photo a place where stars are born once the object is verified. Colours may
   come from special filters.
 - One trip around the Sun: a year is one trip around the Sun. Seasons happen because Earth is

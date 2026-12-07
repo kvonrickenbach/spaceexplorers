@@ -515,11 +515,16 @@ try {
       rings.push({ stage: s.sun.stage, before: Math.round(before), after: Math.round(after) });
       ok &&= s.sun.stage === i + 2 && after > before + 25;
     }
+    // what are sunspots? (label + tree-shade picture), then Earth to scale
+    await key(page, 'Space');
+    await wait(page, 1700);
+    const ex = await st(page);
+    ok &&= ex.sun.stage === 7;
     await key(page, 'Space');
     await wait(page, 1500);
     const e = await st(page);
     const scale = g.earthR / g.sunR;
-    ok &&= e.sun.stage === 7 && Math.abs(scale - 1 / 109) < 0.0005;
+    ok &&= e.sun.stage === 8 && Math.abs(scale - 1 / 109) < 0.0005;
     await key(page, 'Space');
     await wait(page, 900);
     const ph = await st(page);
@@ -533,7 +538,7 @@ try {
     const rr = await st(page);
     const ra = await au(page);
     ok &&= rr.sun.stage === 0 && ra.activeEffects === 0;
-    record('C07', 'Sun: bright Sun → filter on (no flash) → count 5 sunspots → true-scale Earth → photo', ok, `8 s idle → stage ${idle.sun.stage}; frame mean glare ${glare.mean.toFixed(1)}, peak during filter slide ${peak.toFixed(1)}, filtered ${calm.mean.toFixed(1)}; 10 repeats mid-slide → stage ${f1.sun.stage}; count rings (stage, lum before→after at the ring) ${rings.map((r) => `${r.stage}:${r.before}→${r.after}`).join(', ')}; Earth/Sun radius = 1/${(1 / scale).toFixed(0)}; Space → ${ph.beat} showing ${ph.photoShown} (sun discovered=${ph.discovered.includes('sun')}); R mid-filter → stage ${rr.sun.stage}, effects ${ra.activeEffects}`);
+    record('C07', 'Sun: bright Sun → filter on (no flash) → count 5 sunspots → what are sunspots → true-scale Earth → photo', ok, `8 s idle → stage ${idle.sun.stage}; frame mean glare ${glare.mean.toFixed(1)}, peak during filter slide ${peak.toFixed(1)}, filtered ${calm.mean.toFixed(1)}; 10 repeats mid-slide → stage ${f1.sun.stage}; count rings (stage, lum before→after at the ring) ${rings.map((r) => `${r.stage}:${r.before}→${r.after}`).join(', ')}; Earth/Sun radius = 1/${(1 / scale).toFixed(0)}; Space → ${ph.beat} showing ${ph.photoShown} (sun discovered=${ph.discovered.includes('sun')}); R mid-filter → stage ${rr.sun.stage}, effects ${ra.activeEffects}`);
     await ctx.close();
   }
 
@@ -542,8 +547,8 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 2);
-    // Sun activity (7) + photo → S07
-    for (let i = 0; i < 9; i++) {
+    // Sun activity (8) + photo → S07
+    for (let i = 0; i < 10; i++) {
       await page.waitForFunction(() => !window.__lse.state().sun.busy && !window.__lse.state().transition, null, { timeout: 8000 });
       await key(page, 'Space');
       await wait(page, 150);
@@ -659,7 +664,7 @@ try {
       if (s.transition) await key(page, 'ArrowRight');
       await wait(page, 700);
     };
-    for (const [id, set, n, next] of [['M02', 'moon', 4, 'M01'], ['N05', 'rosette', 4, 'N06'], ['G06', 'andromeda', 5, 'E00']]) {
+    for (const [id, set, n, next] of [['M02', 'moon', 5, 'M01'], ['N05', 'rosette', 4, 'N07'], ['G06', 'andromeda', 5, 'E00']]) {
       await goBeat(id);
       await wait(page, 3000);
       const idle = await st(page);
@@ -707,7 +712,7 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 4); // space cloud
-    // 3 cloud steps, Space to the Rosette, 4 callouts, Space to "what is a nebula?", 4 steps, Space to the game
+    // "what is a nebula?" 4 steps, Space to star birth, 3 steps, Space to the Rosette, 4 callouts, Space to the game
     for (let i = 0; i < 14; i++) {
       await page.waitForFunction(() => !window.__lse.state().nebula.busy && !window.__lse.state().callouts.busy && !window.__lse.state().nebulaWhat.busy && !window.__lse.state().transition, null, { timeout: 8000 });
       await key(page, 'Space');
@@ -834,8 +839,8 @@ try {
     await key(page, 'Space');
     await wait(page, 800);
     const ph = await st(page);
-    ok &&= locked && ph.beat === 'C02';
-    record('C01', 'Comet parts tour: staged, no auto progression; 4 steps (nucleus, green coma, why green, tails); tails point away from the Sun', ok, `8 s idle → stage ${idle.comet.stage}; Space during a step ignored=${locked}; ${ev.join('; ')}; Space at the last stage → ${ph.beat} (the tail game)`);
+    ok &&= locked && ph.beat === 'C03';
+    record('C01', 'Comet parts tour: staged, no auto progression; 4 steps (nucleus, green coma, why green, tails); tails point away from the Sun', ok, `8 s idle → stage ${idle.comet.stage}; Space during a step ignored=${locked}; ${ev.join('; ')}; Space at the last stage → ${ph.beat} (where does a comet go?)`);
     await ctx.close();
   }
 
@@ -844,7 +849,14 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 4);
-    await wait(page, 4800); // let the arrival title fade
+    // "what is a nebula?" first (4 steps), then Space to "how is a star born?"
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction(() => !window.__lse.state().nebulaWhat.busy && !window.__lse.state().transition, null, { timeout: 8000 });
+      await key(page, 'Space');
+      await wait(page, 200);
+    }
+    await page.waitForFunction(() => window.__lse.state().beat === 'N01' && !window.__lse.state().transition, null, { timeout: 8000 });
+    await wait(page, 1500);
     const W = 1280, H = 720;
     const outerPts = [[0.12 * W, 0.45 * H], [0.88 * W, 0.55 * H], [0.3 * W, 0.68 * H], [0.75 * W, 0.32 * H], [0.2 * W, 0.35 * H], [0.82 * W, 0.66 * H]];
     const centre = [[0.5 * W, 0.5 * H]];
@@ -889,7 +901,7 @@ try {
     const noFlash = maxMean - f2.mean < 20;
     const starSeparate = s3.nebula.stage === 3 && c3 > 200;
     const resetOk = midIgn.nebula.busy && afterR.nebula.stage === 0 && later.nebula.stage === 0 && aR.activeEffects === 0;
-    record('C02', 'Space cloud: clump gathers, cloud stays, separate soft ignition (no flash); R during ignition', clump && cloudStays && noFlash && starSeparate && resetOk, `centre lum ${c0.toFixed(0)}→${c1.toFixed(0)}→${c2.toFixed(0)} (clump); outer cloud lum ${o0.toFixed(0)}→${o2.toFixed(0)} (kept ${((o2 / o0) * 100).toFixed(0)}%); frame mean before ignition ${f2.mean.toFixed(1)}, max during ${maxMean.toFixed(1)} (+${(maxMean - f2.mean).toFixed(1)}, no full-screen flash); star core lum ${c3.toFixed(0)}; R mid-ignition → stage ${afterR.nebula.stage}, effects ${aR.activeEffects}, still ${later.nebula.stage} 1.5 s later. (whole-frame mean at start ${f0.mean.toFixed(1)})`);
+    record('C02', 'How a star is born (after what is a nebula): clump gathers, cloud stays, separate soft ignition (no flash); R during ignition', clump && cloudStays && noFlash && starSeparate && resetOk, `centre lum ${c0.toFixed(0)}→${c1.toFixed(0)}→${c2.toFixed(0)} (clump); outer cloud lum ${o0.toFixed(0)}→${o2.toFixed(0)} (kept ${((o2 / o0) * 100).toFixed(0)}%); frame mean before ignition ${f2.mean.toFixed(1)}, max during ${maxMean.toFixed(1)} (+${(maxMean - f2.mean).toFixed(1)}, no full-screen flash); star core lum ${c3.toFixed(0)}; R mid-ignition → stage ${afterR.nebula.stage}, effects ${aR.activeEffects}, still ${later.nebula.stage} 1.5 s later. (whole-frame mean at start ${f0.mean.toFixed(1)})`);
     await ctx.close();
   }
 
@@ -1001,9 +1013,11 @@ try {
     const { ctx, page } = await newPage({ width: 1280, height: 720 });
     await start(page);
     await toChapter(page, 3);
-    for (let i = 0; i < 4; i++) {
-      await page.waitForFunction(() => !window.__lse.state().comet.busy, null, { timeout: 5000 });
+    // comet tour (3 steps + Space), comet orbit (2 steps + Space)
+    for (let i = 0; i < 7; i++) {
+      await page.waitForFunction(() => !window.__lse.state().comet.busy && !window.__lse.state().orbit.busy && !window.__lse.state().transition, null, { timeout: 6000 });
       await key(page, 'Space');
+      await wait(page, 150);
     }
     await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
     await wait(page, 5000); // nothing moves on by itself
@@ -1055,7 +1069,7 @@ try {
     };
     const ev = [];
     let ok = true;
-    for (const [id, name, n, next] of [['N06', 'nebulaWhat', 4, 'N07'], ['G05', 'town', 3, 'G06'], ['E00', 'mount', 3, 'E01']]) {
+    for (const [id, name, n, next] of [['C03', 'orbit', 2, 'C02'], ['N06', 'nebulaWhat', 4, 'N01'], ['G05', 'town', 3, 'G06'], ['E00', 'mount', 3, 'E01']]) {
       await goBeat(id);
       await wait(page, 3000);
       const idle = await st(page);
@@ -1087,7 +1101,7 @@ try {
       ok &&= pass;
       ev.push(`${id}: idle stage ${idle[name].stage}; Space with repeats → ${full[name].stage}/${n}; R → ${rr[name].stage}; then → ${out.beat}`);
     }
-    record('C13', 'Picture explainers (what is a nebula, galaxy = our town, why the telescope moves): one step per Space, R restarts, Space at the end moves on', ok, ev.join('; '));
+    record('C13', 'Picture explainers (where comets go, what is a nebula, galaxy = our town, why the telescope moves): one step per Space, R restarts, Space at the end moves on', ok, ev.join('; '));
     await ctx.close();
   }
 
@@ -1101,7 +1115,7 @@ try {
     const cases = [
       [2, 'r', 'sun'],
       [3, 'ArrowRight', 'comet'],
-      [4, 'ArrowLeft', 'nebula'],
+      [4, 'ArrowLeft', 'nebulaWhat'],
       [5, 'jump', 'galaxy'],
       [6, 'r', 'mount'],
       [6, 'ArrowLeft', 'mount'],
@@ -1152,7 +1166,7 @@ try {
       for (let guard = 0; guard < 260; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.busy && !s.mount.busy && !s.tails.busy && !s.nebulaWhat.busy && !s.town.busy && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.busy && !s.mount.busy && !s.orbit.busy && !s.tails.busy && !s.nebulaWhat.busy && !s.town.busy && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);

@@ -13,7 +13,7 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['SPACE ×3 + SPACE', '“Count with me!” THREE! · TWO! · ONE! (one press each, big number + rumble) · SPACE: “BLAST OFF!” — rocket lifts off.'],
       ['SPACE', '“Where is the Moon? Point!” — circle glides to the Moon, chime. (Or move the circle with the trackpad.)'],
       ['SPACE', '“Make a telescope with your hands!” — zoom to the Moon. “Can you see all those circles?”'],
-      ['SPACE ×4', 'Labels on my Moon photo: “Tycho — see the splash lines?” · “Copernicus” · “Dark seas — no water, just old flat rock” · “What do you think made all these holes?” (take guesses)'],
+      ['SPACE ×5', 'My Moon photo: “What do you notice?” (rings on craters — “CRATERS!”) · “Tycho — splash lines” · “Copernicus” · “Dark seas — no water, just old flat rock” · “What do you think made them?” (take guesses)'],
       ['SPACE', '“Let’s find out!” Into the crater activity.'],
     ],
   },
@@ -35,7 +35,7 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
       ['—', '“The Sun is our star. It is SO bright. NEVER look at the Sun! Cover your eyes!”'],
       ['SPACE', '“Astronomers use a special Sun filter. Filter on!” Glare goes; calm orange Sun.'],
       ['SPACE ×5', '“See the dark dots? Sunspots! Let’s count.” One… two… three… four… five! (ring + number each press)'],
-      ['SPACE', '“Where is our Earth? That tiny dot! Earth is smaller than sunspot number one.”'],
+      ['SPACE ×2', '“Sunspots are cooler spots — still SUPER hot! Like the shade under a tree on a sunny day.” · “Where is our Earth? That tiny dot — smaller than sunspot one!”'],
       ['SPACE', 'Real Sun photo: “My telescope + a special filter. Can we count the sunspots?”'],
       ['SPACE ×4', 'One trip around the Sun: “Winter (now!)… spring… summer… fall!” One whole year — happy birthday, Earth!'],
       ['1–9', '“How many times have YOU gone around the Sun?” Press their age; count the laps as candles light. Space: “Next stop: an icy space rock!”'],
@@ -48,16 +48,17 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     heading: 'Comet · parts, tail game, my photo',
     rows: [
       ['— · SPACE ×3', '“NUCLEUS: a giant dirty snowball — hug yourself!” · closer: “the COMA, a fuzzy head” · “Why GREEN? A carbon gas glows in sunlight, like a glow stick!” · “It grew TAILS — they point AWAY from the Sun!”'],
+      ['SPACE ×3', 'Where does a comet go? AROUND the Sun in a long loop · slow + frozen far away, ZOOM + tails near the Sun · one trip: Earth 1 year · Halley 76 years · ZTF ~50,000 years.'],
       ['1 2 3 / SPACE', 'Tail game ×3: “Which way will the tail point?” Press a child’s arrow (wrong: “Try again!”) or SPACE shows. SPACE: next comet. Round 3: flying away — the tail is out in front!'],
       ['SPACE ×4', 'My comet photo (Comet ZTF): green head = coma · very faint tail · dots are far stars · “Next: a big cloud in space.”'],
     ],
   },
   {
-    heading: 'Space cloud · Baby star, Rosette, what is a nebula?',
+    heading: 'Nebula · what is it, how a star is born, the Rosette',
     rows: [
-      ['SPACE ×3', '“Show me a big cloud!” · “Hands closer…” · “Little ball.” · “Open your hands — a new STAR!”'],
-      ['SPACE + ×4', 'My Rosette: baby stars — twinkle! · light pushes the gas — BLOW! · dark lumps: new stars may grow · Rosette = little rose.'],
-      ['SPACE ×5', '“NEBULA — say it: NEB-yuh-luh!” · a CLOUD in space · GIANT (Sun + planets < a dot) · stars inside light it up, like a flashlight in fog · star nurseries + leftovers of a star that went BOOM · “Let’s guess!”'],
+      ['— · SPACE ×4', '“NEBULA — say it: NEB-yuh-luh!” · a CLOUD in space · GIANT (Sun + planets < a dot) · stars inside light it up, like a flashlight in fog · nurseries + leftovers of a star that went BOOM'],
+      ['SPACE ×4', 'How is a star born? Big cloud (arms wide) · gravity pulls it into a ball (squish a snowball) · squeezed = HOT (rub hands) · it SHINES — a star is born! (sped up)'],
+      ['SPACE ×5', 'My Rosette: baby stars — twinkle! · BLOW! · dark lumps: new stars may grow · little rose · “Many nebulae are named after animals and plants! Let’s guess!”'],
     ],
   },
   {
@@ -69,7 +70,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Galaxy · MORE STARS!, our town, Andromeda',
     rows: [
-      ['SPACE ×7', '“One star — want more?” MORE! · even more · MORE STARS! · zoom out to a cloud · STIR! ×3 — “We made a galaxy!”'],
+      ['SPACE ×7', '“One star — want more?” MORE! · even more · MORE STARS! · zoom out to a cloud · STIR! · STIR FASTER! · STIR EVEN FASTER! — “A galaxy!”'],
       ['SPACE ×4', 'Pretend: Earth = our HOUSE · Sun + planets = our STREET · our galaxy = our whole TOWN (every light a star) · Andromeda = another town far away — just a fuzzy glow.'],
       ['SPACE ×6', 'My Andromeda photo: hidden black hole · blue arms: baby stars · dark dust · two neighbor galaxies · bright dots = stars in OUR galaxy. SPACE: camera.'],
     ],

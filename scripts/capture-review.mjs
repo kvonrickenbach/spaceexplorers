@@ -46,6 +46,9 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await wait(p, 1200);
   await p.keyboard.press('Space');
   await wait(p, 1600);
+  await shot('04-moon-what-do-you-notice.png');
+  await p.keyboard.press('Space');
+  await wait(p, 1600);
   await shot('04a-moon-tycho.png');
   for (let i = 0; i < 3; i++) {
     await p.keyboard.press('Space');
@@ -109,6 +112,8 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('12c-sun-filtered.jpg');
   for (let i = 0; i < 5; i++) await space(800);
   await shot('12d-sun-five-sunspots.jpg');
+  await space(1800);
+  await shot('12d2-sun-what-are-sunspots.jpg');
   await space(1500);
   await shot('12e-sun-earth-to-scale.jpg');
   await space(2200); // sun photo
@@ -126,14 +131,29 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('13a-comet-why-green.jpg');
   await space(2200);
   await shot('14-comet-tails.jpg');
+  await space(1500); // where does a comet go?
+  await shot('14o-comet-loop.jpg');
+  await space(5000);
+  await shot('14o2-comet-near-sun.jpg');
+  await space(2000);
+  await shot('14o3-comet-trip-lengths.jpg');
   await space(3000); // tail game
   await shot('14a-tail-game.jpg');
   await p.keyboard.press('3');
   await wait(p, 2200);
   await shot('14b-tail-game-answer.jpg');
   await go(4);
-  await shot('15-cloud.jpg');
+  await shot('17n-nebula-word.jpg');
+  await space(1600);
+  await space(2000);
+  await shot('17n2-nebula-giant.jpg');
+  await space(2500);
+  await space(2000);
+  await shot('17n3-nebula-two-kinds.jpg');
+  await space(2000); // how is a star born?
+  await shot('15-star-birth-cloud.jpg');
   await space(1300);
+  await shot('16-star-birth-gravity.jpg');
   await space(1300);
   await shot('16-cloud-clump.jpg');
   await space(2200);
@@ -146,14 +166,6 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await space(1500);
   await space(1500);
   await shot('17-rosette-labels.jpg');
-  await space(2000); // what is a nebula?
-  await shot('17n-nebula-word.jpg');
-  await space(1600);
-  await space(2000);
-  await shot('17n2-nebula-giant.jpg');
-  await space(2500);
-  await space(2000);
-  await shot('17n3-nebula-two-kinds.jpg');
   await space(1500); // naming game
   await shot('17a-names-photo.jpg');
   await space(800);

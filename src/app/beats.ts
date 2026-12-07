@@ -184,7 +184,7 @@ export const BEATS: Beat[] = [
     music: true,
     travelIn: true,
     title: 'A Comet',
-    primaryLabel: 'Parts of a comet: nucleus → coma → why green → tails (3 steps), then the tail game',
+    primaryLabel: 'Parts of a comet: nucleus → coma → why green → tails (3 steps), then where comets go',
     notes: {
       say: '“This is a comet! The middle is called the NUCLEUS — a giant dirty snowball made of ice, dust and rock. Hug yourself like a cold little snowball!” — “Let’s fly it closer to the warm Sun.” (Space) — “The Sun melts some of the ice into gas, and it makes a fuzzy head called the COMA. Make a big fuzzy head with your hands!” — “Why is it GREEN? There’s a gas in it with carbon, and sunlight makes it glow green — like a glow stick!” (Space) — “Closer still…” (Space) “It grew TAILS! A curvy dust tail, and a gas tail that always points away from the Sun. Stretch your arms out like a tail!”',
       key: 'Space ×3 for the parts · Space = tail game · R = back to cold and far',
