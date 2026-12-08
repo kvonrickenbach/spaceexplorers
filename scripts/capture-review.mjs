@@ -220,8 +220,6 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('22a-mount-no-motor.jpg');
   await space(3200);
   await shot('22b-mount-motor-on.jpg');
-  await space(9000);
-  await shot('22c-light-bucket.jpg');
   await space(2800); // tap-the-sky game
   await shot('22d-pick-a-dark-spot.jpg');
   await p.mouse.click(1920 * 0.3, 1080 * 0.35);

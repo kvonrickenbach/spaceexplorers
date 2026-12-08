@@ -83,7 +83,7 @@ export class Controller {
   /** C03: comets go round the Sun in long loops */
   orbit = new StagedActivity(this.clock, ORBIT_STAGES, (s) => ORBIT_MS[s] ?? 1200, (s) => audio.play(s === 1 ? 'comet-shimmer' : 'discovery-chime'));
   /** E00: the Earth spins, so the telescope's motor has to follow the stars */
-  mount = new StagedActivity(this.clock, MOUNT_STAGES, (s) => MOUNT_MS[s] ?? 1200, (s) => audio.play(s === 3 ? 'cloud-gather' : 'discovery-chime', { rate: 0.9 + s * 0.08 }));
+  mount = new StagedActivity(this.clock, MOUNT_STAGES, (s) => MOUNT_MS[s] ?? 1200, (s) => audio.play('discovery-chime', { rate: 0.9 + s * 0.08 }));
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
   tails = new TailGameActivity(this.clock);

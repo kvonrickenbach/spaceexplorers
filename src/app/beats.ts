@@ -348,9 +348,9 @@ export const BEATS: Beat[] = [
     title: 'Space Camera',
     primaryLabel: 'Next: no motor → motor ON → why a long picture',
     notes: {
-      say: '“How did I take all these pictures? With a TELESCOPE! But… the Earth is spinning! Like a merry-go-round! So the stars slowly slide across the sky — this is super sped up, really it takes all night.” (Space) “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” (Space) “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” (Space) “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.”',
-      key: 'Space ×3 · R = start again',
-      response: 'Sky turns about a point above the screen. No motor: target leaves the dashed circle, camera picture shows streaks. Motor ON: telescope follows, gear spins, picture shows sharp dots. Last: drops of light fill the camera bucket; the eye cup keeps starting over.',
+      say: '“How did I take all these pictures? With a TELESCOPE! But… the Earth is spinning! Like a merry-go-round! So the stars slowly slide across the sky — this is super sped up, really it takes all night.” (Space) “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” (Space) “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!”',
+      key: 'Space ×2 · Space = camera game · R = start again',
+      response: 'Sky turns about a point above the screen. No motor: target leaves the dashed circle, camera picture shows streaks. Motor ON: telescope follows, gear spins, picture shows sharp dots.',
     },
   },
   {

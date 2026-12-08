@@ -186,7 +186,6 @@ Then: “Let’s find a whole family of stars!” R starts the game again from t
 | — | “How did I take all these pictures? With a TELESCOPE! But… the Earth is spinning! Like a merry-go-round! So the stars slowly slide across the sky. This is super sped up — really it takes all night.” | A telescope under a turning sky; the ground stays still. Heading “How did I take my pictures? With a TELESCOPE!”, then (1.6 s later) “But… the Earth is SPINNING!”. |
 | Space | “If my telescope stands still… uh-oh, the stars slide away and my picture is all streaky!” | Dashed circle = what the camera sees; the target slides out of it; the camera picture shows streaks. |
 | Space | “So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!” | The telescope follows the target, the motor gear spins, the camera picture shows sharp dots. |
-| Space | “Space is very dim — the light comes drop by drop. Our eyes can’t save it up, but my camera can! The longer it looks, the more light it catches.” | Drops of light fall from a faint cloud: the camera bucket slowly fills; the “your eyes” cup keeps starting over (“blink!”). |
 | Space | “Let’s try it!” | Into the camera game. R starts again. |
 
 ### Space Camera · Find what’s hiding in the dark

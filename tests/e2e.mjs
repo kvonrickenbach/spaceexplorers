@@ -978,7 +978,7 @@ try {
     const m0 = await st(page);
     let ok = m0.beat === 'E00' && m0.mount.stage === 0;
     const mStages = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       await key(page, 'Space');
       await wait(page, 150);
       await key(page, 'Space'); // mid-step: ignored
@@ -987,7 +987,7 @@ try {
       await wait(page, 900);
       await page.screenshot({ path: join(OUT, `c04-mount-${i + 1}.png`) });
     }
-    ok &&= mStages.join() === '1,2,3';
+    ok &&= mStages.join() === '1,2'; // light-bucket step removed in 0.14.3
     await key(page, 'Space');
     await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 6000 });
     await wait(page, 600);
@@ -1042,7 +1042,7 @@ try {
     await wait(page, 700);
     const skipP = await st(page);
     ok &&= fin.beat === 'E04' && (filt === 'none' || filt === '') && skipP.beat === 'E04';
-    record('C04', 'Camera: Earth-spin / motor / light-bucket explainer (3 steps), then tap a dark spot → one picture → many (illustration) → finished photo', ok, `mode=${mode} (partial = real single + finished frames; middle frame labelled "Many pictures together — illustration"); E00 idle 4 s stage ${m0.mount.stage}, Space ×3 with repeats → ${mStages.join(' → ')}; E01 tap at (0.30, 0.40) → stage ${c1.camera.stage}, spot (${c1.camera.spot.x.toFixed(2)}, ${c1.camera.spot.y.toFixed(2)}), second tap and Space mid-step ignored; Space ×2 → stage ${c3.camera.stage} (pretend sleep, 5.2 s) → Space → stage ${c4.camera.stage}; R → stage ${rr.camera.stage}; Space alone → stage ${dflt.camera.stage} at the default spot; end → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; P → ${skipP.beat}.`);
+    record('C04', 'Camera: Earth-spin / motor explainer (2 steps), then tap a dark spot → one picture → many (illustration) → finished photo', ok, `mode=${mode} (partial = real single + finished frames; middle frame labelled "Many pictures together — illustration"); E00 idle 4 s stage ${m0.mount.stage}, Space ×2 with repeats → ${mStages.join(' → ')}; E01 tap at (0.30, 0.40) → stage ${c1.camera.stage}, spot (${c1.camera.spot.x.toFixed(2)}, ${c1.camera.spot.y.toFixed(2)}), second tap and Space mid-step ignored; Space ×2 → stage ${c3.camera.stage} (pretend sleep, 5.2 s) → Space → stage ${c4.camera.stage}; R → stage ${rr.camera.stage}; Space alone → stage ${dflt.camera.stage} at the default spot; end → ${fin.beat} showing ${fin.photoShown} with CSS filter "${filt}"; P → ${skipP.beat}.`);
     await ctx.close();
   }
 

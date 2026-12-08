@@ -46,7 +46,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Comet · parts, tail game, my photo',
     rows: [
-      ['— · SPACE ×3', '“NUCLEUS: a giant dirty snowball — hug yourself!” · closer: “the COMA, a fuzzy head” · “Why GREEN? A carbon gas glows in sunlight, like a glow stick!” · “It grew TAILS — they point AWAY from the Sun!”'],
+      ['— · SPACE ×2', '“NUCLEUS: a giant dirty snowball — hug yourself!” · closer: “the COMA, a fuzzy head” · “Why GREEN? A carbon gas glows in sunlight, like a glow stick!” · “It grew TAILS — they point AWAY from the Sun!”'],
       ['SPACE ×3', 'Where does a comet go? AROUND the Sun in a long loop · slow + frozen far away, ZOOM + tails near the Sun · one trip: Earth 1 year · Halley 76 years · ZTF ~50,000 years.'],
       ['1 2 3 / SPACE', 'Tail game ×3: “Which way will the tail point?” Press a child’s arrow (wrong: “Try again!”) or SPACE shows. SPACE: next comet. Round 3: flying away — the tail is out in front!'],
       ['SPACE ×4', 'My comet photo (Comet ZTF): green head = coma · very faint tail · dots are far stars · “Next: a big cloud in space.”'],
@@ -77,7 +77,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
   {
     heading: 'Space Camera · why the telescope moves, find what’s hiding',
     rows: [
-      ['— · SPACE ×3', '“How did I take these pictures? With a TELESCOPE! But the Earth is spinning” — like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp · light comes drop by drop; the camera saves it up, our eyes can’t.'],
+      ['— · SPACE ×3', '“How did I take these pictures? With a TELESCOPE! But the Earth is spinning” — like a merry-go-round — the stars slide (sped up!)” · no motor: streaky picture · motor ON follows the stars: sharp.'],
       ['TAP / SPACE ×4', '“Pick a DARK spot!” (child taps, or SPACE) · ONE picture: something’s hiding! (~30 s: “Twinkle, Twinkle”) · more pictures, ALL night · “Let’s pretend to sleep! Shhh…” (5 s, chime) “Good morning!” · ALL together — the Orion Nebula! (8–10 hours: “as long as you sleep at night!”) “When I pointed my camera at a dark-looking spot…”'],
       ['SPACE ×2', '“I take lots of long pictures and bring out the colours.” · “Let’s fly back home to school.”'],
     ],

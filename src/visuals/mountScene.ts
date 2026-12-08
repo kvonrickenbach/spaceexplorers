@@ -1,6 +1,6 @@
 import { softDot } from './expedition';
-import { clamp, easeInOut, mulberry32 } from './rng';
-import { background, FONT, type View } from './scenes';
+import { clamp, mulberry32 } from './rng';
+import { type View } from './scenes';
 import { GOLD, smooth, stepHeading, tag } from './tags';
 
 /**
@@ -8,12 +8,10 @@ import { GOLD, smooth, stepHeading, tag } from './tags';
  * 0 the Earth spins, so the sky slowly turns (like a merry-go-round) ·
  * 1 no motor: the target slides out of view and the picture smears into streaks ·
  * 2 motor ON: the mount turns with the sky and the picture stays sharp ·
- * 3 why so long: space is dim, light arrives drop by drop; the camera saves it up,
- *   our eyes can't.
  * The sky's speed is hugely sped up (the presenter says so).
  */
-export const MOUNT_STAGES = 3;
-export const MOUNT_MS = [0, 1200, 1200, 1500];
+export const MOUNT_STAGES = 2;
+export const MOUNT_MS = [0, 1200, 1200];
 
 const TAU = Math.PI * 2;
 /** sky turn rate (rad/s) — a big speed-up of the real 15°/hour */
@@ -126,13 +124,8 @@ export function drawMount(v: View) {
   const fresh = a.prevStage === st - 1;
   const p = fresh ? prog : 1;
 
-  // the bucket step replaces the sky; cross-fade on the way in
-  const bucketA = st === 3 ? easeInOut(p) : 0;
-  const skyA = 1 - bucketA;
-
-  if (skyA > 0.01) {
+  {
     ctx.save();
-    ctx.globalAlpha *= skyA;
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, '#060A1A');
     g.addColorStop(1, '#1A2140');
@@ -286,104 +279,4 @@ export function drawMount(v: View) {
     ctx.restore();
   }
 
-  if (bucketA > 0.01) drawBucket(v, bucketA);
-}
-
-/** Step 3: light arrives drop by drop; the camera bucket saves it up, the eye cup can't. */
-function drawBucket(v: View, alpha: number) {
-  const { ctx, w, h, S, now } = v;
-  const a = v.c.mount;
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  background(v);
-  const t = Math.max(0, now - a.stageStart);
-  const CYCLE = 13000;
-  const tc = t % CYCLE;
-  const fill = clamp(tc / 10500);
-
-  stepHeading(v, 'Why such a LONG picture?', h * 0.1, alpha);
-  // the faint thing in space, sending a few drops of light
-  const src = { x: w * 0.5, y: h * 0.23 };
-  drawTarget(ctx, src.x, src.y, S * 0.05, 0.75);
-  tag(v, 'Space is very DIM. Its light comes drop… by… drop.', src.x + S * 0.1, src.y, { side: 'right', maxW: w * 0.36, size: 0.85 });
-
-  // camera bucket
-  const bk = { x: w * 0.33, y: h * 0.84, w: S * 0.36, h: S * 0.3 };
-  // eye cup
-  const cp = { x: w * 0.72, y: h * 0.84, w: S * 0.13, h: S * 0.11 };
-
-  const vessel = (c: { x: number; y: number; w: number; h: number }, level: number, col: string) => {
-    const top = c.y - c.h;
-    const path = () => {
-      ctx.beginPath();
-      ctx.moveTo(c.x - c.w / 2, top);
-      ctx.lineTo(c.x - c.w * 0.38, c.y);
-      ctx.lineTo(c.x + c.w * 0.38, c.y);
-      ctx.lineTo(c.x + c.w / 2, top);
-    };
-    ctx.save();
-    path();
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(20,26,44,0.9)';
-    ctx.fill();
-    ctx.clip();
-    if (level > 0) {
-      const ly = c.y - c.h * level;
-      const g = ctx.createLinearGradient(0, ly, 0, c.y);
-      g.addColorStop(0, `rgba(${col},0.95)`);
-      g.addColorStop(1, `rgba(${col},0.6)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(c.x - c.w, ly, c.w * 2, c.y - ly);
-    }
-    ctx.restore();
-    path();
-    ctx.strokeStyle = '#C9D2E8';
-    ctx.lineWidth = Math.max(3, S * 0.006);
-    ctx.stroke();
-  };
-  vessel(bk, fill * 0.92, '255,214,120');
-  // the eye starts over again and again (every "blink"), so it never fills
-  const BLINK = 900;
-  const cupLevel = 0.18 * ((t % BLINK) / BLINK);
-  vessel(cp, cupLevel, '255,214,120');
-  // drops: seeded, alternating between the bucket and the cup
-  const rnd = mulberry32(31);
-  const DROP_EVERY = 380;
-  const FALL = 1500;
-  const nMax = Math.floor(t / DROP_EVERY) + 1;
-  const first = Math.max(0, nMax - Math.ceil(FALL / DROP_EVERY) - 1);
-  for (let i = 0; i < first; i++) rnd(), rnd();
-  for (let i = first; i < nMax; i++) {
-    const jx = rnd() - 0.5;
-    const toCup = rnd() < 0.35;
-    const t0 = i * DROP_EVERY;
-    const u = (t - t0) / FALL;
-    if (u < 0 || u > 1) continue;
-    const dest = toCup ? cp : bk;
-    const x0 = src.x + jx * S * 0.05;
-    const x1 = dest.x + jx * dest.w * 0.6;
-    const y1 = dest.y - dest.h * 0.6;
-    const e = u * u;
-    const x = x0 + (x1 - x0) * u;
-    const y = src.y + (y1 - src.y) * e;
-    const r = S * 0.02;
-    ctx.drawImage(softDot('255,220,140', 0.5), x - r * 2, y - r * 2, r * 4, r * 4);
-    ctx.fillStyle = '#FFF1C8';
-    ctx.beginPath();
-    ctx.arc(x, y, r * 0.45, 0, TAU);
-    ctx.fill();
-  }
-
-  if (t % BLINK < 160) {
-    ctx.save();
-    ctx.font = `800 ${Math.round(S * 0.03)}px ${FONT}`;
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(244,232,208,0.8)';
-    ctx.fillText('blink!', cp.x, cp.y - cp.h - S * 0.03);
-    ctx.restore();
-  }
-  tag(v, "saves up every drop. A LONG picture fills the bucket!", bk.x, bk.y - bk.h - S * 0.12, { side: 'center', head: 'CAMERA:', maxW: w * 0.38, size: 0.85 });
-  tag(v, "can't save up light — it starts over all the time.", cp.x, cp.y - cp.h - S * 0.14, { side: 'center', head: 'YOUR EYES:', maxW: w * 0.3, size: 0.85 });
-  if (fill >= 1) tag(v, 'Full of light — now we can see it!', bk.x, bk.y + S * 0.04, { side: 'center', size: 0.85 });
-  ctx.restore();
 }
