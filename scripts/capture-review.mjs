@@ -245,6 +245,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await shot('23d-welcome-home.jpg');
   await space(1500);
   await shot('24-collage.jpg');
+  await space(2500);
+  await shot('25-certificate.jpg');
+  await space(2200);
+  await shot('25a-certificate-stamped.jpg');
   await ctx.close();
 }
 

@@ -37,6 +37,7 @@ import { clamp, easeIn, easeInOut, easeOut, easeOutBack, lerp, mulberry32 } from
 import { drawMount } from './mountScene';
 import { drawOrbit } from './orbitScene';
 import { drawSkyGame } from './skyScene';
+import { drawCertificate } from './certificateScene';
 import { drawCollageBackdrop, drawComet, drawGalaxy, drawNebula } from './expedition';
 import { drawPuffs, drawRocket, drawSchoolWorld, duskSky, schoolLayout } from './school';
 
@@ -599,6 +600,7 @@ const SCENES: Record<SceneKind, (v: View) => void> = {
   orbit: drawOrbit,
   finale: drawFinaleHome,
   collage: drawCollageBackdrop,
+  certificate: drawCertificate,
 };
 
 /* ------------------------------------------------------------------ */

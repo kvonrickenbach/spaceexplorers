@@ -2,6 +2,7 @@ import { audio } from '../audio/audio';
 import { TelescopeActivity, ZoomActivity, MoonActivity, type RockSize } from '../chapters/activities';
 import { SkyActivity, StagedActivity } from '../chapters/staged';
 import { MOUNT_MS, MOUNT_STAGES } from '../visuals/mountScene';
+import { CERT_MS, CERT_STAGES } from '../visuals/certificateScene';
 import { SKY_MS, SKY_SLEEP, SKY_STAGES, SLEEP_MS } from '../visuals/skyScene';
 import { ORBIT_MS, ORBIT_STAGES } from '../visuals/orbitScene';
 import { TailGameActivity } from '../chapters/tailGame';
@@ -83,6 +84,10 @@ export class Controller {
   /** C03: comets go round the Sun in long loops */
   orbit = new StagedActivity(this.clock, ORBIT_STAGES, (s) => ORBIT_MS[s] ?? 1200, (s) => audio.play(s === 1 ? 'comet-shimmer' : 'discovery-chime'));
   /** E00: the Earth spins, so the telescope's motor has to follow the stars */
+  certificate = new StagedActivity(this.clock, CERT_STAGES, (s) => CERT_MS[s] ?? 1200, () => {
+    audio.play('moon-impact', { rate: 1.3 });
+    this.clock.after(350, () => audio.play('discovery-chime'));
+  });
   mount = new StagedActivity(this.clock, MOUNT_STAGES, (s) => MOUNT_MS[s] ?? 1200, (s) => audio.play('discovery-chime', { rate: 0.9 + s * 0.08 }));
   shapes = new ShapeGameActivity(this.clock);
   year = new YearActivity(this.clock);
@@ -159,7 +164,7 @@ export class Controller {
   }
 
   private staged(scene: string): StagedActivity | null {
-    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : scene === 'nebulaWhat' ? this.nebulaWhat : scene === 'town' ? this.town : scene === 'camera' ? this.camera : scene === 'mount' ? this.mount : scene === 'orbit' ? this.orbit : null;
+    return scene === 'welcome' ? this.liftoff : scene === 'sun' ? this.sun : scene === 'comet' ? this.comet : scene === 'nebula' ? this.nebula : scene === 'galaxy' ? this.galaxy : scene === 'finale' ? this.finale : scene === 'callouts' ? this.callouts : scene === 'nebulaWhat' ? this.nebulaWhat : scene === 'town' ? this.town : scene === 'camera' ? this.camera : scene === 'mount' ? this.mount : scene === 'orbit' ? this.orbit : scene === 'certificate' ? this.certificate : null;
   }
 
   private resetActivity(scene: string) {
@@ -243,7 +248,7 @@ export class Controller {
     this.shapes.settle();
     this.year.settle();
     this.tails.settle();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount, this.orbit]) a.settle();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount, this.orbit, this.certificate]) a.settle();
     if (this.telescope.status === 'assisting') this.telescope.reset();
     audio.stopAllEffects();
   }
@@ -351,8 +356,6 @@ export class Controller {
       if (this.year.primary()) return this.emit();
     } else if (scene === 'tails') {
       if (this.tails.primary()) return this.emit();
-    } else if (scene === 'collage') {
-      return; // end of show: hold
     } else {
       const a = this.staged(scene);
       if (a && a.primary()) return this.emit();
@@ -445,7 +448,7 @@ export class Controller {
     this.discovered.clear();
     this.telescope.reset();
     this.moon.reset();
-    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount, this.orbit]) a.reset();
+    for (const a of [this.liftoff, this.sun, this.comet, this.nebula, this.galaxy, this.finale, this.callouts, this.nebulaWhat, this.town, this.camera, this.mount, this.orbit, this.certificate]) a.reset();
     this.shapes.reset();
     this.year.reset();
     this.tails.reset();
@@ -531,6 +534,7 @@ export class Controller {
       camera: { stage: this.camera.stage, busy: this.camera.isBusy(), spot: this.camera.spot, picked: this.camera.picked },
       mount: { stage: this.mount.stage, busy: this.mount.isBusy() },
       orbit: { stage: this.orbit.stage, busy: this.orbit.isBusy() },
+      certificate: { stage: this.certificate.stage, busy: this.certificate.isBusy() },
       finale: { stage: this.finale.stage, busy: this.finale.isBusy() },
       town: { stage: this.town.stage, busy: this.town.isBusy() },
       nebulaWhat: { stage: this.nebulaWhat.stage, busy: this.nebulaWhat.isBusy() },

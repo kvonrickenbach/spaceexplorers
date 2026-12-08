@@ -1224,6 +1224,42 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- C15 official certificate ---------------- */
+  {
+    const { ctx, page } = await newPage();
+    await start(page);
+    await key(page, 'm');
+    await wait(page, 200);
+    await page.locator('.menu-card').last().click();
+    await page.waitForFunction(() => window.__lse.state().beat === 'F01' && !window.__lse.state().transition, null, { timeout: 8000 });
+    await key(page, 'ArrowRight');
+    await page.waitForFunction(() => window.__lse.state().beat === 'F02' && !window.__lse.state().transition, null, { timeout: 8000 });
+    await wait(page, 300);
+    await key(page, 'Space'); // collage → certificate
+    await page.waitForFunction(() => window.__lse.state().beat === 'F03' && !window.__lse.state().transition, null, { timeout: 8000 });
+    await wait(page, 3000);
+    const c0 = await st(page);
+    await page.screenshot({ path: join(OUT, 'c15-certificate.png') });
+    await key(page, 'Space'); // stamp
+    await wait(page, 150);
+    await key(page, 'Space'); // mid-stamp: ignored
+    await page.waitForFunction(() => !window.__lse.state().certificate.busy, null, { timeout: 5000 });
+    const c1 = await st(page);
+    await wait(page, 600);
+    await page.screenshot({ path: join(OUT, 'c15-certificate-stamped.png') });
+    for (let i = 0; i < 3; i++) {
+      await key(page, 'Space');
+      await wait(page, 200);
+    }
+    const hold = await st(page);
+    await key(page, 'r');
+    await wait(page, 200);
+    const rr = await st(page);
+    const ok = c0.beat === 'F03' && c0.certificate.stage === 0 && c1.certificate.stage === 1 && hold.beat === 'F03' && hold.certificate.stage === 1 && rr.certificate.stage === 0 && pageErrors.length === 0;
+    record('C15', 'Official Space Explorer certificate after the collage: waits for Space to stamp the gold seal, then holds; R removes the seal', ok, `collage Space → ${c0.beat}; 3 s idle → stage ${c0.certificate.stage} (no seal); Space (+ a mid-stamp repeat) → stage ${c1.certificate.stage}; 3 more Space → still ${hold.beat} stage ${hold.certificate.stage} (end of show); R → stage ${rr.certificate.stage}. Screenshots c15-certificate*.png.`);
+    await ctx.close();
+  }
+
   /* ---------------- C06 full route, sound on and off ---------------- */
   {
     const runRoute = async (soundOff) => {
@@ -1237,11 +1273,11 @@ try {
       for (let guard = 0; guard < 260; guard++) {
         await page.waitForFunction(() => {
           const s = window.__lse.state();
-          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.busy && !s.mount.busy && !s.orbit.busy && !s.tails.busy && !s.nebulaWhat.busy && !s.town.busy && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
+          return !s.transition && !s.zoomBusy && !s.moon.throwing && !s.sun.busy && !s.comet.busy && !s.nebula.busy && !s.galaxy.busy && !s.camera.busy && !s.mount.busy && !s.orbit.busy && !s.certificate.busy && !s.tails.busy && !s.nebulaWhat.busy && !s.town.busy && !s.finale.busy && !s.shapes.busy && !s.year.busy && !s.liftoff.busy && !s.callouts.busy;
         }, null, { timeout: 15000 });
         const s = await st(page);
         if (visited[visited.length - 1] !== s.beat) visited.push(s.beat);
-        if (s.beat === 'F02') break;
+        if (s.beat === 'F03' && s.certificate.stage === 1) break;
         if (s.beat === 'M01') throws++;
         await key(page, 'Space');
         presses++;
@@ -1255,7 +1291,7 @@ try {
     const on = await runRoute(false);
     const off = await runRoute(true);
     const same = on.visited.join() === off.visited.join();
-    record('C06', 'Full core route by Space only (Moon: 5 throws finish the crater mission), sound on and sound off', on.end === 'F02' && off.end === 'F02' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Moon: ${on.throws} Space presses on the crater game. Sun year: 4 seasons (no age pressed). Naming game: 4 clouds × 3 presses. Finale: 5 fuel + 5 countdown + blast off. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
+    record('C06', 'Full core route by Space only (Moon: 5 throws finish the crater mission), sound on and sound off', on.end === 'F03' && off.end === 'F03' && same && !off.sound && on.discovered.length === 5, `route ${on.visited.join(' → ')}; ${on.presses} presses; machine time ${(on.ms / 1000).toFixed(0)} s with sound, ${(off.ms / 1000).toFixed(0)} s silent (same route=${same}); discovered ${JSON.stringify(on.discovered)}. Moon: ${on.throws} Space presses on the crater game. Sun year: 4 seasons (no age pressed). Naming game: 4 clouds × 3 presses. Finale: 5 fuel + 5 countdown + blast off, collage, certificate stamped. Optional galaxy extra absent → G07 skipped automatically. Classroom timing (~30 min) is set by talk, not animation — rehearsal check.`);
   }
 
   record('A01', 'Build from clean checkout (npm ci, npm run build)', null, 'Run separately — see STATUS.md for the recorded result.');

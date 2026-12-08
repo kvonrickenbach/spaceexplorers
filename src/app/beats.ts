@@ -20,6 +20,7 @@ export type SceneKind =
   | 'camera'
   | 'mount'
   | 'orbit'
+  | 'certificate'
   | 'finale'
   | 'collage';
 
@@ -398,11 +399,24 @@ export const BEATS: Beat[] = [
     scene: 'collage',
     music: true,
     title: 'Official Space Explorers!',
-    primaryLabel: 'Hold (end of show)',
+    primaryLabel: 'Space = the official certificate',
     notes: {
-      say: '“Which was your favorite?” Ask two questions. End with “You are official Space Explorers!”',
-      key: 'Nothing — hold for questions',
-      response: 'All five real photos together, uncropped. Stays on screen.',
+      say: '“Which was your favorite?” Ask two questions. Then: “You did SO well — you’ve earned something special!” (Space)',
+      key: 'Space = certificate',
+      response: 'All five real photos together, uncropped.',
+    },
+  },
+  {
+    id: 'F03',
+    chapter: 'finale',
+    scene: 'certificate',
+    music: true,
+    title: 'Official Space Explorers!',
+    primaryLabel: 'Stamp the seal, then hold (end of show)',
+    notes: {
+      say: '“This is our OFFICIAL Space Explorer certificate! It says: MKA Junior K Blue are OFFICIAL SPACE EXPLORERS! Look — the Moon, the Sun, a comet, a nebula and a galaxy. It needs the gold seal. Count with me: three, two, one… STAMP!” (Space) “Congratulations, Space Explorers!” — applause.',
+      key: 'Space = stamp the seal · then nothing (end of show) · R = take the seal off again',
+      response: 'A cream certificate with a gold border: “★ OFFICIAL ★ Space Explorer Certificate — This certifies that MKA Junior K Blue are OFFICIAL SPACE EXPLORERS!”, the five discovery pictures, the robot’s name signed as “Robot Helper”, and today’s date as “Mission Date”. A dashed “STAMP!” circle pulses until Space: a gold rocket seal thumps down with a chime and a burst of stars. Then it stays on screen.',
     },
   },
 ];
