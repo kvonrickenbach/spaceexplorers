@@ -10,7 +10,7 @@ export interface Settings {
   photoBrightness: number;
   photoContrast: number;
   /** The robot helper's three name choices; the class votes with keys 1–3 (Space keeps the first). */
-  robotName: string;
+  robotNames: [string, string, string];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -22,7 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: 'auto',
   photoBrightness: 1,
   photoContrast: 1,
-  robotName: 'COSMO',
+  robotNames: ['BEEP', 'ZIGGY', 'COSMO'],
 };
 
 const KEY = 'lse-settings-v1';
@@ -32,8 +32,7 @@ export function loadSettings(): Settings {
     const raw = window.localStorage?.getItem(KEY);
     if (raw) {
       const s = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } as Settings;
-      if (typeof s.robotName !== 'string' || !s.robotName.trim()) s.robotName = DEFAULT_SETTINGS.robotName;
-      delete (s as { robotNames?: unknown }).robotNames; // 0.14.0 three-name vote, retired
+      if (!Array.isArray(s.robotNames) || s.robotNames.length !== 3) s.robotNames = [...DEFAULT_SETTINGS.robotNames];
       return s;
     }
   } catch {

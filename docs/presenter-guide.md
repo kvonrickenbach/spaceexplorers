@@ -14,7 +14,7 @@ Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Prin
 
 **Picture icons:** the on-screen “do this” instructions start with a small gold picture of the action — megaphone = shout, swirl = stir, pointing hand = point / tap, sleepy face = pretend sleep, question mark = guess, eye = look. They are on the galaxy steps, the tail game, the cloud-names game and the camera game. The Moon mission and the finale use the robot’s bubble and the big action words instead.
 
-**Robot helper:** a small silent robot appears in speech bubbles (you read them out). Its name is COSMO (changeable on the setup screen, under “Robot helper”).
+**Robot helper:** a small silent robot appears in speech bubbles (you read them out). Its three name choices are on the setup screen, under “Robot helper”.
 
 Nothing ever moves on by itself: every step waits for your key, however long the class takes.
 
@@ -25,7 +25,8 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 |---|---|---|
 | — | “Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?” | MKA at dusk, rocket on its launch pad. |
 | B … B | Show the lens (“catches light from far away”) and the camera (“takes the picture”). | Calm dark screen; B again returns to the same moment. |
-| Space | “Look who’s here — our robot helper, COSMO! Can you wave hello to Cosmo?” | A small robot beside the rocket, waving, under a big “Meet COSMO!”: “Hi, Space Explorers! I’m COSMO, your robot helper! Can you wave hello?” The robot never talks out loud; you read its bubble. |
+| Space | “Look who’s here — our robot helper! It needs a name!” | A small robot beside the rocket: “Hi, Space Explorers! I’m your robot helper. What should my name be?” and three name cards (BEEP · ZIGGY · COSMO by default — change them on the setup screen). The robot never talks out loud; you read its bubble. |
+| 1 / 2 / 3 | Class votes by cheering; press the winner’s number (skip it and the name is BEEP). | The picked card glows; “Yay! My name is ZIGGY!”. The name is used in the robot’s bubbles for the rest of the show. |
 | Space | “Our mission: find 5 hidden things in space, then fly home!” | Five “?” tiles pop in. After each chapter, during the flight, one tile lights up with its picture (“2 of 5 found · Next stop: …”). |
 | Space ×4 | “Count down with me!” — “THREE!” · “TWO!” · (robot) “BANANA?!” — let them shout “NO! ONE!” · “ONE!” | Big 3, 2; then a silly yellow “BANANA?!” with a squeak and the robot pulling a face; then “Oops! You’re right — ONE!”. |
 | Space | “BLAST OFF!” | ~3.4 s lift-off past the school into the night sky, then search. |
@@ -42,7 +43,7 @@ Nothing ever moves on by itself: every step waits for your key, however long the
 ### 5–10 min · Crater Makers (stretch here if the class is enjoying it)
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “COSMO says: throw one rock of EVERY size at the Moon!” (read the robot’s bubble) “Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” | “MISSION: one crater of every size!” under the title; the tiny rock waits (it never throws by itself); “0 of 5 sizes” above the rock picker. |
+| — | “ZIGGY says: throw one rock of EVERY size at the Moon!” (read the robot’s bubble) “Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!” | “MISSION: one crater of every size!” under the title; the tiny rock waits (it never throws by itself); “0 of 5 sizes” above the rock picker. |
 | Space | “Pick up your pretend rock. Three, two, one, THROW!” (press on THROW) | Rock flies 0.8 s, dusty thump, crater stays; a green tick appears on that rock in the picker. At 1.5 s the next size you haven’t made yet is ready. |
 | 1–5 (optional) + Space | “Who wants to pick the next rock?” Press their number, then THROW. | Any size can be thrown; only new sizes earn a tick. Space alone goes tiny → small → medium → big → giant (5 throws). The tiny rock lands with a little squeak and the robot says “Plink! That rock was SO tiny!” — a planned giggle. |
 | — | When the 5th size lands: “MISSION COMPLETE! Which crater is the biggest? The giant rock made the giant crater — bigger rock, BIGGER crater!” | “MISSION COMPLETE!” + “Bigger rock → BIGGER crater!”, a chime, all five ticks; the waiting rock disappears. |
