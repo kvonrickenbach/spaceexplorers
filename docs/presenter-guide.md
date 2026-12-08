@@ -214,7 +214,7 @@ finished photo; R starts the game again.
 | Space | “BLAST OFF!” | The rocket lifts away through the stars, the scene becomes our school at night, and the rocket comes down gently onto its pad with puffs of smoke (about 8 s). Then “Welcome home, Space Explorers!” |
 | Space | “Which was your favorite?” | All five photos together, uncropped. |
 | — | Ask two questions. “You did SO well — you’ve earned something special!” | Collage stays until you press Space. |
-| Space | “This is our OFFICIAL Space Explorer certificate! It says: MKA Junior K Blue are OFFICIAL SPACE EXPLORERS! Look — the Moon, the Sun, a comet, a nebula and a galaxy. And it’s signed by our robot helper! It just needs the gold seal…” | A cream certificate with a gold border, the five discovery pictures, the robot’s chosen name signed as “Robot Helper”, today’s date as “Mission Date”, and a pulsing dashed “STAMP!” circle. |
+| Space | “This is our OFFICIAL Space Explorer certificate! It says: MKA Junior K Blue are OFFICIAL SPACE EXPLORERS! Look — the Moon, the Sun, a comet, a nebula and a galaxy. And it’s signed by our robot helper! It just needs the gold seal…” | A cream certificate with a gold border, the five discovery pictures, the robot’s chosen name signed as “Robot Helper”, “December 9, 2026” as “Mission Date”, and a pulsing dashed “STAMP!” circle. |
 | Space | “Count with me: three, two, one… STAMP!” then “Congratulations, Space Explorers!” — applause | A gold rocket seal thumps down with a chime and a burst of stars. Holds — the end of the show (R takes the seal off to do it again). |
 
 ## 20-minute version

@@ -94,13 +94,8 @@ function seal(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
   ctx.restore();
 }
 
-function today() {
-  try {
-    return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  } catch {
-    return '';
-  }
-}
+/** The show date, fixed (the presenter's request) rather than read from the laptop clock. */
+const MISSION_DATE = 'December 9, 2026';
 
 export function drawCertificate(v: View) {
   const { ctx, w, h, now, still } = v;
@@ -197,7 +192,7 @@ export function drawCertificate(v: View) {
     ctx.stroke();
   }
   line(ctx, 'Robot Helper', lx, sy + u * 3.5, u * 3, 700, INK, colW);
-  line(ctx, today(), rx, sy - u * 3.5, u * 4, 800, NAVY, colW);
+  line(ctx, MISSION_DATE, rx, sy - u * 3.5, u * 4, 800, NAVY, colW);
   line(ctx, 'Mission Date', rx, sy + u * 3.5, u * 3, 700, INK, colW);
 
   // the seal spot
