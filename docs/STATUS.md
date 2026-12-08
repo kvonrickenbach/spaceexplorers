@@ -65,7 +65,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 18. Sun year: seasons shown for the northern hemisphere; the orbit is a plain circle so it can't suggest "closer = summer"; ages 1–9 accepted.
 19. Finale: the five-place recap moved from "at school" into the fuel cells (one per place) so the class still names every stop; the collage still ends the show.
 
-## Tests actually run (headless Chromium 1243 on Linux, offline context, file://) — 0.14.0: 31 pass, 0 fail, 3 not run (A01, B07, B08)
+## Tests actually run (headless Chromium 1243 on Linux, offline context, file://) — 0.15.0: 32 pass, 0 fail, 3 not run (A01, B07, B08)
 `node tests/e2e.mjs ".../MKA Junior K Blue Space Explorers/MKA Junior K Blue Space Explorers.html"` — run against the HTML **extracted from the release ZIP**, in place, in a path containing spaces:
 
 | ID | Result | Evidence (abridged) |
@@ -87,6 +87,7 @@ History: A/B shell + Moon (0.2.0) → MKA rename, school + rocket opening (0.3.0
 | B05 | PASS | Space after impact throws again while the crater mission is unfinished: 2 presses + 30 auto-repeats → 2 craters, still on M01. |
 | B05b | PASS | Crater mission (0.13.0): from sizes [1,2], 3 Space presses throw 3, 4, 5 (next missing size lined up automatically) → complete; key 3 + Space (+10 repeats) → one bonus crater (6), still M01; next Space → M06 photo. |
 | C14 | PASS | Robot helper (0.14.0): first Space → name step; key 2 → robot named ZIGGY; Space ×4 → stages 2 → 3 → 4 → 5 (BANANA); then ONE + launch → T01 with the name kept. Camera C04 now includes the 5.2 s pretend-sleep step (stage 3) before the finished photo (stage 4). Full route C06: 129 Space presses, ~172 s machine time. |
+| C15 | PASS | Certificate (0.15.0): Space on the collage → F03; 3 s idle → no seal; Space (+ a repeat mid-stamp) → seal stamped; 3 more Space → still F03 (end of show); R → seal off. C06 now ends on the stamped certificate (130 presses). C13/C04: telescope-motor scene is 2 steps (light bucket cut). |
 | B06 | PASS | P → photo contain/uncropped, Moon discovered; P back → craters intact. |
 | C01 | PASS | Comet parts tour: idle → nothing; Space mid-step ignored; nucleus → coma → why green → tails; tail points away from the Sun; then Space → C03 (where comets go). |
 | C02 | PASS | How a star is born (N01, now after N06): Space ×5 from N06 arrives; particles clump each step with gravity arrows, outer wisps kept, no full-screen flash at ignition; R mid-ignition cancels cleanly. |

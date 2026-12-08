@@ -1140,7 +1140,7 @@ try {
     };
     const ev = [];
     let ok = true;
-    for (const [id, name, n, next] of [['C03', 'orbit', 2, 'C02'], ['N06', 'nebulaWhat', 4, 'N01'], ['G05', 'town', 3, 'G06'], ['E00', 'mount', 3, 'E01']]) {
+    for (const [id, name, n, next] of [['C03', 'orbit', 2, 'C02'], ['N06', 'nebulaWhat', 4, 'N01'], ['G05', 'town', 3, 'G06'], ['E00', 'mount', 2, 'E01']]) {
       await goBeat(id);
       await wait(page, 3000);
       const idle = await st(page);
