@@ -192,13 +192,12 @@ function drawWelcome(v: View) {
   // robot helper beside the rocket from step 1 on
   if (st >= LIFTOFF_NAME) {
     const rp = st === LIFTOFF_NAME && fresh ? prog : 1;
-    const picked = v.c.robotPickedAt > a.stageStart && st === LIFTOFF_NAME;
     const rx = L.padX - L.rocketH * 0.42;
     const size = S * 0.26;
     const ry = L.groundY - size * 0.48;
     let text = '';
     let mood: RobotMood = 'happy';
-    if (st === LIFTOFF_NAME) text = picked ? 'Yay! My name is {name}! Thank you!' : 'Hi, Space Explorers! I’m your robot helper. What should my name be?';
+    if (st === LIFTOFF_NAME) text = 'Hi, Space Explorers! I’m {name}, your robot helper! Can you wave hello?';
     else if (st === LIFTOFF_MISSION) text = '5 things are hiding in space! Let’s find them ALL, then fly home!';
     else if (st === LIFTOFF_BANANA) {
       text = 'Three, two… BANANA?!';
@@ -209,49 +208,9 @@ function drawWelcome(v: View) {
   }
 
   if (st === LIFTOFF_NAME) {
-    // three name cards; keys 1–3 vote
-    const names = v.c.settings.robotNames ?? ['BEEP', 'ZIGGY', 'COSMO'];
-    const picked = v.c.robotPickedAt > a.stageStart;
-    title(v, 'What’s my name?', midX, h * 0.13, 'center', 1, fresh ? clamp(prog * 2) : 1);
-    const cw = S * 0.3;
-    const chh = S * 0.15;
-    const gap = cw * 1.12;
-    names.forEach((nm, i) => {
-      const x = midX + (i - 1) * gap;
-      const ap = still || !fresh ? 1 : easeOutBack(clamp(prog * 1.6 - i * 0.2));
-      if (ap <= 0) return;
-      const chosen = picked && v.c.robotPick === i;
-      const dim = picked && !chosen;
-      ctx.save();
-      ctx.translate(x, midY);
-      const pop = chosen && !still ? 1 + 0.12 * Math.max(0, 1 - (now - v.c.robotPickedAt) / 400) : 1;
-      ctx.scale(ap * pop, ap * pop);
-      ctx.globalAlpha *= dim ? 0.4 : 1;
-      ctx.fillStyle = chosen ? 'rgba(233,183,107,0.95)' : 'rgba(14,20,38,0.88)';
-      ctx.strokeStyle = chosen ? '#FFE3A6' : 'rgba(255,211,122,0.8)';
-      ctx.lineWidth = Math.max(3, S * 0.005);
-      ctx.beginPath();
-      ctx.roundRect(-cw / 2, -chh / 2, cw, chh, chh * 0.25);
-      ctx.fill();
-      ctx.stroke();
-      // number badge
-      const br = chh * 0.2;
-      ctx.fillStyle = '#FFD37A';
-      ctx.beginPath();
-      ctx.arc(-cw / 2 + br * 1.1, -chh / 2 + br * 1.1, br, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#14202E';
-      ctx.font = `900 ${Math.round(br * 1.3)}px ${FONT}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(i + 1), -cw / 2 + br * 1.1, -chh / 2 + br * 1.15);
-      ctx.fillStyle = chosen ? '#14202E' : '#F4E8D0';
-      let px = Math.round(chh * 0.36);
-      ctx.font = `900 ${px}px ${FONT}`;
-      while (ctx.measureText(nm).width > cw * 0.8 && px > 10) ctx.font = `900 ${(px -= 2)}px ${FONT}`;
-      ctx.fillText(nm, br * 0.4, chh * 0.06);
-      ctx.restore();
-    });
+    // meet the robot: its name, big, above the school
+    const ap = still || !fresh ? 1 : easeOutBack(clamp(prog * 1.4));
+    bigText(v, `Meet ${v.c.robotName}!`, midX, midY, S * 0.15, 1, '#FFD37A', ap);
   } else if (st === LIFTOFF_MISSION) {
     title(v, 'Our mission: find 5 hidden things!', midX, h * 0.13, 'center', 0.9, fresh ? clamp(prog * 2) : 1);
     drawDiscoveryMeter(v, midX, midY, {

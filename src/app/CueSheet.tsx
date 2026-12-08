@@ -10,7 +10,7 @@ const PAGE1: { heading: string; rows: Row[] }[] = [
     rows: [
       ['—', '“Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure?”'],
       ['B … B', 'Show the lens: “It catches light from far away.” Show the camera: “It takes the picture.” B again returns to the school.'],
-      ['SPACE · 1 2 3', 'Robot helper: “What should my name be?” Class votes — 1, 2 or 3 (BEEP · ZIGGY · COSMO, set on setup). SPACE: mission — find 5 hidden things!'],
+      ['SPACE · SPACE', '“Meet COSMO, our robot helper! Wave hello!” · SPACE: mission — find 5 hidden things!'],
       ['SPACE ×4 + SPACE', '“Count with me!” THREE! · TWO! · robot: “BANANA?!” (they shout “ONE!”) · ONE! · SPACE: “BLAST OFF!”'],
       ['SPACE', '“Where is the Moon? Point!” — circle glides to the Moon, chime. (Or move the circle with the trackpad.)'],
       ['SPACE', '“Make a telescope with your hands!” — zoom to the Moon. “Can you see all those circles?”'],

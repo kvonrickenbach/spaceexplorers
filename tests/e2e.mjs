@@ -1092,16 +1092,16 @@ try {
     await ctx.close();
   }
 
-  /* ---------------- C14 robot helper: class names it, mission, BANANA joke ---------------- */
+  /* ---------------- C14 robot helper COSMO: intro, mission, BANANA joke ---------------- */
   {
     const { ctx, page } = await newPage();
     await start(page);
     const w0 = await st(page);
-    await key(page, 'Space'); // robot asks for a name
+    await key(page, 'Space'); // Meet COSMO
     await wait(page, 150);
     await page.waitForFunction(() => !window.__lse.state().liftoff.busy, null, { timeout: 6000 });
     const n1 = await st(page);
-    await key(page, '2'); // class votes for name 2
+    await key(page, '2'); // number keys do nothing here (no name vote since 0.14.1)
     await wait(page, 200);
     const n2 = await st(page);
     await page.screenshot({ path: join(OUT, 'c14-robot-name.png') });
@@ -1120,8 +1120,8 @@ try {
     await key(page, 'Space'); // launch
     await page.waitForFunction(() => window.__lse.state().beat !== 'W01' && !window.__lse.state().transition, null, { timeout: 12000 });
     const moon = await st(page);
-    const ok = w0.beat === 'W01' && n1.liftoff.stage === 1 && n2.robot.name === 'ZIGGY' && n2.robot.pick === 1 && banana.liftoff.stage === 5 && moon.robot.name === 'ZIGGY' && pageErrors.length === 0;
-    record('C14', 'Robot helper: class votes a name with keys 1–3, mission screen, "3, 2, BANANA?!" joke, then lift-off; name sticks for the show', ok, `stage after first Space ${n1.liftoff.stage}; key 2 → name ${n2.robot.name} (pick ${n2.robot.pick}); stages ${stages.join(' → ')} (5 = BANANA); after launch landed on ${moon.beat} with robot name ${moon.robot.name}. Screenshots c14-robot-name.png, c14-banana.png.`);
+    const ok = w0.beat === 'W01' && n1.liftoff.stage === 1 && n1.robot.name === 'COSMO' && n2.robot.name === 'COSMO' && n2.liftoff.stage === 1 && banana.liftoff.stage === 5 && moon.robot.name === 'COSMO' && pageErrors.length === 0;
+    record('C14', 'Robot helper COSMO: "Meet COSMO!" intro, mission screen, "3, 2, BANANA?!" joke, then lift-off; name used all show', ok, `stage after first Space ${n1.liftoff.stage}; name ${n1.robot.name}; key 2 ignored (still stage ${n2.liftoff.stage}, ${n2.robot.name}); stages ${stages.join(' → ')} (5 = BANANA); after launch landed on ${moon.beat} with robot name ${moon.robot.name}. Screenshots c14-robot-name.png, c14-banana.png.`);
     await ctx.close();
   }
 

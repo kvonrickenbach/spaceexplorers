@@ -122,11 +122,8 @@ export class Controller {
   photoReturnBeat: number | null = null;
   settings: Settings = loadSettings();
   /** which of the three robot names the class picked (0 = the first, also the default) */
-  robotPick = 0;
-  robotPickedAt = -1e9;
   get robotName() {
-    const n = (this.settings.robotNames?.[this.robotPick] ?? '').trim();
-    return n || this.settings.robotNames?.[0]?.trim() || 'BEEP';
+    return this.settings.robotName?.trim() || 'COSMO';
   }
   systemReducedMotion = false;
   /** Bumped on every state change; React subscribes to it. */
@@ -410,12 +407,6 @@ export class Controller {
       return this.emit();
     }
     if (n > 5) return;
-    if (this.beat.scene === 'welcome' && this.liftoff.stage === LIFTOFF_NAME && n <= 3) {
-      this.robotPick = n - 1;
-      this.robotPickedAt = this.clock.now;
-      audio.play('discovery-chime', { rate: 1 + n * 0.08 });
-      return this.emit();
-    }
     if (this.beat.scene === 'shapes') {
       this.shapes.guess(n - 1);
       return this.emit();
@@ -523,7 +514,7 @@ export class Controller {
         complete: this.moon.complete,
       },
       liftoff: { stage: this.liftoff.stage, busy: this.liftoff.isBusy() },
-      robot: { name: this.robotName, pick: this.robotPick },
+      robot: { name: this.robotName },
       sun: { stage: this.sun.stage, busy: this.sun.isBusy() },
       comet: { stage: this.comet.stage, busy: this.comet.isBusy() },
       nebula: { stage: this.nebula.stage, busy: this.nebula.isBusy() },
