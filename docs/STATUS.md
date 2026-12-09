@@ -1,6 +1,6 @@
 # Status note
 
-**Update (0.16.0):** the comet tail game is simpler: each of the 3 rounds asks one question — “TOWARD the Sun, or AWAY?” — with two arrows (keys 1, 2). The “it came from here” trail and the tricky flying-away round are gone; the answer is always AWAY. The toward-arrow stops short of the Sun and the comet's distance scales with screen width (fits 16:9 and 4:3). The presenter script is now bullet prompts to ad-lib from (4 pages instead of 10).
+**Update (0.16.0):** the comet tail game is simpler: each of the 3 rounds asks one question — “TOWARD the Sun, or AWAY?” — with two arrows (keys 1, 2). The “it came from here” trail and the tricky flying-away round are gone; the answer is always AWAY. The toward-arrow stops short of the Sun and the comet's distance scales with screen width (fits 16:9 and 4:3). The presenter script is now short lines to say, in bullet form, to ad-lib from (5 pages instead of 10).
 
 **Update (0.15.2):** a read-aloud presenter script — docs/presenter-script.html, printed to docs/presenter-script.pdf (US Letter; `node scripts/script-pdf.mjs`) and included in the release zip. Every line in show order, with the key to press beside it, what the kids do, what the screen shows and the robot's bubbles. Checked press-by-press against the activity step counts. Two in-app presenter notes corrected while doing it: the Sun activity is Space ×8, not ×7; the comet's first scene leads to the comet loop, not the tail game; the real-Sun-photo note now leads into the ride around the Sun.
 
