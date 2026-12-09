@@ -148,7 +148,7 @@ export const BEATS: Beat[] = [
     primaryLabel: 'Filter on → count 5 sunspots → Earth (7 steps), then the Sun photo',
     notes: {
       say: '“The Sun is a star — our star! It is SO bright. Rule number one: NEVER look at the Sun. Cover your eyes!” — “Astronomers use a special Sun filter. Filter on!” (Space) — “Now it is safe on our screen. See the dark dots? Sunspots! Let’s count.” (Space ×5: “One… two… three… four… five!”) — “Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one!” (Space) — then Space for my real Sun photo.',
-      key: 'Space ×7 for the activity · Space = photo · R = filter off, start again',
+      key: 'Space ×8 for the activity (filter, 5 sunspots, cooler spots, Earth) · Space = photo · R = filter off, start again',
       response: 'Stage 0: very bright Sun with soft glare (no flashing). Filter slides over in ~1.6 s and holds. Each count: a ring and a big number pop on the next sunspot. Last step: a tiny true-scale Earth just below the biggest spot (number 1), with a magnified Earth labelled “Earth”.',
     },
   },
@@ -160,7 +160,7 @@ export const BEATS: Beat[] = [
     photoId: 'sun-hero',
     primaryLabel: 'Fly to the comet',
     notes: {
-      say: '“Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” Then: “The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!”',
+      say: '“Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?” Then: “Now let’s go for a ride around the Sun!”',
       key: 'Space = one trip around the Sun · P returns to the Sun activity',
       response: 'Full real photo holds until you press.',
     },
@@ -188,7 +188,7 @@ export const BEATS: Beat[] = [
     primaryLabel: 'Parts of a comet: nucleus → coma → why green → tails (3 steps), then where comets go',
     notes: {
       say: '“This is a comet! The middle is called the NUCLEUS — a giant dirty snowball made of ice, dust and rock. Hug yourself like a cold little snowball!” — “Let’s fly it closer to the warm Sun.” (Space) — “The Sun melts some of the ice into gas, and it makes a fuzzy head called the COMA. Make a big fuzzy head with your hands!” — “Why is it GREEN? There’s a gas in it with carbon, and sunlight makes it glow green — like a glow stick!” (Space) — “Closer still…” (Space) “It grew TAILS! A curvy dust tail, and a gas tail that always points away from the Sun. Stretch your arms out like a tail!”',
-      key: 'Space ×3 for the parts · Space = tail game · R = back to cold and far',
+      key: 'Space ×3 for the parts · Space = where comets go (the loop) · R = back to cold and far',
       response: 'Stage 0: bare icy nucleus far from the Sun, “NUCLEUS” label. Each press adds a part with a label (earlier labels stay, dimmed): the comet glides closer and a green coma blooms (1.5 s) · sparkles + “Why GREEN?” (1.2 s) · closest point, dust tail and gas tail grow (1.7 s) with two labels.',
     },
   },

@@ -1,5 +1,7 @@
 # Presenter guide — MKA Junior K Blue Space Explorers
 
+> **Want just the words?** `presenter-script.pdf` (in the release folder; source `docs/presenter-script.html`) is the same show as a read-aloud script: every line in order with the key beside it.
+
 Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
 
