@@ -1264,6 +1264,57 @@ try {
     await ctx.close();
   }
 
+  /* ---------------- C16 phone / tablet touch control ---------------- */
+  {
+    const { ctx, page } = await newPage({ width: 844, height: 390 }, { hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+    await page.locator('[data-testid=start]').tap();
+    await page.waitForFunction(() => window.__lse.state().phase === 'show');
+    await wait(page, 300);
+    const W = 844, H = 390;
+    const cdp = await ctx.newCDPSession(page);
+    const swipe = async (x0, x1) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: H / 2 }] });
+      for (let i = 1; i <= 5; i++) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + ((x1 - x0) * i) / 5, y: H / 2 }] });
+        await wait(page, 16);
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    const settled = (b) => page.waitForFunction((b) => window.__lse.state().beat === b && !window.__lse.state().transition, b, { timeout: 8000 });
+    const s0 = await st(page);
+    await page.touchscreen.tap(W / 2, H * 0.4);
+    await wait(page, 400);
+    const s1 = await st(page);
+    await swipe(W * 0.8, W * 0.2); // next
+    await settled('T01');
+    const s2 = await st(page);
+    await swipe(W * 0.2, W * 0.8); // back
+    await settled('W01');
+    const s3 = await st(page);
+    await page.touchscreen.tap(W / 2, H * 0.95); // bottom edge → button bar
+    await wait(page, 400);
+    const bar = await page.locator('.control-bar.visible').count();
+    await page.locator('.control-bar button', { hasText: 'Missions' }).tap();
+    await wait(page, 300);
+    await page.locator('.menu-card').nth(1).tap();
+    await page.waitForFunction(() => window.__lse.state().beat.startsWith('M') && !window.__lse.state().transition, null, { timeout: 8000 });
+    for (let i = 0; i < 8 && (await st(page)).beat !== 'M01'; i++) {
+      await swipe(W * 0.8, W * 0.2);
+      await wait(page, 300);
+      await page.waitForFunction(() => !window.__lse.state().transition, null, { timeout: 8000 });
+    }
+    const S = Math.min(W, H), slot = S * 0.098, x0 = Math.max(W * 0.06, S * 0.08) + slot * 0.5;
+    await page.touchscreen.tap(x0 + 4 * slot * 1.08, H * 0.84); // biggest rock
+    await wait(page, 300);
+    const m1 = await st(page);
+    await page.touchscreen.tap(W / 2, H * 0.4); // throw it
+    await wait(page, 2500);
+    const m2 = await st(page);
+    const ok = s0.liftoff.stage === 0 && s1.liftoff.stage === 1 && s2.beat === 'T01' && s3.beat === 'W01' && bar === 1 && m1.beat === 'M01' && m1.moon.selected === 5 && m2.moon.made.includes(5) && pageErrors.length === 0;
+    record('C16', 'Phone/tablet touch: tap = Space, swipe left/right = Next/Back, bottom-edge tap shows the button bar, tapping a Moon rock picks it', ok, `844×390 touch: tap → countdown stage ${s0.liftoff.stage}→${s1.liftoff.stage}; swipe left → ${s2.beat}; swipe right → ${s3.beat}; bottom tap → bar visible=${bar === 1}; Missions → Moon → ${m1.beat}; rock tap → selected ${m1.moon.selected}; tap → craters made ${JSON.stringify(m2.moon.made)}.`);
+    await ctx.close();
+  }
+
   /* ---------------- C06 full route, sound on and off ---------------- */
   {
     const runRoute = async (soundOff) => {

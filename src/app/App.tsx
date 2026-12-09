@@ -11,7 +11,21 @@ import { controller as c } from './controller';
 import { ROCK_NAMES, ROCK_SIZES } from '../chapters/activities';
 import { CueSheet } from './CueSheet';
 import { installKeyboard } from './keyboard';
+import { installTouch, SHOW_BAR_EVENT } from './touch';
 import type { ChapterId } from '../content/content';
+
+function isTouchDevice() {
+  return typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
+}
+
+/** Phones/tablets: fill the screen and hold landscape where the browser allows it (Android; iPhone Safari ignores both). */
+function goFullscreenLandscape() {
+  const el = document.documentElement;
+  if (document.fullscreenElement || !el.requestFullscreen) return;
+  el.requestFullscreen()
+    .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })?.lock?.('landscape'))
+    .catch(() => {});
+}
 
 function useController() {
   useSyncExternalStore(c.subscribe, c.getVersion);
@@ -57,6 +71,7 @@ function Collage() {
 export function App() {
   useController();
   useEffect(() => installKeyboard(), []);
+  useEffect(() => installTouch(), []);
   const beat = c.beat;
   const inShow = c.phase === 'show';
   const photoVisible = inShow && (beat.scene === 'photo' || beat.scene === 'zoom') && beat.photoId;
@@ -164,10 +179,18 @@ function PresenterChrome() {
         hideTimer.current = window.setTimeout(() => setBarVisible(false), 2500);
       }
     };
+    // Touch: a tap on the bottom edge (see touch.ts) shows the bar for a while.
+    const onShowBar = () => {
+      setBarVisible(true);
+      clearTimeout(hideTimer.current);
+      hideTimer.current = window.setTimeout(() => setBarVisible(false), 6000);
+    };
     window.addEventListener('pointermove', onMove);
+    window.addEventListener(SHOW_BAR_EVENT, onShowBar);
     document.body.classList.add('cursor-idle');
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener(SHOW_BAR_EVENT, onShowBar);
       document.body.classList.remove('cursor-idle');
       clearTimeout(hideTimer.current);
       clearTimeout(cursorTimer.current);
@@ -191,8 +214,9 @@ function PresenterChrome() {
   return (
     <div
       className={`control-bar ${barVisible && !c.blackout ? 'visible' : ''}`}
-      onPointerEnter={keepOpen}
-      onPointerLeave={scheduleHide}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && keepOpen()}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && scheduleHide()}
+      onPointerDown={(e) => e.pointerType !== 'mouse' && window.dispatchEvent(new Event(SHOW_BAR_EVENT))}
       data-testid="control-bar"
     >
       <button onClick={act(() => c.prev())} title="Back (Left)">◀ Back</button>
@@ -424,12 +448,19 @@ function SetupScreen() {
         <header>
           <h1>MKA Junior K Blue Space Explorers</h1>
           <p className="sub">Presenter setup — do this before the projector is showing the class.</p>
-          <button className="start" data-testid="start" onClick={() => void c.startShow()} autoFocus>
+          <button className="start" data-testid="start" onClick={() => {
+              void c.startShow();
+              if (isTouchDevice()) goFullscreenLandscape();
+            }} autoFocus>
             Start the show ▶
           </button>
           <p className="sub small">
             Start unlocks sound. Then press <kbd>F</kbd> for fullscreen and <kbd>Space</kbd> on your cue. The control bar appears
             only if you move the pointer to the bottom edge.
+          </p>
+          <p className="sub small" data-testid="touch-hint">
+            <b>On a phone or tablet:</b> turn it sideways. <b>Tap</b> the picture for the next step, <b>swipe</b> left or right
+            to skip forward or back, and <b>tap the bottom edge</b> for the buttons (game choices, Missions, Reset).
           </p>
           {!report.productionReady && (
             <p className="warn-banner" data-testid="not-ready">

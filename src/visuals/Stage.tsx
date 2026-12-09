@@ -62,6 +62,7 @@ export function Stage() {
       }
     };
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return; // touch and pen: see app/touch.ts
       if (c.phase !== 'show' || c.blackout || c.overlay || c.transition) return;
       if (c.beat.scene === 'moon') {
         const s = hitSelector(cssW, cssH, e.clientX, e.clientY);

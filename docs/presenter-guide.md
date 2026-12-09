@@ -20,6 +20,14 @@ Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Prin
 
 Nothing ever moves on by itself: every step waits for your key, however long the class takes.
 
+## Running it from a phone or tablet
+No keyboard needed. Turn the device sideways, then tap **Start the show**.
+- **Tap** the picture = Space (the next step).
+- **Swipe** left = Next, swipe right = Back (same as the arrow keys).
+- **Tap the very bottom edge** = the button bar (robot names, guesses, tail arrows, Missions, Reset, Sound). It hides itself after a few seconds.
+- Moon game: tap a rock to pick it, then tap the picture to throw. Camera game: tap the dark sky.
+- iPhone: Safari can't go true full screen for a web page. For a cleaner screen, use Share → **Add to Home Screen** and open it from there. Turn the ring/silent switch off, or there's no sound.
+
 ## Running order (keys on the left, say on the right)
 
 ### 0–5 min · School, rocket, telescope

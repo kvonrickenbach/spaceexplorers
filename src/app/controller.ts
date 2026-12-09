@@ -333,10 +333,15 @@ export class Controller {
   }
 
   /** E01: a tap on the sky points the camera there (first step only). */
-  pickSky(fx: number, fy: number) {
-    if (this.transition || this.beat.scene !== 'camera') return;
+  /** Returns true when the tap was used by the camera game. */
+  pickSky(fx: number, fy: number): boolean {
+    if (this.transition || this.beat.scene !== 'camera') return false;
     this.actionCount++;
-    if (this.camera.pick(fx, fy)) this.emit();
+    if (this.camera.pick(fx, fy)) {
+      this.emit();
+      return true;
+    }
+    return false;
   }
 
   /** Space: the current beat's primary action, otherwise advance. */
