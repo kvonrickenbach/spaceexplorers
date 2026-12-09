@@ -86,7 +86,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     heading: 'Back to school',
     rows: [
       ['SPACE ×5', 'Fuel the rocket: Moon STOMP! · Sun RUB HANDS! · Comet WHOOSH! · Cloud TWINKLE! · Galaxy STIR!'],
-      ['SPACE ×6', 'Countdown: 5… 4… 3… 2… 1… BLAST OFF! Lands at school: “Welcome home!” SPACE: photo collage — “Which was your favorite?”'],
+      ['SPACE ×6', 'Countdown: 5… 4… 3… 2… 1… BLAST OFF! Lands at school: “Welcome home!” SPACE: all 10 pictures — “Which one is your favorite?”'],
       ['SPACE ×2', 'OFFICIAL Space Explorer certificate (class name, 5 pictures, robot’s signature, Dec 9, 2026) · “3, 2, 1… STAMP!” — gold seal. “Congratulations!” Holds.'],
     ],
   },

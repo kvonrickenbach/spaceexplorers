@@ -906,7 +906,7 @@ export const srcOf = (p: ResolvedPhoto | undefined) => (p ? p.src ?? placeholder
 
 export function drawCollageBackdrop(v: View) {
   background(v);
-  title(v, 'Official Space Explorers!', v.w * 0.5, v.h * 0.09, 'center', 0.95, 1);
+  title(v, 'Which one is your favorite?', v.w * 0.5, v.h * 0.09, 'center', 0.95, 1);
 }
 
 /** Card: a twirling ribbon toy. Still, its soft ribbons hang down; spinning, they swirl into a spiral. */

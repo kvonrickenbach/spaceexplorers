@@ -1235,6 +1235,10 @@ try {
     await key(page, 'ArrowRight');
     await page.waitForFunction(() => window.__lse.state().beat === 'F02' && !window.__lse.state().transition, null, { timeout: 8000 });
     await wait(page, 300);
+    const collage = await page.evaluate(() => ({
+      n: document.querySelectorAll('[data-testid=collage] figure').length,
+      names: [...document.querySelectorAll('[data-testid=collage] .collage-name')].map((e) => e.textContent),
+    }));
     await key(page, 'Space'); // collage → certificate
     await page.waitForFunction(() => window.__lse.state().beat === 'F03' && !window.__lse.state().transition, null, { timeout: 8000 });
     await wait(page, 3000);
@@ -1255,8 +1259,8 @@ try {
     await key(page, 'r');
     await wait(page, 200);
     const rr = await st(page);
-    const ok = c0.beat === 'F03' && c0.certificate.stage === 0 && c1.certificate.stage === 1 && hold.beat === 'F03' && hold.certificate.stage === 1 && rr.certificate.stage === 0 && pageErrors.length === 0;
-    record('C15', 'Official Space Explorer certificate after the collage: waits for Space to stamp the gold seal, then holds; R removes the seal', ok, `collage Space → ${c0.beat}; 3 s idle → stage ${c0.certificate.stage} (no seal); Space (+ a mid-stamp repeat) → stage ${c1.certificate.stage}; 3 more Space → still ${hold.beat} stage ${hold.certificate.stage} (end of show); R → stage ${rr.certificate.stage}. Screenshots c15-certificate*.png.`);
+    const ok = collage.n === 10 && collage.names.includes('Horsehead Nebula') && c0.beat === 'F03' && c0.certificate.stage === 0 && c1.certificate.stage === 1 && hold.beat === 'F03' && hold.certificate.stage === 1 && rr.certificate.stage === 0 && pageErrors.length === 0;
+    record('C15', 'Ten-photo favorite wall, then the Official Space Explorer certificate: waits for Space to stamp the gold seal, then holds; R removes the seal', ok, `collage: ${collage.n} photos (${collage.names.join(', ')}); Space → ${c0.beat}; 3 s idle → stage ${c0.certificate.stage} (no seal); Space (+ a mid-stamp repeat) → stage ${c1.certificate.stage}; 3 more Space → still ${hold.beat} stage ${hold.certificate.stage} (end of show); R → stage ${rr.certificate.stage}. Screenshots c15-certificate*.png.`);
     await ctx.close();
   }
 

@@ -18,18 +18,34 @@ function useController() {
   return c;
 }
 
-/** Finale: the five hero photos together, each uncropped (object-fit: contain). */
+/** Finale: every big photo from the show together (the five chapter heroes plus the
+ *  nebula-game pictures and the finished Orion photo), each uncropped, with a name tag,
+ *  under the question "Which one is your favorite?". */
+const COLLAGE: { id: string | ChapterId; name: string }[] = [
+  { id: 'moon', name: 'Moon' },
+  { id: 'sun', name: 'Sun' },
+  { id: 'comet', name: 'Comet' },
+  { id: 'galaxy', name: 'Andromeda Galaxy' },
+  { id: 'exposure-final', name: 'Orion Nebula' },
+  { id: 'nebula', name: 'Rosette Nebula' },
+  { id: 'game-horsehead', name: 'Horsehead Nebula' },
+  { id: 'game-jellyfish', name: 'Jellyfish Nebula' },
+  { id: 'game-eagle', name: 'Eagle Nebula' },
+  { id: 'game-christmas-tree', name: 'Christmas Tree' },
+];
+const HERO_IDS: string[] = ['moon', 'sun', 'comet', 'nebula', 'galaxy'];
+
 function Collage() {
-  const ids: ChapterId[] = ['moon', 'sun', 'comet', 'nebula', 'galaxy'];
   return (
     <div className="collage fade-in" data-testid="collage">
-      {ids.map((ch) => {
-        const p = heroFor(ch);
+      {COLLAGE.map(({ id, name }) => {
+        const p = HERO_IDS.includes(id) ? heroFor(id as ChapterId) : photoById(id);
         if (!p) return null;
         const src = p.src ?? placeholderFor(p);
         return (
-          <figure key={ch} className={p.src ? 'real' : 'placeholder'}>
+          <figure key={id} className={p.src ? 'real' : 'placeholder'}>
             <img src={src} alt={p.alt ?? p.title ?? ''} draggable={false} />
+            <span className="collage-name">{name}</span>
             {!p.src && <figcaption>Placeholder</figcaption>}
           </figure>
         );

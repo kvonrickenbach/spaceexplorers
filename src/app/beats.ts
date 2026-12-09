@@ -398,10 +398,10 @@ export const BEATS: Beat[] = [
     chapter: 'finale',
     scene: 'collage',
     music: true,
-    title: 'Official Space Explorers!',
+    title: 'Which one is your favorite?',
     primaryLabel: 'Space = the official certificate',
     notes: {
-      say: '“Which was your favorite?” Ask two questions. Then: “You did SO well — you’ve earned something special!” (Space)',
+      say: 'All ten pictures, each with its name. “Which one is your favorite?” Take a few answers — point at each picture as it’s named. Then: “You did SO well — you’ve earned something special!” (Space)',
       key: 'Space = certificate',
       response: 'All five real photos together, uncropped.',
     },
