@@ -197,6 +197,13 @@ function PresenterChrome() {
     };
   }, []);
 
+  // A new screen starts with the bar out of the way (it can cover the Moon rocks on a phone).
+  const beatId = c.beat.id;
+  useEffect(() => {
+    clearTimeout(hideTimer.current);
+    setBarVisible(false);
+  }, [beatId]);
+
   const keepOpen = () => {
     clearTimeout(hideTimer.current);
     setBarVisible(true);
