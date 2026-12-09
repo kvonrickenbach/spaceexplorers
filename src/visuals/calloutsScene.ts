@@ -28,9 +28,10 @@ function img(p: ResolvedPhoto): HTMLImageElement {
 
 type Box = { x: number; y: number; w: number; h: number };
 
-export function calloutPhotoBox(w: number, h: number, aspect: number): Box {
+export function calloutPhotoBox(w: number, h: number, aspect: number, labelRoom = 0): Box {
   const maxH = h * 0.9;
-  const maxW = w * 0.62;
+  // labelRoom: keep at least this much (× short edge) free on each side for the labels
+  const maxW = labelRoom ? Math.min(w * 0.62, w - 2 * labelRoom * Math.min(w, h)) : w * 0.62;
   let bw = maxW;
   let bh = bw / aspect;
   if (bh > maxH) {
@@ -351,10 +352,16 @@ export function drawCalloutsScene(v: View) {
   const photo = photoById(set.photoId);
   if (!photo) return;
   const im = img(photo);
-  const aspect = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1;
-  const box = calloutPhotoBox(w, h, aspect);
+  const [cy0, cy1] = set.cropY ?? [0, 1];
+  const ch = cy1 - cy0;
+  const aspect = im.naturalWidth && im.naturalHeight ? im.naturalWidth / (im.naturalHeight * ch) : 1;
+  const box = calloutPhotoBox(w, h, aspect, set.cropY ? 0.34 : 0);
+  // the whole photo's box (extends past the screen box when cropped): markers and labels use it
+  const full: Box = { x: box.x, y: box.y - (cy0 / ch) * box.h, w: box.w, h: box.h / ch };
   const a = v.c.callouts;
-  if (im.complete && im.naturalWidth) ctx.drawImage(im, box.x, box.y, box.w, box.h);
+  if (im.complete && im.naturalWidth) {
+    ctx.drawImage(im, 0, cy0 * im.naturalHeight, im.naturalWidth, ch * im.naturalHeight, box.x, box.y, box.w, box.h);
+  }
   // the photo dims a little once we start pointing at things, so the gold reads
   const dimPhoto = a.stage > 0 ? 0.18 * (a.stage === 1 && a.prevStage === 0 ? a.progress() : 1) : 0;
   if (dimPhoto > 0) {
@@ -365,11 +372,11 @@ export function drawCalloutsScene(v: View) {
   for (let i = 0; i < stage; i++) {
     const step = set.steps[i];
     const p = i === stage - 1 ? a.progress() : 1;
-    for (const m of step.markers) drawMarker(v, m, box, p);
+    for (const m of step.markers) drawMarker(v, m, full, p);
   }
   for (let i = 0; i < stage; i++) {
     const p = i === stage - 1 ? a.progress() : 1;
-    drawLabel(v, set.steps[i], box, p, i === stage - 1 ? 1 : 0.7);
+    drawLabel(v, set.steps[i], full, p, i === stage - 1 ? 1 : 0.7);
   }
   if (stage === 0) {
     smallLabel(v, set.heading, box.x - S * 0.03, box.y + S * 0.04, 'right');

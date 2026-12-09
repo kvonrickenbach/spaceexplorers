@@ -33,6 +33,9 @@ export interface CalloutStep {
 export interface CalloutSet {
   photoId: string;
   heading: string;
+  /** Show only this band of the photo's height (fractions, top..bottom), to zoom in.
+   *  Marker and label coordinates stay in whole-photo fractions. */
+  cropY?: [number, number];
   steps: CalloutStep[];
 }
 
@@ -174,12 +177,14 @@ export const CALLOUTS: Record<CalloutSetId, CalloutSet> = {
   andromeda: {
     photoId: 'galaxy-hero',
     heading: 'Inside a galaxy',
+    // the portrait photo has lots of empty sky above and below: zoom on the galaxy
+    cropY: [0.19, 0.81],
     steps: [
       {
         markers: [{ kind: 'blackhole', x: 0.5, y: 0.487, r: 0.03 }],
         label: 'A giant black hole hides in the middle (too dark to see!)',
         lx: 1.2,
-        ly: 0.3,
+        ly: 0.33,
       },
       {
         markers: [
@@ -188,7 +193,7 @@ export const CALLOUTS: Record<CalloutSetId, CalloutSet> = {
         ],
         label: 'Blue arms: baby stars and nebulae',
         lx: -0.22,
-        ly: 0.62,
+        ly: 0.57,
         to: [0.08, 0.45],
       },
       {
@@ -216,16 +221,17 @@ export const CALLOUTS: Record<CalloutSetId, CalloutSet> = {
         ],
         label: 'Two little galaxies, its neighbors',
         lx: -0.22,
-        ly: 0.82,
+        ly: 0.76,
       },
       {
         markers: [
-          { kind: 'ring', x: 0.877, y: 0.092, r: 0.025 },
-          { kind: 'ring', x: 0.375, y: 0.268, r: 0.02 },
+          // both inside the cropped view (the old top-right star at y 0.09 is cropped off)
+          { kind: 'ring', x: 0.523, y: 0.224, r: 0.02 },
+          { kind: 'ring', x: 0.379, y: 0.269, r: 0.02 },
         ],
         label: 'These stars are in OUR galaxy, much closer',
         lx: -0.22,
-        ly: 0.14,
+        ly: 0.25,
       },
     ],
   },
