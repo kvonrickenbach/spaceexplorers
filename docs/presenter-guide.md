@@ -1,6 +1,6 @@
 # Presenter guide — MKA Junior K Blue Space Explorers
 
-> **Want just the words?** `presenter-script.pdf` (in the release folder; source `docs/presenter-script.html`) is the same show as a read-aloud script: every line in order with the key beside it.
+> **Want just the words?** `presenter-script.pdf` (in the release folder; source `docs/presenter-script.html`) is the same show as bullet prompts to ad-lib from, in order, with the key beside each.
 
 Matches build 0.7.1 (complete route with the Sun and the cloud-names game). Printable two-page version: `docs/presenter-cue-sheet.pdf`
 (also printable from the app's setup screen → *Print cue sheet*).
@@ -91,13 +91,13 @@ R starts the Sun again with the filter off. If `sun.jpg` is supplied, the Sun in
 | Space | “How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a grandparent! Comet ZTF, the one in my photo, takes about 50,000 years!” | Three labels: Earth, Halley’s Comet, Comet ZTF. |
 | Space | “Let’s play a game!” | Into the tail game. R starts the loop again. |
 
-### Comet · Which way does the tail point? (3 rounds)
+### Comet · Which way does the tail point? (3 rounds, simplified)
 | Key | Say / do | Screen |
 |---|---|---|
-| — | “The comet is here. Which way will its tail point? Arrow 1, 2 or 3? Point!” | Sun in the middle, a comet with faded copies showing where it came from, three numbered arrows. |
-| 1 / 2 / 3 | Press the number a child chose. | Wrong: the arrow wiggles, “Try again!”, it dims. Right: the tail grows along it and it turns gold. |
+| — | “Let’s play a game! Does the comet’s tail point TOWARD the Sun, or AWAY from the Sun? Point!” | Sun, a comet, two numbered arrows: one toward the Sun, one away. Heading “TOWARD the Sun, or AWAY?”. |
+| 1 / 2 | Press the number a child chose. | Wrong: the arrow wiggles, “Try again!”, it dims. Right: the tail grows along it and it turns gold. |
 | Space | (instead of a number) Show the answer: “AWAY from the Sun!” | The tail grows away from the Sun (~1.7 s). |
-| Space | “Here’s another comet!” | Next round. Round 3 is the tricky one: the comet is flying AWAY from the Sun — “Most people think the tail goes behind… but it points away from the Sun, so now it’s out in front!” |
+| Space | “Here’s another comet!” | Next round — same question, the comet somewhere else round the Sun. The answer is always AWAY. |
 | Space | After round 3: “Here’s a real comet I photographed!” | Comet photo. R restarts at round 1. |
 
 ### Comet photo · labels

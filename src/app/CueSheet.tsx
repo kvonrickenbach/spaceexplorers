@@ -48,7 +48,7 @@ const PAGE2: { heading: string; rows: Row[] }[] = [
     rows: [
       ['— · SPACE ×2', '“NUCLEUS: a giant dirty snowball — hug yourself!” · closer: “the COMA, a fuzzy head” · “Why GREEN? A carbon gas glows in sunlight, like a glow stick!” · “It grew TAILS — they point AWAY from the Sun!”'],
       ['SPACE ×3', 'Where does a comet go? AROUND the Sun in a long loop · slow + frozen far away, ZOOM + tails near the Sun · one trip: Earth 1 year · Halley 76 years · ZTF ~50,000 years.'],
-      ['1 2 3 / SPACE', 'Tail game ×3: “Which way will the tail point?” Press a child’s arrow (wrong: “Try again!”) or SPACE shows. SPACE: next comet. Round 3: flying away — the tail is out in front!'],
+      ['1 2 / SPACE', 'Tail game ×3: “TOWARD the Sun, or AWAY?” Press a child’s arrow (wrong: “Try again!”) or SPACE shows. Always AWAY. SPACE: next comet.'],
       ['SPACE ×4', 'My comet photo (Comet ZTF): green head = coma · very faint tail · dots are far stars · “Next: a big cloud in space.”'],
     ],
   },

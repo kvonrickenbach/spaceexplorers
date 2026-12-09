@@ -210,11 +210,11 @@ export const BEATS: Beat[] = [
     scene: 'tails',
     music: true,
     title: 'Where does the tail go?',
-    primaryLabel: '3 rounds: arrows 1 2 3 → tail grows; then the comet photo',
+    primaryLabel: '3 rounds: arrow 1 or 2 (toward or away from the Sun) → tail grows; then the comet photo',
     notes: {
-      say: '“Let’s play a game! The comet is here. Which way will its tail point? Arrow 1, 2 or 3? Point!” (press a child’s number, or Space to show) — “AWAY from the Sun!” (Space: next comet). Round 3 is tricky — the comet is flying AWAY from the Sun: “Most people think the tail goes behind… but it points AWAY from the Sun, so now it’s out in front!”',
-      key: '1 2 3 = a guess (wrong: the arrow wiggles, “Try again!”, dims) · Space = show the answer / next comet · R = first comet again · → = skip to the photo',
-      response: 'Each round: Sun in the middle, the comet with a dotted trail showing where it came from, three coloured numbered arrows. Right guess or Space: the right arrow glows gold and the tail grows straight away from the Sun (1.7 s), “AWAY from the Sun!”. Wrong guess: the arrow shakes, “Try again!”, then dims (1.3 s; keys wait).',
+      say: '“Let’s play a game! Does the comet’s tail point TOWARD the Sun, or AWAY from the Sun? Point!” (press a child’s number, or Space to show) — “AWAY from the Sun!” (Space: next comet). Same question three times, comet in a different place each time — the answer is always AWAY.',
+      key: '1 2 = a guess (wrong: the arrow wiggles, “Try again!”, dims) · Space = show the answer / next comet · R = first comet again · → = skip to the photo',
+      response: 'Each round: Sun in the middle, the comet, two numbered arrows — one toward the Sun, one away. Heading “TOWARD the Sun, or AWAY?”. Right guess or Space: the right arrow glows gold and the tail grows straight away from the Sun (1.7 s), “AWAY from the Sun!”. Wrong guess: the arrow shakes, “Try again!”, then dims (1.3 s; keys wait).',
     },
   },
   {

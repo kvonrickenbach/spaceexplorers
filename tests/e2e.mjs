@@ -1061,13 +1061,13 @@ try {
     await wait(page, 5000); // nothing moves on by itself
     const t0 = await st(page);
     let ok = t0.beat === 'C02' && t0.tails.round === 0 && t0.tails.phase === 0 && t0.tails.count === 3;
-    // round 1: arrow 1 is wrong ("Try again!"), arrow 3 is right
+    // round 1: arrow 1 is wrong ("Try again!"), arrow 2 (away from the Sun) is right
     await key(page, '1');
     await wait(page, 300);
     await page.screenshot({ path: join(OUT, 'c12-tails-try-again.png') });
     await page.waitForFunction(() => !window.__lse.state().tails.busy, null, { timeout: 5000 });
     const w1 = await st(page);
-    await key(page, '3');
+    await key(page, '2');
     await page.waitForFunction(() => !window.__lse.state().tails.busy, null, { timeout: 5000 });
     const r1 = await st(page);
     await page.screenshot({ path: join(OUT, 'c12-tails-reveal.png') });
@@ -1088,7 +1088,7 @@ try {
     }
     const out = await st(page);
     ok &&= presses === 6 && out.beat === 'C04';
-    record('C12', 'Comet tail game: 3 rounds; a wrong arrow says "Try again!", the right one grows the tail AWAY from the Sun; R restarts; Space plays it through', ok, `arrived ${t0.beat}, 5 s idle → round ${t0.tails.round + 1} phase ${t0.tails.phase}; key 1 → wrong (${w1.tails.wrong.length} dimmed); key 3 → reveal (guessed=${r1.tails.guessed}); R → round ${rr.tails.round + 1}; Space alone: ${presses} presses (reveal + next × 3) → ${out.beat}.`);
+    record('C12', 'Comet tail game (simplified 0.16.0): 3 rounds, 2 arrows each (toward or away from the Sun); a wrong arrow says "Try again!", the right one grows the tail AWAY from the Sun; R restarts; Space plays it through', ok, `arrived ${t0.beat}, 5 s idle → round ${t0.tails.round + 1} phase ${t0.tails.phase}; key 1 → wrong (${w1.tails.wrong.length} dimmed); key 2 → reveal (guessed=${r1.tails.guessed}); R → round ${rr.tails.round + 1}; Space alone: ${presses} presses (reveal + next × 3) → ${out.beat}.`);
     await ctx.close();
   }
 

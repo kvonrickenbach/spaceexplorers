@@ -206,7 +206,7 @@ function PresenterChrome() {
         ))}
       {c.beat.scene === 'tails' &&
         c.tails.phase === 0 &&
-        [1, 2, 3].map((n) => (
+        c.tails.item().choices.map((_, i) => i + 1).map((n) => (
           <button key={n} onClick={act(() => c.select(n as 1 | 2 | 3))} title={`Arrow ${n}`}>
             Arrow {n}
           </button>

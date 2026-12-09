@@ -5,7 +5,8 @@ const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 /**
  * Which way does the tail point? Each round puts the comet somewhere round the Sun
- * with three numbered arrows. 1/2/3 = a child's guess (wrong: that arrow shakes and
+ * with two numbered arrows: one TOWARD the Sun, one AWAY (simplified in 0.16.0 — no
+ * travel trail, no trick round; the answer is always "away from the Sun"). 1/2/3 = a child's guess (wrong: that arrow shakes and
  * dims, "Try again!"), Space or the right number = the tail grows (always away from
  * the Sun). Angles are screen angles (0 = right, +π/2 = down).
  */
@@ -16,7 +17,7 @@ export interface TailRound {
   dist: number;
   /** direction the comet is travelling */
   moving: number;
-  /** the three arrow directions, in card order 1, 2, 3 */
+  /** the arrow directions, in number order 1, 2 */
   choices: number[];
   answer: number;
 }
@@ -25,12 +26,12 @@ const away = (at: number) => at;
 const toward = (at: number) => at + Math.PI;
 
 export const TAIL_ROUNDS: TailRound[] = [
-  // left of the Sun, travelling down the screen ("behind it" = up)
-  { at: Math.PI, dist: 0.5, moving: Math.PI / 2, choices: [toward(Math.PI), -Math.PI / 2, away(Math.PI)], answer: 2 },
-  // upper right of the Sun, travelling round ("behind it" = down-right)
-  { at: -Math.PI / 6, dist: 0.4, moving: (-2 * Math.PI) / 3, choices: [away(-Math.PI / 6), toward(-Math.PI / 6), Math.PI / 3], answer: 0 },
-  // heading AWAY from the Sun: "behind it" points back the way it came, but the tail goes out in front
-  { at: Math.PI * 0.9, dist: 0.5, moving: Math.PI * 0.9 - 0.4, choices: [Math.PI * 0.9 + Math.PI / 2, away(Math.PI * 0.9), Math.PI * 0.9 - 0.4 + Math.PI], answer: 1 },
+  // left of the Sun
+  { at: Math.PI, dist: 0.4, moving: Math.PI / 2, choices: [toward(Math.PI), away(Math.PI)], answer: 1 },
+  // right of the Sun, a little low (clear of the heading)
+  { at: Math.PI * 0.15, dist: 0.4, moving: Math.PI * 0.15 - Math.PI / 2, choices: [away(Math.PI * 0.15), toward(Math.PI * 0.15)], answer: 0 },
+  // lower left of the Sun
+  { at: Math.PI * 0.8, dist: 0.45, moving: Math.PI * 0.8 - Math.PI / 2, choices: [toward(Math.PI * 0.8), away(Math.PI * 0.8)], answer: 1 },
 ];
 
 export const TAIL_REVEAL_MS = 1700;
@@ -115,7 +116,7 @@ export class TailGameActivity {
   }
 
   guess(idx: number) {
-    if (this.phase !== 0 || this.isBusy() || idx < 0 || idx > 2 || this.wrong.has(idx)) return;
+    if (this.phase !== 0 || this.isBusy() || idx < 0 || idx >= this.item().choices.length || this.wrong.has(idx)) return;
     if (idx === this.item().answer) {
       this.reveal(true);
       return;

@@ -2,456 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Space Explorers — Presenter Script</title>
+<title>Space Explorers — Presenter Script (bullets)</title>
 <style>
-  @page { size: Letter; margin: 0.55in 0.6in; }
+  @page { size: Letter; margin: 0.5in 0.55in; }
   * { box-sizing: border-box; }
-  body { font-family: "Nunito", "Avenir Next", "Segoe UI", Arial, sans-serif; color: #1c2230; font-size: 13.5pt; line-height: 1.38; margin: 0; }
-  h1 { font-size: 24pt; margin: 0 0 2pt; color: #1E3A6E; }
-  .sub { color: #555; font-size: 11pt; margin: 0 0 10pt; }
-  .how { border: 1.5pt solid #C8922E; border-radius: 8pt; padding: 7pt 10pt; font-size: 10.5pt; margin-bottom: 12pt; background: #fffaf0; }
-  .how b { color: #1E3A6E; }
-  h2 { font-size: 15pt; color: #fff; background: #1E3A6E; padding: 4pt 9pt; border-radius: 6pt; margin: 14pt 0 6pt; break-after: avoid; }
-  .cue { display: grid; grid-template-columns: 1.05in 1fr; gap: 0 10pt; padding: 5pt 0; border-bottom: 0.6pt solid #e3dccb; break-inside: avoid; }
-  .k { align-self: start; font-weight: 900; font-size: 10pt; text-align: center; background: #FFE3A6; border: 1pt solid #C8922E; border-radius: 5pt; padding: 2pt 3pt; margin-top: 2pt; }
-  .k.none { background: #f1f1f1; border-color: #bbb; color: #666; }
-  .say { font-weight: 700; }
-  .say + .say { margin-top: 3pt; }
-  .kids { font-style: italic; color: #2e6b3a; font-size: 11.5pt; margin-top: 2pt; }
-  .kids::before { content: "Kids: "; font-weight: 800; font-style: normal; }
-  .screen { color: #6a6a6a; font-size: 10.5pt; margin-top: 2pt; }
-  .screen::before { content: "Screen: "; font-weight: 800; }
-  .robot { color: #2a5d9e; font-size: 11.5pt; margin-top: 2pt; }
-  .robot::before { content: "🤖 Robot bubble: "; font-weight: 800; }
-  .tip { color: #8a5a00; font-size: 10.5pt; margin-top: 2pt; }
-  .tip::before { content: "Tip: "; font-weight: 800; }
-  .fly { background: #f4f7fc; }
+  body { font-family: "Nunito", "Avenir Next", "Segoe UI", Arial, sans-serif; color: #1c2230; font-size: 12.5pt; line-height: 1.32; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 2pt; color: #1E3A6E; }
+  .sub { color: #555; font-size: 10pt; margin: 0 0 8pt; }
+  .how { border: 1.2pt solid #C8922E; border-radius: 7pt; padding: 5pt 9pt; font-size: 9.5pt; margin-bottom: 8pt; background: #fffaf0; }
+  h2 { font-size: 13pt; color: #fff; background: #1E3A6E; padding: 3pt 8pt; border-radius: 5pt; margin: 10pt 0 4pt; break-after: avoid; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 0.95in 1fr; gap: 0 8pt; padding: 2.5pt 0; border-bottom: 0.5pt solid #ece6d8; break-inside: avoid; }
+  .k { align-self: start; font-weight: 900; font-size: 8.5pt; text-align: center; background: #FFE3A6; border: 1pt solid #C8922E; border-radius: 4pt; padding: 1pt 2pt; margin-top: 2pt; }
+  .k.none { background: #f1f1f1; border-color: #bbb; color: #777; }
+  b { color: #1E3A6E; }
+  .kid { color: #2e6b3a; font-style: italic; }
+  .bot { color: #2a5d9e; }
+  .note { color: #7a7a7a; font-size: 10pt; }
+  .cols { columns: 2; column-gap: 0.3in; }
+  .cols h2:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
 
 <h1>Space Explorers — Presenter Script</h1>
-<p class="sub">MKA Junior K Blue · read-aloud script, in show order · goes with the show file and the 2-page cue sheet</p>
+<p class="sub">MKA Junior K Blue · bullet prompts in show order — ad-lib around them · gold box = key to press</p>
 
 <div class="how">
-  <b>How to read this:</b> the gold box on the left is the key to press. Bold lines are what you say. Green = what the kids do. Grey = what appears on screen. Blue = the robot’s speech bubble (the robot is silent — you read it out).<br>
-  <b>Nothing moves on by itself</b> — every step waits for your key. <b>Short on time?</b> Press <b>→</b> to skip an activity, or <b>M</b> for the chapter menu. <b>R</b> restarts the current activity. <b>B</b> blanks the screen (B again to come back).
+  <b>Bold</b> = the idea to land · <span class="kid">green = what the kids do</span> · <span class="bot">🤖 blue = read the robot’s bubble aloud</span> · <span class="note">grey = what you’ll see</span><br>
+  Nothing moves on by itself. <b>→</b> skips an activity · <b>M</b> chapter menu · <b>R</b> restart activity · <b>B</b> blank screen (B again to return)
 </div>
 
-<!-- ============================================================ -->
-<h2>1 · Our school and the rocket</h2>
+<h2>1 · School &amp; rocket</h2>
+<ul>
+  <li><span class="k none">—</span><span>I take pictures of space · our school, a rocket · <b>want to come on an adventure?</b></span></li>
+  <li><span class="k">B … B</span><span>Show the real <b>lens</b> (catches far-away light) and <b>camera</b> (takes the picture)</span></li>
+  <li><span class="k">SPACE</span><span>Meet the robot — <b>it needs a name!</b> BEEP · ZIGGY · COSMO? <span class="kid">cheer</span></span></li>
+  <li><span class="k">1 / 2 / 3</span><span>Press the winner <span class="note">(no press = BEEP)</span> · <span class="bot">🤖 “Yay! My name is …!”</span></span></li>
+  <li><span class="k">SPACE</span><span><b>Mission: find 5 hidden things in space</b>, then fly home <span class="note">(5 “?” boxes)</span></span></li>
+  <li><span class="k">SPACE ×4</span><span>Countdown: THREE · TWO · <span class="bot">🤖 “BANANA?!”</span> <span class="kid">“NO! ONE!”</span> · ONE</span></li>
+  <li><span class="k">SPACE</span><span><b>BLAST OFF!</b></span></li>
+</ul>
+
+<h2>2 · Moon</h2>
+<ul>
+  <li><span class="k none">—</span><span>The Moon is hiding — <span class="kid">point to it!</span></span></li>
+  <li><span class="k">SPACE</span><span>There it is! <span class="note">(or steer the circle with the trackpad)</span></span></li>
+  <li><span class="k">SPACE</span><span><span class="kid">hand telescopes</span> · zoom in · I took this picture</span></li>
+  <li><span class="k">SPACE</span><span><b>What do you notice?</b> <span class="kid">guesses</span></span></li>
+  <li><span class="k">SPACE ×4</span><span><b>CRATERS</b> · Tycho (splash lines) · Copernicus · dark “seas” (no water, old flat rock)</span></li>
+  <li><span class="k">SPACE</span><span><b>What made these holes?</b> <span class="kid">guesses</span> · let’s find out!</span></li>
+  <li><span class="k">SPACE</span><span><b>Space rocks!</b> Mission: one crater of EVERY size · <span class="bot">🤖 throw one of each size</span></span></li>
+  <li><span class="k">SPACE ×5</span><span>“3, 2, 1… THROW!” each time <span class="kid">pretend throw</span> · tiny one squeaks <span class="bot">🤖 “Plink!”</span> <span class="note">(1–5 lets a child pick)</span></span></li>
+  <li><span class="k none">—</span><span><b>Mission complete! Bigger rock → BIGGER crater</b></span></li>
+  <li><span class="k">SPACE</span><span>Real Moon photo — <span class="kid">point to a big crater, a little one</span></span></li>
+  <li><span class="k">SPACE</span><span>Fly to the Sun · <b>found the Moon — 1 of 5!</b></span></li>
+</ul>
+
+<h2>3 · Sun</h2>
+<ul>
+  <li><span class="k none">—</span><span>The Sun is OUR star · <b>NEVER look at the Sun</b> — <span class="kid">cover your eyes!</span></span></li>
+  <li><span class="k">SPACE</span><span>Special <b>Sun filter</b> on — safe on our screen</span></li>
+  <li><span class="k">SPACE ×5</span><span><b>Sunspots</b> — <span class="kid">count 1 to 5</span></span></li>
+  <li><span class="k">SPACE</span><span>Cooler spots, still SUPER hot — like shade under a tree</span></li>
+  <li><span class="k">SPACE</span><span><b>Earth is smaller than one sunspot!</b></span></li>
+  <li><span class="k">SPACE</span><span>My real Sun photo (special filter) — count the spots</span></li>
+  <li><span class="k">SPACE</span><span>Earth moves around the Sun — <b>let’s go for a ride</b></span></li>
+  <li><span class="k">SPACE ×4</span><span>Winter (now) · spring · summer · fall → <b>one trip = one YEAR</b> · happy birthday, Earth!</span></li>
+  <li><span class="k">1 – 9</span><span><b>How many trips have YOU taken?</b> Press their age, count the laps</span></li>
+  <li><span class="k">SPACE</span><span>Fly to an icy space rock · <b>found the Sun — 2 of 5!</b></span></li>
+</ul>
+
+<h2>4 · Comet</h2>
+<ul>
+  <li><span class="k none">—</span><span><b>Nucleus</b> = giant dirty snowball <span class="kid">hug yourself, cold!</span></span></li>
+  <li><span class="k">SPACE</span><span>Closer to the Sun → fuzzy head, the <b>COMA</b> · green like a glow stick</span></li>
+  <li><span class="k">SPACE</span><span>Closer still…</span></li>
+  <li><span class="k">SPACE</span><span><b>TAILS!</b> Point AWAY from the Sun <span class="kid">stretch your arms</span></span></li>
+  <li><span class="k">SPACE</span><span>Comets go <b>around</b> the Sun in a long loop · frozen far away</span></li>
+  <li><span class="k">SPACE</span><span>ZOOM near the Sun, tails grow, off again <span class="kid">trace the loop</span></span></li>
+  <li><span class="k">SPACE</span><span>One trip: Earth 1 year · <b>Halley 76 — as old as a grandparent</b> · Comet ZTF 50,000!</span></li>
+  <li><span class="k">SPACE</span><span><b>Game: TOWARD the Sun, or AWAY?</b> <span class="kid">point</span></span></li>
+  <li><span class="k">1 2 / SPACE</span><span>Press a guess or Space → <b>AWAY!</b> · Space → next comet · <b>3 rounds, always away</b></span></li>
+  <li><span class="k">SPACE</span><span>My real comet: <b>Comet ZTF</b></span></li>
+  <li><span class="k">SPACE ×3</span><span>Green head = coma · faint tail · dots are stars far behind</span></li>
+  <li><span class="k">SPACE</span><span>Fly to a space cloud · <b>found a comet — 3 of 5!</b></span></li>
+</ul>
+
+<h2>5 · Nebula</h2>
+<ul>
+  <li><span class="k none">—</span><span><b>NEBULA</b> — <span class="kid">say it: NEB-yuh-luh!</span></span></li>
+  <li><span class="k">SPACE ×4</span><span>A <b>cloud in space</b> (gas + dust) · GIANT — our whole solar system = tiny dot · glows: stars inside, flashlight in fog · star nurseries &amp; star leftovers (BOOM!)</span></li>
+  <li><span class="k">SPACE</span><span><b>How a star is born</b> — <span class="kid">big cloud arms</span></span></li>
+  <li><span class="k">SPACE ×3</span><span>Gravity squishes it <span class="kid">hands closer</span> · hotter <span class="kid">rub hands</span> · <b>it SHINES!</b> <span class="kid">open hands</span> (really millions of years)</span></li>
+  <li><span class="k">SPACE</span><span>A real star nursery — <b>the Rosette</b>, my photo</span></li>
+  <li><span class="k">SPACE</span><span>Baby stars <span class="kid">twinkle fingers</span></span></li>
+  <li><span class="k">SPACE</span><span><span class="kid">Big breath… BLOW!</span> (press on “blow”) — baby stars blew the hole</span></li>
+  <li><span class="k">SPACE ×2</span><span>Dark lumps = new stars growing · Rosette = little rose 🌹</span></li>
+  <li><span class="k">SPACE</span><span><b>Guessing game:</b> nebulae are named after animals &amp; plants · what do you see?</span></li>
+  <li><span class="k">SPACE · 1 2 3</span><span>Space = 3 cards · guess or Space = answer · Space = next · <span class="bot">🤖 first one: “Is it a… CHICKEN?”</span> <span class="kid">“NO!”</span><br>
+    Horsehead (dust) · Jellyfish <span class="kid">wiggle</span> · Eagle <span class="kid">wings</span> (Pillars of Creation) · Christmas Tree (+ tiny upside-down Cone)</span></li>
+  <li><span class="k">SPACE</span><span><b>Found a nebula — 4 of 5!</b></span></li>
+</ul>
+
+<h2>6 · Galaxy</h2>
+<ul>
+  <li><span class="k none">—</span><span><b>ONE star</b> — our Sun · <span class="kid">shout “MORE STARS!”</span></span></li>
+  <li><span class="k">SPACE ×3</span><span>Louder · even LOUDER · too many to count!</span></li>
+  <li><span class="k">SPACE</span><span>Fly back: a jumbled cloud of stars · <span class="kid">STIR with your finger!</span></span></li>
+  <li><span class="k">SPACE ×3</span><span>Stir faster · even faster · <b>A GALAXY!</b> — a family of stars spinning together</span></li>
+  <li><span class="k">SPACE</span><span>Galaxies have <b>ARMS</b> — like a spinning ribbon toy</span></li>
+  <li><span class="k">SPACE</span><span><b>Milky Way</b> — our Sun lives out in an arm <span class="kid">point!</span></span></li>
+  <li><span class="k">SPACE</span><span>How big? Earth = our <b>house</b></span></li>
+  <li><span class="k">SPACE ×3</span><span>Sun + planets = our <b>street</b> · galaxy = our <b>town</b> · Andromeda = another town far away</span></li>
+  <li><span class="k">SPACE</span><span>My photo: <b>Andromeda</b></span></li>
+  <li><span class="k">SPACE ×5</span><span>Hidden black hole · blue arms = baby stars · dark dust lanes · 2 little neighbours · close stars = raindrops on a window</span></li>
+  <li><span class="k">SPACE</span><span><b>Found a galaxy — ALL 5!</b> <span class="note">(extra galaxy photo shows first if you have one)</span></span></li>
+</ul>
 
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“Hi! I take pictures of things in space. Look — it’s our school! And there’s a rocket ship right outside. Want to come on a space adventure with me?”</div>
-  <div class="screen">MKA at dusk, rocket on its launch pad.</div>
-</div></div>
-
-<div class="cue"><span class="k">B … B</span><div>
-  <div class="say">“This is my telescope lens — it catches light from far, far away. And this is my camera — it takes the picture.”</div>
-  <div class="tip">B makes the screen calm and dark while you show the real lens and camera; B again brings the school back.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Look who’s here — our robot helper! It needs a name! Who likes BEEP? Who likes ZIGGY? Who likes COSMO?”</div>
-  <div class="robot">“Hi, Space Explorers! I’m your robot helper. What should my name be?”</div>
-  <div class="kids">cheer for their favourite.</div>
-</div></div>
-
-<div class="cue"><span class="k">1 / 2 / 3</span><div>
-  <div class="say">“The winner is… ZIGGY!” <span style="font-weight:400">(whichever name won)</span></div>
-  <div class="robot">“Yay! My name is ZIGGY! Thank you!”</div>
-  <div class="tip">Press the winner’s number. No number = BEEP. The name is used for the rest of the show.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Our mission: find FIVE things hiding in space — then fly home!”</div>
-  <div class="screen">Five “?” boxes pop in. One lights up after each place we visit.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×4</span><div>
-  <div class="say">“Let’s climb aboard! Count down with me!” — “THREE!” · “TWO!” · …</div>
-  <div class="robot">“Three, two… BANANA?!”</div>
-  <div class="kids">shout “NO! ONE!”</div>
-  <div class="say">“ONE!”</div>
-  <div class="robot">“Oops! You’re right — ONE!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“BLAST OFF!”</div>
-  <div class="screen">The rocket lifts off past the school into the night sky.</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>2 · The Moon</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“The Moon is hiding in the sky. Can you point to it?”</div>
-  <div class="kids">point.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s look over here… THERE it is!”</div>
-  <div class="screen">The circle glides to the Moon; a chime. (Or move the circle with the trackpad.)</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Make a little telescope with your hands. Let’s see it up close!”</div>
-  <div class="kids">make hand telescopes.</div>
-  <div class="say">“Can you see all those circles? I took this picture!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Look closely at the Moon. What do you notice?”</div>
-  <div class="kids">“Circles! Holes!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Circles! Holes! Lots of them! These are called CRATERS.”</div>
-  <div class="screen">Gold rings on lots of craters, big and little.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“This big one with splash lines all around it is called Tycho.”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“This one is Copernicus.”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“The dark patches are called seas — but there’s no water, just old, flat rock.”</div></div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“So… what do you think made all these holes?”</div>
-  <div class="kids">guess.</div>
-  <div class="say">“Let’s find out!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Space rocks made them! Our MISSION: make one crater of EVERY size — tiny, small, medium, big and GIANT!”</div>
-  <div class="robot">“ZIGGY says: throw one rock of EVERY size at the Moon!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×5</span><div>
-  <div class="say">Each time: “Pick up your pretend rock. Three, two, one… THROW!” (press Space on THROW)</div>
-  <div class="kids">throw pretend rocks.</div>
-  <div class="robot">after the tiny one: “Plink! That rock was SO tiny!” (it squeaks — enjoy the giggle)</div>
-  <div class="tip">Space goes tiny → giant by itself. To let a child choose, press 1–5 first, then Space.</div>
-</div></div>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“MISSION COMPLETE! Which crater is the biggest? Bigger rock — BIGGER crater!”</div>
-  <div class="robot">“We did it! Bigger rock → BIGGER crater!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Space rocks really did hit the Moon and leave holes. Can you point to a big crater? A little one?”</div>
-  <div class="screen">The real Moon photo.</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“Next stop: our very own star — the Sun! Ready to fly?”</div>
-  <div class="say">“Look — we found the Moon! That’s ONE of our five!”</div>
-  <div class="screen">The rocket flies; the Moon box lights up: “1 of 5 found · Next stop: the Sun!”</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>3 · The Sun</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“The Sun is a star — OUR star! It is SO bright. Rule number one: NEVER look at the Sun. Cover your eyes!”</div>
-  <div class="kids">cover their eyes.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Astronomers use a special Sun filter. Filter ON! Now it is safe on our screen.”</div>
-  <div class="screen">The glare goes; a calm orange Sun.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×5</span><div>
-  <div class="say">“See the dark dots? Sunspots! Let’s count.” — “One… two… three… four… five!”</div>
-  <div class="kids">count along.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Sunspots are cooler spots — but still SUPER hot! Like the shade under a tree on a sunny day.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Where is our Earth? That tiny dot! The Sun is SO big that our whole Earth is smaller than sunspot number one!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Here is the real Sun. I took this picture with my telescope and a special Sun filter. Can we count the sunspots on my photo?”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Our Earth is always moving around the Sun. Let’s go for a ride!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×4</span><div>
-  <div class="say">“Right now it’s WINTER — snow!” · “SPRING — flowers!” · “SUMMER — hot and sunny!” · “FALL — leaves!”</div>
-  <div class="say">“…and we’re back to winter. We went all the way around! One trip around the Sun takes one whole YEAR. Happy birthday, Earth!”</div>
-</div></div>
-
-<div class="cue"><span class="k">1 – 9</span><div>
-  <div class="say">“How old are you? Every birthday, you’ve been around the Sun one more time! How many times have YOU gone around the Sun?”</div>
-  <div class="kids">shout their age.</div>
-  <div class="tip">Press the number they shout and count the laps together. Optional: one child is the Sun, everyone walks one circle.</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“The Sun warms things in space. Next stop: an icy space rock that the Sun warms up!”</div>
-  <div class="say">“We found the Sun — TWO of five!”</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>4 · The comet</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“This is a comet! The middle is called the NUCLEUS — a giant dirty snowball made of ice, dust and rock. Hug yourself like a cold little snowball!”</div>
-  <div class="kids">hug themselves.</div>
-  <div class="say">“Let’s fly it closer to the warm Sun.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“The Sun melts some of the ice into gas, and it makes a fuzzy head called the COMA. Make a big fuzzy head with your hands!”</div>
-  <div class="say">“Why is it GREEN? There’s a gas with carbon in it, and sunlight makes it glow green — like a glow stick!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“Closer still…”</div></div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“It grew TAILS! A curvy dust tail, and a gas tail that always points AWAY from the Sun. Stretch your arms out like a tail!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Does a comet stay near the Sun? No! Comets go AROUND the Sun, in a long, stretched loop. Far away it’s frozen, with no tail.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Watch it go… slow and frozen far away… then ZOOM, close to the Sun, it grows its tails… and off it goes again. Round and round! Trace the loop in the air with your finger!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“How long is one trip? Earth takes one year — one birthday! Halley’s Comet takes about 76 years — as old as a grandparent! And the comet in my photo, Comet ZTF, takes about 50,000 years!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s play a game! Which way will the comet’s tail point? Arrow 1, 2 or 3? Point!”</div>
-  <div class="kids">point.</div>
-</div></div>
-
-<div class="cue"><span class="k">1 2 3 / SPACE</span><div>
-  <div class="say">“AWAY from the Sun!” — then Space for the next comet (3 rounds).</div>
-  <div class="tip">Press a child’s guess (a wrong arrow wiggles: “Try again!”), or Space to show the answer.</div>
-  <div class="say">Round 3: “Tricky one! Most people think the tail goes behind… but it points AWAY from the Sun, so now it’s out in FRONT!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Here’s a real comet I photographed! Its name is Comet ZTF.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×3</span><div>
-  <div class="say">“See its glowing GREEN head? That’s the coma!” · “Can you find its tail? It’s very faint — just a little fuzzy smudge.” · “All these dots are stars, far, far behind the comet.”</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“Next stop: a great big cloud in space!”</div>
-  <div class="say">“We found a comet — THREE of five!”</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>5 · The space cloud (nebula)</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“Space clouds have a special name: NEBULA! Say it with me: NEB-yuh-luh!”</div>
-  <div class="kids">“NEB-yuh-luh!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“A nebula is a giant CLOUD in space, made of gas and dust — like the clouds in our sky, but in space.”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“And it is GIANT! Our Sun and all its planets would be smaller than this tiny dot.”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“Why does it glow? Hot stars inside light it up — like a flashlight in fog!”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“Some nebulas are star nurseries, where new stars are born. Some are leftovers from a big star that went BOOM!”</div><div class="say">“Let’s see how a star is born!”</div></div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“It starts in a nebula — a big cloud of gas and dust. Show me a big cloud with your arms!”</div>
-  <div class="kids">big arms.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Gravity is the pull that makes things fall down. In space it pulls the gas and dust together into a ball — bring your hands closer, like squishing a big snowball!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Squeeze tighter… the smaller the ball, the hotter its middle gets! Rub your hands — warm!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“So hot it starts to SHINE! Open your hands — a star is born! Really this takes a very, very long time — millions of years. We sped it up!”</div>
-  <div class="kids">open their hands.</div>
-  <div class="say">“Want to see a REAL star nursery?”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Here’s a REAL space cloud where stars are being born. I took this picture! It’s called the Rosette.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“Can you find the baby stars in the middle? Twinkle your fingers!”</div></div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Baby stars shine SO hard that their light pushes the gas away. Everybody take a big breath and… BLOW!” <span style="font-weight:400">(press on “blow”)</span></div>
-  <div class="say">“That’s how the hole in the middle got there!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“See these dark lumps? New stars might grow inside them.”</div></div></div>
-<div class="cue"><span class="k">SPACE</span><div><div class="say">“Rosette means little rose. Does it look like a flower?”</div></div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Many nebulae are named after animals and plants! Let’s play a guessing game! Look at this one — what do you see?”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE · 1 2 3</span><div>
-  <div class="say">For each cloud: Space shows three cards — “Is it named after a… a… or a…? Point to your guess!” — press a child’s guess (or Space) — read the answer — Space for the next cloud.</div>
-  <div class="robot">on the first cloud: “Is it a… CHICKEN?” — let them shout “NO!”</div>
-  <div class="say"><b>Horsehead</b> (rabbit · horse · fish): “It’s the Horsehead! The dark horse is thick dust blocking the glowing gas behind it.”</div>
-  <div class="say"><b>Jellyfish</b> (crab · jellyfish · fish): “It’s the Jellyfish! Wiggle like a jellyfish! A giant star went BOOM long ago and left this cloud.”</div>
-  <div class="say"><b>Eagle</b> (eagle · fish · rabbit): “It’s the Eagle! Spread your wings! The tall towers are the Pillars of Creation — new stars are being born inside.”</div>
-  <div class="say"><b>Christmas Tree</b> (flower · tree · cactus): “It’s the Christmas Tree! The bright dots are young stars, like lights. And at the top, a tiny upside-down tree — the Cone Nebula!”</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“We found a nebula — FOUR of five! One more to find…”</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>6 · The galaxy</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“Here is ONE star. Our Sun is a star! Want more? Everybody shout: MORE STARS!”</div>
-  <div class="kids">“MORE STARS!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×3</span><div>
-  <div class="say">“LOUDER!” · “Even LOUDER!” · “Whoa — too many to count!”</div>
-  <div class="kids">shout louder each time.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s fly way, way back… A giant cloud of stars, all jumbled up. Let’s stir it — make circles with your finger! STIR!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×3</span><div>
-  <div class="say">“STIR FASTER!” · “STIR EVEN FASTER!” · “A GALAXY! A giant family of stars, all spinning together.”</div>
-  <div class="kids">stir with their fingers.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Galaxies have ARMS that spin around — like a ribbon toy! When it’s still, the ribbons flop down; spin it, and they swirl out behind.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“This is like OUR galaxy, the Milky Way. Where does our Sun live? Point! HERE — out in an arm, not in the middle!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“How big is a galaxy? Let’s pretend! Earth is like our HOUSE.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×3</span><div>
-  <div class="say">“The Sun and its planets are like our STREET.” · “Our whole galaxy is like our whole TOWN — every light is like a star.” · “Have you ever seen the lights of another town far away at night? Andromeda is ANOTHER town of stars, far, far away!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s look at that fuzzy glow up close. This is a different galaxy — Andromeda. I took this picture!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×5</span><div>
-  <div class="say">“Right in the middle hides a GIANT black hole — too dark and too far to see.” · “The blue parts of the arms have baby stars and space clouds.” · “The dark lines are dust.” · “Two little galaxies are its neighbours!” · “These bright dots are stars in OUR galaxy, much closer — like raindrops on a window.”</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“We found a galaxy — that’s ALL FIVE!”</div>
-  <div class="tip">If you have the extra galaxy photo it shows here first: “Do these two galaxies look the same?” then Space.</div>
-</div></div>
-
-<!-- ============================================================ -->
 <h2>7 · How I take my pictures</h2>
+<ul>
+  <li><span class="k none">—</span><span>With a <b>telescope</b> — but <b>the Earth is spinning</b> (merry-go-round, sped up)</span></li>
+  <li><span class="k">SPACE</span><span>Telescope stands still → stars slide away → <b>streaky picture</b></span></li>
+  <li><span class="k">SPACE</span><span>A <b>motor follows the stars</b> → sharp picture</span></li>
+  <li><span class="k">SPACE</span><span>Find a <b>dark, empty spot</b> — who wants to pick?</span></li>
+  <li><span class="k">TAP / SPACE</span><span>Child taps a spot · <b>ONE picture</b> — something’s hiding! ~30 s = “Twinkle, Twinkle”</span></li>
+  <li><span class="k">SPACE</span><span>More and more pictures, <b>ALL NIGHT</b> — let’s pretend to sleep</span></li>
+  <li><span class="k">SPACE</span><span><span class="kid">Shhh… eyes closed, snore</span> · <span class="bot">🤖 “Zzz…”</span> · chime after ~5 s → <b>“Good morning!”</b></span></li>
+  <li><span class="k">SPACE</span><span>ALL together: <b>the Orion Nebula!</b> 8–10 hours = a night’s sleep</span></li>
+  <li><span class="k">SPACE</span><span>I put pictures together and bring out the details</span></li>
+  <li><span class="k">SPACE</span><span>Fly home to school</span></li>
+</ul>
 
-<div class="cue"><span class="k none">—</span><div>
-  <div class="say">“How did I take all these pictures? With a TELESCOPE! But… the Earth is SPINNING! Like a merry-go-round! So the stars slowly slide across the sky. This is super sped up — really it takes all night.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“If my telescope stands still… uh-oh! The stars slide away, and my picture is all streaky!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“So my telescope has a motor. It turns slowly to follow the stars — now the picture is sharp!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s find a spot in the sky that looks DARK and empty. Who wants to pick?”</div>
-  <div class="tip">A child taps a dark spot on the screen (or press Space).</div>
-</div></div>
-
-<div class="cue"><span class="k">TAP / SPACE</span><div>
-  <div class="say">“Here’s ONE picture — something is hiding there! One picture takes about 30 seconds — as long as singing ‘Twinkle, Twinkle, Little Star’!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s add more and more pictures… the camera works ALL NIGHT. Let’s pretend to sleep!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">(whisper) “Shhh… everybody close your eyes…”</div>
-  <div class="kids">pretend to sleep (snoring encouraged).</div>
-  <div class="robot">“Zzz… zzz…”, then at dawn: “Our picture is ready!”</div>
-  <div class="say">After the chime (about 5 seconds): “Good morning! Wake up, Space Explorers!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“ALL the pictures together — WOW! The Orion Nebula! That took 8 to 10 hours — as long as you sleep at night! When I pointed my camera at a dark-looking spot, this is what came out.”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“My real camera takes much longer. I put pictures together and work on them to make the details easier to see.”</div>
-</div></div>
-
-<div class="cue fly"><span class="k">SPACE</span><div>
-  <div class="say">“Let’s fly back home to school!”</div>
-</div></div>
-
-<!-- ============================================================ -->
-<h2>8 · Fly home and the certificate</h2>
-
-<div class="cue"><span class="k none">—</span><div>
-  <div class="robot">“We found all 5! Let’s power up the rocket and fly home!”</div>
-  <div class="say">“Time to fly home! Our rocket needs power — from everything we saw!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×5</span><div>
-  <div class="say">“Moon power: STOMP your feet!” · “Sun power: rub your hands — warm!” · “Comet power: WHOOSH!” · “Space-cloud power: twinkle your fingers!” · “Galaxy power: STIR your hands round and round!”</div>
-  <div class="kids">do each action, sitting down.</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE ×5</span><div>
-  <div class="say">“FULL POWER! Count with me: FIVE… FOUR… THREE… TWO… ONE…”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“BLAST OFF!” … (rocket lands) … “Welcome home, Space Explorers!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Here are ALL our pictures! Which was your favourite?”</div>
-  <div class="tip">Take two questions.</div>
-  <div class="say">“You did SO well — you’ve earned something special!”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“This is our OFFICIAL Space Explorer certificate! It says: MKA Junior K Blue are OFFICIAL SPACE EXPLORERS! Look — the Moon, the Sun, a comet, a nebula and a galaxy. And it’s signed by ZIGGY! It just needs the gold seal…”</div>
-</div></div>
-
-<div class="cue"><span class="k">SPACE</span><div>
-  <div class="say">“Count with me: three… two… one… STAMP!”</div>
-  <div class="screen">A gold rocket seal thumps down with stars. It stays on screen — the end.</div>
-  <div class="say">“Congratulations, Space Explorers!”</div>
-  <div class="kids">applause!</div>
-</div></div>
+<h2>8 · Home &amp; certificate</h2>
+<ul>
+  <li><span class="k none">—</span><span><span class="bot">🤖 “We found all 5!”</span> · power the rocket with everything we saw</span></li>
+  <li><span class="k">SPACE ×5</span><span><span class="kid">Moon STOMP · Sun rub hands · Comet WHOOSH · Cloud twinkle · Galaxy STIR</span> (seated)</span></li>
+  <li><span class="k">SPACE ×5</span><span><span class="kid">Count 5 · 4 · 3 · 2 · 1</span></span></li>
+  <li><span class="k">SPACE</span><span><b>BLAST OFF!</b> → lands at school · welcome home!</span></li>
+  <li><span class="k">SPACE</span><span>All our pictures — <b>which was your favourite?</b> · take two questions</span></li>
+  <li><span class="k">SPACE</span><span><b>Official Space Explorer certificate!</b> Our class · 5 discoveries · signed by the robot</span></li>
+  <li><span class="k">SPACE</span><span><span class="kid">3, 2, 1… STAMP!</span> → gold seal · <b>Congratulations, Space Explorers!</b> 👏 <span class="note">(stays on screen — the end)</span></span></li>
+</ul>
 
 </body>
 </html>

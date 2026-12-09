@@ -1,6 +1,6 @@
 import { TAIL_ROUNDS } from '../chapters/tailGame';
-import { drawCometBody, drawSun, softDot } from './expedition';
-import { clamp, easeInOut, easeOut } from './rng';
+import { drawCometBody, drawSun } from './expedition';
+import { easeInOut, easeOut } from './rng';
 import { background, FONT, type View } from './scenes';
 import { GOLD, smooth, stepHeading } from './tags';
 
@@ -10,7 +10,8 @@ export function tailLayout(w: number, h: number, round: number) {
   const S = Math.min(w, h);
   const sun = { x: w * 0.52, y: h * 0.5, r: S * 0.11 };
   const r = TAIL_ROUNDS[round];
-  const p = { x: sun.x + Math.cos(r.at) * r.dist * S * 1.15, y: sun.y + Math.sin(r.at) * r.dist * S };
+  // horizontal reach scales with the width too, so the arrows stay on screen at 4:3
+  const p = { x: sun.x + Math.cos(r.at) * r.dist * Math.min(S * 1.15, w * 0.55), y: sun.y + Math.sin(r.at) * r.dist * S };
   return { S, sun, p, arrowLen: S * 0.2 };
 }
 
@@ -48,37 +49,8 @@ export function drawTailScene(v: View) {
   const rev = a.phase === 1 ? prog : 0;
   const rN = S * 0.032;
 
-  // where it came from: faded ghost comets beyond the arrows, along the way it travelled
   const mx = Math.cos(r.moving);
   const my = Math.sin(r.moving);
-  const ghosts: { x: number; y: number }[] = [];
-  for (let i = 0; i < 3; i++) {
-    const d = S * (0.37 + i * 0.04);
-    const gx = L.p.x - mx * d;
-    const gy = L.p.y - my * d;
-    if (Math.hypot(gx - L.sun.x, gy - L.sun.y) < L.sun.r * 1.15) break;
-    ghosts.push({ x: gx, y: gy });
-  }
-  ghosts.forEach((g, i) => {
-    const gr = S * (0.016 - i * 0.003);
-    ctx.globalAlpha = intro * (0.5 - i * 0.13);
-    ctx.drawImage(softDot('214,234,250', 0.45), g.x - gr * 2, g.y - gr * 2, gr * 4, gr * 4);
-  });
-  ctx.globalAlpha = 1;
-  const lastG = ghosts[ghosts.length - 1];
-  if (lastG) {
-    const nx = -my;
-    const ny = mx;
-    const side = ny > 0.2 ? 1 : ny < -0.2 ? -1 : 1;
-    ctx.save();
-    ctx.globalAlpha *= intro * 0.85;
-    ctx.font = `700 ${Math.round(clamp(S * 0.024, 13, 30))}px ${FONT}`;
-    ctx.fillStyle = 'rgba(214,228,245,0.9)';
-    ctx.textAlign = Math.abs(nx) > 0.5 ? (nx * side > 0 ? 'left' : 'right') : 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('it came from here', lastG.x + nx * side * S * 0.04, lastG.y + ny * side * S * 0.04);
-    ctx.restore();
-  }
 
   // the tail grows on the reveal — always straight away from the Sun
   const ax = L.p.x - L.sun.x;
@@ -89,7 +61,7 @@ export function drawTailScene(v: View) {
   const len = S * 0.42 * easeInOut(smooth(0, 0.8, rev));
   drawCometBody(v, L.p, away, tan, len, 0.85, rN, 1, intro);
 
-  // three numbered arrows
+  // two numbered arrows: toward the Sun, away from the Sun
   const lw = Math.max(4, S * 0.009);
   r.choices.forEach((ang, i) => {
     const isAns = i === r.answer;
@@ -117,9 +89,13 @@ export function drawTailScene(v: View) {
       ctx.shadowColor = GOLD;
       ctx.shadowBlur = lw * 3;
     }
-    const { ex, ey } = arrow(ctx, sx, sy, ang, L.arrowLen, lw, col);
-    ctx.shadowBlur = 0;
     const br = S * 0.032;
+    // the arrow toward the Sun stops short so its number stays clear of the Sun
+    const toSun = Math.cos(ang) * (L.sun.x - L.p.x) + Math.sin(ang) * (L.sun.y - L.p.y) > 0;
+    const room = Math.hypot(L.sun.x - L.p.x, L.sun.y - L.p.y) - L.sun.r * 1.2 - rN * 2.2 - br * 2.8;
+    const len = toSun ? Math.max(S * 0.06, Math.min(L.arrowLen, room)) : L.arrowLen;
+    const { ex, ey } = arrow(ctx, sx, sy, ang, len, lw, col);
+    ctx.shadowBlur = 0;
     const bx = ex + Math.cos(ang) * br * 1.5;
     const by = ey + Math.sin(ang) * br * 1.5;
     ctx.fillStyle = 'rgba(6,9,18,0.85)';
@@ -144,9 +120,8 @@ export function drawTailScene(v: View) {
   });
 
   // heading
-  const last = a.round === TAIL_ROUNDS.length - 1;
-  if (a.phase === 0) stepHeading(v, last ? 'Tricky one! It’s flying AWAY. Where’s the tail?' : 'Which way will the tail point?', h * 0.09, intro, last ? 0.72 : 0.85, 'guess');
-  else stepHeading(v, last ? 'AWAY from the Sun — even out in front!' : 'AWAY from the Sun!', h * 0.09, smooth(0.3, 0.8, rev), 0.85);
+  if (a.phase === 0) stepHeading(v, 'TOWARD the Sun, or AWAY?', h * 0.09, intro, 0.9, 'guess');
+  else stepHeading(v, 'AWAY from the Sun!', h * 0.09, smooth(0.3, 0.8, rev), 0.9);
 
   // round dots
   for (let i = 0; i < TAIL_ROUNDS.length; i++) {
