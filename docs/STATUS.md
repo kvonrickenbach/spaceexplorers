@@ -1,6 +1,6 @@
 # Status note
 
-**Update (0.16.2):** the "all our pictures" screen near the end (F02) now shows ten photos instead of five — the five chapter photos plus the Orion Nebula (from the camera game) and the four naming-game nebulas (Horsehead, Jellyfish, Eagle, Christmas Tree) — in two rows of five, each with a name tag, under the heading "Which one is your favorite?". C15 checks that all ten appear.
+**Update (0.16.2):** the "all our pictures" screen near the end (F02) now shows ten photos instead of five — the five chapter photos plus the Orion Nebula (from the camera game) and the four naming-game nebulas (Horsehead, Jellyfish, Eagle, Christmas Tree) — in two rows of five, each with a name tag, under the heading "Which one is your favorite?". C15 checks that all ten appear. Full e2e on the 0.16.2 release: 32 pass, 0 fail, 3 not run (A01, B07, B08 — same as before).
 
 **Update (0.16.1):** the Andromeda labelled photo (G06) is cropped top and bottom (rows 19 %–81 % of the portrait photo) so the galaxy fills more of the screen — about 1.6× larger at 16:9; at 4:3 only about 10 % larger, because the side labels need the room. Both companion galaxies stay in view. One "stars in OUR galaxy" ring moved from a star near the very top (now cropped off) to a bright star just above the galaxy. The crop applies to this labelled screen only; the collage still shows the whole photo.
 
